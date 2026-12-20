@@ -3,6 +3,7 @@ import SwiftUI
 struct RootView: View {
     let container: AppContainer
     @State private var selection: AppTab = .home
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView(selection: $selection) {
@@ -21,6 +22,15 @@ struct RootView: View {
         .environment(container.names)
         .environment(container.dua)
         .environment(container.adhkar)
+        .environment(container.reminders)
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            guard phase == .active else { return }
+            // Keep the rolling window of reminders filled and the permission state current.
+            Task {
+                await container.reminders.refreshAuthorization()
+                await container.reminders.reschedule(settings: container.prayer)
+            }
+        }
     }
 
     @ViewBuilder

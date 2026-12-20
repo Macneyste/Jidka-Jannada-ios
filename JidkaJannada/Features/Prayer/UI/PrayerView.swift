@@ -3,6 +3,7 @@ import SwiftUI
 /// Automatic prayer times for the chosen city, next prayer and countdown (Android: PrayerScreen).
 struct PrayerView: View {
     @Environment(PrayerSettings.self) private var settings
+    @Environment(PrayerReminders.self) private var reminders
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -40,19 +41,73 @@ struct PrayerView: View {
             Section("Goobta iyo waqtiyada") {
                 Picker("Dooro magaalada", selection: Binding(
                     get: { settings.city.id },
-                    set: { settings.select(city: Cities.byID($0)) }
+                    set: {
+                        settings.select(city: Cities.byID($0))
+                        rescheduleReminders()
+                    }
                 )) {
                     ForEach(Cities.all) { Text($0.nameSomali).tag($0.id) }
                 }
                 Picker("Habka xisaabinta", selection: Binding(
                     get: { settings.method },
-                    set: { settings.select(method: $0) }
+                    set: {
+                        settings.select(method: $0)
+                        rescheduleReminders()
+                    }
                 )) {
                     ForEach(CalcMethod.allCases) { Text($0.label).tag($0) }
                 }
             }
+
+            remindersSection
         }
         .scrollContentBackground(.hidden)
+    }
+
+    private var remindersSection: some View {
+        Section {
+            Toggle("Daar ogeysiisyada", isOn: Binding(
+                get: { reminders.isEnabled },
+                set: { on in Task { await reminders.setEnabled(on, settings: settings) } }
+            ))
+            .accessibilityIdentifier("prayer.reminders")
+
+            if reminders.authorization == .denied {
+                Text("App-ku wuu shaqeeyaa, laakiin ogeysiin lama diri karo. Si aad u daarto: Settings → Jidka Jannada → Notifications.")
+                    .font(.footnote)
+                    .foregroundStyle(Palette.errorRed)
+                Button("Fur dejimaha app-ka") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                }
+            }
+
+            if reminders.isEnabled {
+                ForEach(Prayer.allCases, id: \.self) { prayer in
+                    Toggle(prayer.nameSomali, isOn: Binding(
+                        get: { reminders.isOn(prayer) },
+                        set: { on in Task { await reminders.setPrayer(prayer, on: on, settings: settings) } }
+                    ))
+                }
+                Picker("Xasuusin ka hor", selection: Binding(
+                    get: { reminders.earlyMinutes },
+                    set: { minutes in Task { await reminders.setEarlyMinutes(minutes, settings: settings) } }
+                )) {
+                    ForEach(ReminderPlan.earlyOptions, id: \.self) { minutes in
+                        Text(minutes == 0 ? "Maya" : "\(minutes) daq").tag(minutes)
+                    }
+                }
+            }
+        } header: {
+            Text("Ogeysiisyada salaadda")
+        } footer: {
+            if reminders.isEnabled {
+                Text("\(reminders.scheduledCount) ogeysiis ayaa la jadwaleeyay. Liiska waa la cusbooneysiiyaa marka app-ka la furo.")
+            }
+        }
+    }
+
+    private func rescheduleReminders() {
+        Task { await reminders.reschedule(settings: settings) }
     }
 
     private func minuteOfDay(_ date: Date, zone: TimeZone) -> Int {

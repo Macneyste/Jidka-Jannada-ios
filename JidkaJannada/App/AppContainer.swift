@@ -10,8 +10,10 @@ final class AppContainer {
     let names: NamesProgress
     let dua: DuaStore
     let adhkar: AdhkarStore
+    let reminders: PrayerReminders
 
     init(defaults: UserDefaults, bundle: Bundle = .main) {
+        reminders = PrayerReminders(defaults: defaults)
         names = NamesProgress(defaults: defaults)
         dua = DuaStore(defaults: defaults)
         adhkar = AdhkarStore(defaults: defaults)
