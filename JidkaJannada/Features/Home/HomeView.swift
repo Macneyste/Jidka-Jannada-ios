@@ -13,6 +13,7 @@ struct HomeView: View {
         case qibla
         case tasbeeh
         case adhkar
+        case history
         case about
     }
 
@@ -48,6 +49,7 @@ struct HomeView: View {
             case .qibla: QiblaView()
             case .tasbeeh: TasbeehView()
             case .adhkar: AdhkarView(repository: repository, period: currentAdhkarPeriod)
+            case .history: HistoryView()
             case .about: AboutView()
             }
         }
@@ -139,6 +141,10 @@ struct HomeView: View {
                 tile(title: "Adkaar", icon: "sun.horizon")
             }
             .accessibilityIdentifier("home.adhkar")
+            NavigationLink(value: Route.history) {
+                tile(title: "Taariikh", icon: "chart.bar")
+            }
+            .accessibilityIdentifier("home.history")
         }
         .buttonStyle(.plain)
     }

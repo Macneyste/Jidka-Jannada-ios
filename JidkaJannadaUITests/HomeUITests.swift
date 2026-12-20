@@ -30,6 +30,35 @@ final class HomeUITests: XCTestCase {
     }
 
     @MainActor
+    func testHistoryStartsEmptyAndCountsTasbeehTaps() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        let history = app.buttons["home.history"]
+        XCTAssertTrue(history.waitForExistence(timeout: 10))
+        if !history.isHittable { app.swipeUp() }
+        history.tap()
+        XCTAssertTrue(app.staticTexts["history.empty"].waitForExistence(timeout: 5))
+
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let tasbeeh = app.buttons["home.tasbeeh"]
+        XCTAssertTrue(tasbeeh.waitForExistence(timeout: 5))
+        tasbeeh.tap()
+        let tap = app.buttons["tasbeeh.tap"]
+        XCTAssertTrue(tap.waitForExistence(timeout: 5))
+        tap.tap()
+
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(history.waitForExistence(timeout: 5))
+        if !history.isHittable { app.swipeUp() }
+        history.tap()
+        let today = app.descendants(matching: .any)["history.today"]
+        XCTAssertTrue(today.waitForExistence(timeout: 5))
+        XCTAssertTrue(today.label.contains("1"), "Today's total should include the tap: \(today.label)")
+    }
+
+    @MainActor
     func testAboutShowsBundledLicence() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing"]

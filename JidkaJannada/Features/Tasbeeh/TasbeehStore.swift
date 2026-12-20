@@ -48,9 +48,17 @@ final class TasbeehStore {
         save()
     }
 
-    /// Today's count for a dhikr (feeds History later).
+    /// Today's count for a dhikr.
     func todayCount(_ dhikr: Dhikr) -> Int {
         defaults.integer(forKey: "day_\(Self.dateKey(now()))_\(dhikr.id)")
+    }
+
+    /// History built from the daily counters (Android: StatsRepository).
+    func historySummary(zone: TimeZone = .current) -> StatsSummary {
+        StatsCalc.summarize(
+            StatsCalc.dailyTotals(from: defaults.dictionaryRepresentation()),
+            today: CivilDate(now(), in: zone)
+        )
     }
 
     private func save() {
