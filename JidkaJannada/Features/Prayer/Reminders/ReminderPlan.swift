@@ -19,7 +19,8 @@ enum ReminderPlan {
 
     /// - Parameters:
     ///   - days: consecutive days with their prayer times.
-    ///   - enabled: prayers whose bell is on.
+    ///   - enabled: prayers whose bell is on. Sunrise is always included and has no switch
+    ///     (Android: `SettingsStore.entriesFrom`), and like Android it also gets the early alert.
     static func plan(
         days: [(date: CivilDate, times: [Prayer: Int])],
         enabled: Set<Prayer>,
@@ -29,13 +30,13 @@ enum ReminderPlan {
     ) -> [PlannedReminder] {
         var result: [PlannedReminder] = []
         for (date, times) in days {
-            for prayer in Prayer.allCases where enabled.contains(prayer) {
+            for prayer in Prayer.allCases where prayer == .sunrise || enabled.contains(prayer) {
                 guard let minute = times[prayer], let at = date.date(atMinute: minute, in: zone) else { continue }
                 let base = "\(idPrefix)\(date.year)-\(date.month)-\(date.day).\(prayer.rawValue)"
                 if at > now {
                     result.append(PlannedReminder(id: "\(base).0", prayer: prayer, fireDate: at, prayerDate: at, earlyMinutes: 0))
                 }
-                if earlyMinutes > 0, prayer.isSalah {
+                if earlyMinutes > 0 {
                     let early = at.addingTimeInterval(TimeInterval(-earlyMinutes * 60))
                     if early > now {
                         result.append(PlannedReminder(id: "\(base).\(earlyMinutes)", prayer: prayer, fireDate: early,
@@ -47,12 +48,12 @@ enum ReminderPlan {
         return Array(result.sorted { $0.fireDate < $1.fireDate }.prefix(maximumPending))
     }
 
-    /// Somali notification title (Android: notif_title_now, notif_title_before, notif_sunrise).
+    /// Somali notification title (Android: NotificationHelper with notif_sunrise, notif_title_now, notif_title_before).
     static func title(for reminder: PlannedReminder) -> String {
-        if reminder.prayer == .sunrise { return "Qorraxdii way soo baxday" }
         if reminder.earlyMinutes > 0 {
             return "\(reminder.prayer.nameSomali): \(reminder.earlyMinutes) daqiiqo ayaa ka hadhay"
         }
+        if reminder.prayer == .sunrise { return "Qorraxdii way soo baxday" }
         return "Waa waqtiga \(reminder.prayer.nameSomali)"
     }
 }

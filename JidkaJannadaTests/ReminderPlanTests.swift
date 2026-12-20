@@ -22,9 +22,12 @@ final class ReminderPlanTests: XCTestCase {
         XCTAssertEqual(plan.first?.prayerDate, at(720))
     }
 
-    func testSunriseHasNoEarlyReminderAndDisabledPrayersAreSkipped() {
-        let plan = ReminderPlan.plan(days: [(day, times)], enabled: [.sunrise, .casar], earlyMinutes: 5, now: at(0), zone: zone)
-        XCTAssertEqual(plan.map(\.id), ["prayer.2026-12-20.sunrise.0", "prayer.2026-12-20.casar.5", "prayer.2026-12-20.casar.0"])
+    func testSunriseIsAlwaysRemindedAndDisabledPrayersAreSkipped() {
+        let plan = ReminderPlan.plan(days: [(day, times)], enabled: [.casar], earlyMinutes: 5, now: at(0), zone: zone)
+        XCTAssertEqual(plan.map(\.id), [
+            "prayer.2026-12-20.sunrise.5", "prayer.2026-12-20.sunrise.0",
+            "prayer.2026-12-20.casar.5", "prayer.2026-12-20.casar.0",
+        ])
     }
 
     func testPlanIsCappedForTheIOSPendingLimit() {
@@ -39,9 +42,11 @@ final class ReminderPlanTests: XCTestCase {
         let now = PlannedReminder(id: "a", prayer: .duhur, fireDate: at(720), prayerDate: at(720), earlyMinutes: 0)
         let early = PlannedReminder(id: "b", prayer: .casar, fireDate: at(920), prayerDate: at(930), earlyMinutes: 10)
         let sunrise = PlannedReminder(id: "c", prayer: .sunrise, fireDate: at(360), prayerDate: at(360), earlyMinutes: 0)
+        let earlySunrise = PlannedReminder(id: "d", prayer: .sunrise, fireDate: at(355), prayerDate: at(360), earlyMinutes: 5)
         XCTAssertEqual(ReminderPlan.title(for: now), "Waa waqtiga Duhur")
         XCTAssertEqual(ReminderPlan.title(for: early), "Casar: 10 daqiiqo ayaa ka hadhay")
         XCTAssertEqual(ReminderPlan.title(for: sunrise), "Qorraxdii way soo baxday")
+        XCTAssertEqual(ReminderPlan.title(for: earlySunrise), "Qorrax soo bax: 5 daqiiqo ayaa ka hadhay")
     }
 }
 
@@ -67,6 +72,8 @@ final class PrayerRemindersTests: XCTestCase {
         XCTAssertTrue(reloaded.isEnabled)
         XCTAssertFalse(reloaded.isOn(.subax))
         XCTAssertTrue(reloaded.isOn(.duhur))
+        await reloaded.setPrayer(.sunrise, on: false, settings: settings)
+        XCTAssertTrue(reloaded.isOn(.sunrise), "Sunrise has no switch")
         XCTAssertEqual(reloaded.earlyMinutes, 5)
         let plan = reloaded.plan(settings: settings)
         XCTAssertFalse(plan.isEmpty)

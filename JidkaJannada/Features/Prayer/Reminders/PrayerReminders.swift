@@ -40,7 +40,8 @@ final class PrayerReminders {
         enabledPrayers = Set(Prayer.allCases.filter { defaults.object(forKey: Key.prayer($0)) as? Bool ?? true })
     }
 
-    func isOn(_ prayer: Prayer) -> Bool { enabledPrayers.contains(prayer) }
+    /// Sunrise has no switch and is always reminded, as on Android.
+    func isOn(_ prayer: Prayer) -> Bool { prayer == .sunrise || enabledPrayers.contains(prayer) }
 
     /// Turning on asks for permission; if it is refused the switch stays off.
     func setEnabled(_ on: Bool, settings: PrayerSettings) async {
@@ -55,6 +56,7 @@ final class PrayerReminders {
     }
 
     func setPrayer(_ prayer: Prayer, on: Bool, settings: PrayerSettings) async {
+        guard prayer.isSalah else { return }
         if on { enabledPrayers.insert(prayer) } else { enabledPrayers.remove(prayer) }
         defaults.set(on, forKey: Key.prayer(prayer))
         await reschedule(settings: settings)

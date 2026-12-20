@@ -82,7 +82,7 @@ struct PrayerView: View {
             }
 
             if reminders.isEnabled {
-                ForEach(Prayer.allCases, id: \.self) { prayer in
+                ForEach(Prayer.allCases.filter(\.isSalah), id: \.self) { prayer in
                     Toggle(prayer.nameSomali, isOn: Binding(
                         get: { reminders.isOn(prayer) },
                         set: { on in Task { await reminders.setPrayer(prayer, on: on, settings: settings) } }
@@ -101,7 +101,7 @@ struct PrayerView: View {
             Text("Ogeysiisyada salaadda")
         } footer: {
             if reminders.isEnabled {
-                Text("\(reminders.scheduledCount) ogeysiis ayaa la jadwaleeyay. Liiska waa la cusbooneysiiyaa marka app-ka la furo.")
+                Text("Qorrax soo bax had iyo jeer waa la xasuusiyaa. \(reminders.scheduledCount) ogeysiis ayaa la jadwaleeyay; liiska waa la cusbooneysiiyaa marka app-ka la furo.")
             }
         }
     }
