@@ -16,11 +16,14 @@ struct RootView: View {
         }
         .tint(Palette.green)
         .environment(container.reading)
+        .environment(container.prayer)
     }
 
     @ViewBuilder
     private func rootContent(for tab: AppTab) -> some View {
         switch tab {
+        case .prayer:
+            PrayerView()
         case .quran:
             QuranListView(repository: container.quran)
         default:

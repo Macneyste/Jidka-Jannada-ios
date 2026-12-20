@@ -5,10 +5,12 @@ import Foundation
 final class AppContainer {
     let quran: QuranRepository
     let reading: ReadingStore
+    let prayer: PrayerSettings
 
     init(defaults: UserDefaults, bundle: Bundle = .main) {
         quran = QuranRepository(bundle: bundle)
         reading = ReadingStore(defaults: defaults)
+        prayer = PrayerSettings(defaults: defaults)
     }
 
     /// UI tests launch with `-ui-testing` and get empty, throw-away settings.
