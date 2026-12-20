@@ -5,4 +5,4 @@
 *.otf binary
 *.pdf binary
 # Licence texts are kept verbatim.
-docs/licenses/*.txt -whitespace
+JidkaJannada/Resources/Licenses/*.txt -whitespace

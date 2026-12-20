@@ -13,6 +13,7 @@ struct HomeView: View {
         case qibla
         case tasbeeh
         case adhkar
+        case about
     }
 
     var body: some View {
@@ -33,12 +34,21 @@ struct HomeView: View {
         }
         .background(Palette.creamPanel)
         .navigationTitle("Jidka Jannada")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink(value: Route.about) {
+                    Label("Ku saabsan", systemImage: "info.circle")
+                }
+                .accessibilityIdentifier("home.about")
+            }
+        }
         .navigationDestination(for: VerseRef.self) { ReaderView(repository: repository, start: $0) }
         .navigationDestination(for: Route.self) { route in
             switch route {
             case .qibla: QiblaView()
             case .tasbeeh: TasbeehView()
             case .adhkar: AdhkarView(repository: repository, period: currentAdhkarPeriod)
+            case .about: AboutView()
             }
         }
         .task {

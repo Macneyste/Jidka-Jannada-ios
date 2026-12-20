@@ -1,0 +1,61 @@
+import Foundation
+
+/// Licence texts bundled with the app (`Resources/Licenses`), as the OFL, Apache and MIT licences require.
+enum BundledLicense: String, CaseIterable, Identifiable {
+    case ofl = "OFL-Amiri"
+    case apache = "Apache-2.0"
+    case mit = "MIT-SeenArabic"
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .ofl: "SIL Open Font License 1.1 (Amiri)"
+        case .apache: "Apache License 2.0 (muslim-data-flutter)"
+        case .mit: "MIT License (Seen Arabic)"
+        }
+    }
+
+    func text(bundle: Bundle = .main) -> String? {
+        guard let url = bundle.url(forResource: rawValue, withExtension: "txt") else { return nil }
+        return try? String(contentsOf: url, encoding: .utf8)
+    }
+}
+
+/// Somali About, privacy and source texts (Android: about_app, privacy_body, about_sources).
+enum AboutContent {
+    struct Source: Hashable {
+        let title: String
+        let detail: String
+    }
+
+    static let app = "Jidka Jannada: app Islaami ah oo Soomaali ah, offline ah. Xayeysiis, akoon iyo raadraac ma laha."
+
+    /// iOS differs from Android here: no location is used, so nothing is sent to a location service.
+    static let privacy = "Ma lihin server aan xogtaada ku ururinno, mana jiraan xayeysiis, akoon ama raadraac. "
+        + "Waqtiyada salaadda iyo Qibla waxaa lagu xisaabiyaa qalabkaaga iyadoo la adeegsanayo magaalada aad dooratay; goobtaada lama weydiiyo. "
+        + "Ogeysiisyada salaadda waxaa jadwaleeya telefoonkaaga. "
+        + "Akhriska, calaamadaha, tirinta, dejimaha iyo duada aad doorato qalabkaaga ayay ku kaydsan yihiin."
+
+    static let sources: [Source] = [
+        Source(title: "Qoraalka Quraanka",
+               detail: "Tanzil Project (tanzil.net) iyo quran-json, CC BY. Qoraalka lama beddelin."),
+        Source(title: "Bogagga Mushafka",
+               detail: "Bilowga 604-ta bog ee Mushafka Madiina: Tanzil quran-data, CC BY 3.0."),
+        Source(title: "Farta",
+               detail: "Amiri iyo Amiri Quran, The Amiri Project Authors, SIL OFL 1.1."),
+        Source(title: "Adkaarta",
+               detail: "Seen Arabic, Morning-And-Evening-Adhkar-DB (MIT) iyo my-prayers/muslim-data-flutter (Apache 2.0)."),
+        Source(title: "Duada",
+               detail: "Duada Quraanka: Tanzil. Xisnul Muslim: my-prayers/muslim-data-flutter v2.7.0 (Apache 2.0), kaliya kuwa Al-Bukhari ama Muslim; tilmaamaha qaar waa laga saaray."),
+    ]
+
+    static let reviewNote = "Macnayaasha Soomaaliga ee duada, adkaarta iyo magacyada weli culimo ma hubin."
+
+    static func versionLabel(bundle: Bundle = .main) -> String {
+        let info = bundle.infoDictionary ?? [:]
+        let version = info["CFBundleShortVersionString"] as? String ?? "?"
+        guard let build = info["CFBundleVersion"] as? String else { return version }
+        return "\(version) (\(build))"
+    }
+}

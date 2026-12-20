@@ -28,4 +28,27 @@ final class HomeUITests: XCTestCase {
         card.tap()
         XCTAssertTrue(app.staticTexts["prayer.countdown"].waitForExistence(timeout: 5))
     }
+
+    @MainActor
+    func testAboutShowsBundledLicence() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        let about = app.buttons["home.about"]
+        XCTAssertTrue(about.waitForExistence(timeout: 10))
+        about.tap()
+
+        let link = app.buttons["about.license.OFL-Amiri"]
+        var swipes = 0
+        while !link.exists && swipes < 6 {
+            app.swipeUp()
+            swipes += 1
+        }
+        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        link.tap()
+        let text = app.staticTexts["about.licenseText"]
+        XCTAssertTrue(text.waitForExistence(timeout: 5))
+        XCTAssertTrue(text.label.contains("SIL OPEN FONT LICENSE"))
+    }
 }
