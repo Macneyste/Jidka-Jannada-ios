@@ -74,6 +74,30 @@ final class HomeUITests: XCTestCase {
     }
 
     @MainActor
+    func testActivityCountsTimeSpentInAnArea() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        app.tabBars.buttons["Salaad"].tap()
+        XCTAssertTrue(app.staticTexts["prayer.countdown"].waitForExistence(timeout: 10))
+        sleep(3)
+        app.tabBars.buttons["Hoyga"].tap()
+
+        let activity = app.buttons["home.activity"]
+        var swipes = 0
+        while !(activity.exists && activity.isHittable) && swipes < 4 {
+            app.swipeUp()
+            swipes += 1
+        }
+        activity.tap()
+        let today = app.descendants(matching: .any)["activity.today"]
+        XCTAssertTrue(today.waitForExistence(timeout: 5))
+        XCTAssertNotNil(today.label.range(of: "[1-9]", options: .regularExpression), "Expected time today: \(today.label)")
+        XCTAssertTrue(app.descendants(matching: .any)["activity.area.prayer"].exists)
+    }
+
+    @MainActor
     func testAboutShowsBundledLicence() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing"]

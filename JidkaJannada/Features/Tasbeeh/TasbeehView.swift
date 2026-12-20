@@ -40,6 +40,7 @@ struct TasbeehView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Palette.creamPanel)
         .navigationTitle("Tasbeeh")
+        .tracksUsage(.tasbeeh)
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.impact(weight: .light), trigger: tapTick)
         .sensoryFeedback(.success, trigger: fillTick)

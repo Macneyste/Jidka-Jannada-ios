@@ -13,6 +13,7 @@ struct PrayerView: View {
         }
         .background(Palette.creamPanel)
         .navigationTitle("Waqtiyada salaadda")
+        .tracksUsage(.prayer)
         .sheet(item: $editing) { prayer in
             PrayerTimeEditor(prayer: prayer, initialMinute: settings.manualTimes[prayer] ?? 12 * 60) { minute in
                 settings.setTime(prayer, minute: minute)

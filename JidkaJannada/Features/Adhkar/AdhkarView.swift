@@ -48,6 +48,7 @@ struct AdhkarView: View {
         .padding(.top, 8)
         .background(Palette.creamPanel)
         .navigationTitle("Adkaar")
+        .tracksUsage(.adhkar)
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: period) { _, newValue in page = AdhkarCatalog.items(for: newValue).first?.id }
         .task {

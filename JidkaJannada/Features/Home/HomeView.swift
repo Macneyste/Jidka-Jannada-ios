@@ -7,6 +7,7 @@ struct HomeView: View {
 
     @Environment(ReadingStore.self) private var reading
     @Environment(PrayerSettings.self) private var prayer
+    @Environment(UsageStore.self) private var usage
     @State private var surahNames: [Int: String] = [:]
 
     enum Route: Hashable {
@@ -14,6 +15,7 @@ struct HomeView: View {
         case tasbeeh
         case adhkar
         case history
+        case activity
         case about
     }
 
@@ -28,6 +30,7 @@ struct HomeView: View {
                 }
                 continueCard
                 tools
+                engagement
             }
             .padding(20)
             .frame(maxWidth: 720)
@@ -50,6 +53,7 @@ struct HomeView: View {
             case .tasbeeh: TasbeehView()
             case .adhkar: AdhkarView(repository: repository, period: currentAdhkarPeriod)
             case .history: HistoryView()
+            case .activity: ActivityView()
             case .about: AboutView()
             }
         }
@@ -152,6 +156,11 @@ struct HomeView: View {
             .accessibilityIdentifier("home.history")
         }
         .buttonStyle(.plain)
+    }
+
+    private var engagement: some View {
+        let _ = usage.revision
+        return EngagementCard(weekMinutes: usage.weekAppMinutes())
     }
 
     private var currentAdhkarPeriod: AdhkarPeriod {

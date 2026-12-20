@@ -30,6 +30,7 @@ struct DuaHomeView: View {
         }
         .background(Palette.creamPanel)
         .navigationTitle("Dua")
+        .tracksUsage(.dua)
         .task { await load() }
     }
 
@@ -157,6 +158,7 @@ struct DuaListView: View {
             .scrollContentBackground(.hidden)
             .background(Palette.creamPanel)
             .navigationTitle(title)
+            .tracksUsage(.dua)
     }
 }
 
@@ -247,6 +249,7 @@ struct DuaDetailView: View {
         }
         .background(Palette.creamPanel)
         .navigationBarTitleDisplayMode(.inline)
+        .tracksUsage(.dua)
         .onAppear { store.markRecent(dua.id) }
         .onChange(of: currentID) { _, id in
             store.markRecent(id)

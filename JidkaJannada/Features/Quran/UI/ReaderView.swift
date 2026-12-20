@@ -46,6 +46,7 @@ struct ReaderView: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
+        .tracksUsage(.quran)
         .statusBarHidden(!showBars)
         .task { await load() }
     }

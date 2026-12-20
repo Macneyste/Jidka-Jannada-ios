@@ -24,7 +24,17 @@ struct RootView: View {
         .environment(container.adhkar)
         .environment(container.reminders)
         .environment(container.locator)
+        .environment(container.usage)
+        .environment(container.tracker)
+        .task {
+            // Save counted time regularly so totals stay current (Android: TrackAppTime, every 15 s).
+            while !Task.isCancelled {
+                try? await Task.sleep(for: UsageTracker.flushInterval)
+                container.tracker.flush()
+            }
+        }
         .onChange(of: scenePhase, initial: true) { _, phase in
+            container.tracker.setActive(phase == .active)
             guard phase == .active else { return }
             Task {
                 // Follow the device when the user chose "Isticmaal goobtayda"; never prompt here (Android: refresh(onlyIfGps)).

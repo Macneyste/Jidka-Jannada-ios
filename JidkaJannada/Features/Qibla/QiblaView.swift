@@ -47,6 +47,7 @@ struct QiblaView: View {
         }
         .background(Palette.creamPanel)
         .navigationTitle("Qibla")
+        .tracksUsage(.qibla)
         .onAppear { compass.start() }
         .onDisappear { compass.stop() }
     }

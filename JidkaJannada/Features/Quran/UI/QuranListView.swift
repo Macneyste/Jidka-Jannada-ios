@@ -22,6 +22,7 @@ struct QuranListView: View {
         content
             .background(Palette.creamPanel)
             .navigationTitle("Quraan")
+            .tracksUsage(.quran)
             .navigationDestination(for: VerseRef.self) { ref in
                 ReaderView(repository: repository, start: ref)
             }

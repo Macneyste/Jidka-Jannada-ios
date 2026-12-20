@@ -38,6 +38,7 @@ struct NamesView: View {
         .scrollContentBackground(.hidden)
         .background(Palette.creamPanel)
         .navigationTitle("Magacyada Alle")
+        .tracksUsage(.names)
         .searchable(text: $query, prompt: "Raadi magac ama macne")
         .task {
             guard names.isEmpty else { return }
