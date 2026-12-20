@@ -12,6 +12,7 @@ struct HomeView: View {
     enum Route: Hashable {
         case qibla
         case tasbeeh
+        case adhkar
     }
 
     var body: some View {
@@ -37,6 +38,7 @@ struct HomeView: View {
             switch route {
             case .qibla: QiblaView()
             case .tasbeeh: TasbeehView()
+            case .adhkar: AdhkarView(repository: repository, period: currentAdhkarPeriod)
             }
         }
         .task {
@@ -123,8 +125,18 @@ struct HomeView: View {
                 tile(title: "Tasbeeh", icon: "circle.hexagongrid")
             }
             .accessibilityIdentifier("home.tasbeeh")
+            NavigationLink(value: Route.adhkar) {
+                tile(title: "Adkaar", icon: "sun.horizon")
+            }
+            .accessibilityIdentifier("home.adhkar")
         }
         .buttonStyle(.plain)
+    }
+
+    private var currentAdhkarPeriod: AdhkarPeriod {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = prayer.zone
+        return AdhkarPeriod.at(hour: calendar.component(.hour, from: Date()))
     }
 
     private func card(title: String, detail: String, icon: String) -> some View {

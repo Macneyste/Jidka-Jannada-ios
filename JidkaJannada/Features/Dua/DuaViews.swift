@@ -49,6 +49,18 @@ struct DuaHomeView: View {
                 switch tab {
                 case .categories:
                     NavigationLink {
+                        AdhkarView(repository: repository, period: .subax)
+                    } label: {
+                        CategoryRow(title: "Adkaarta Subax", count: AdhkarCatalog.items(for: .subax).count, icon: "sunrise")
+                    }
+                    .accessibilityIdentifier("dua.adhkar.subax")
+                    NavigationLink {
+                        AdhkarView(repository: repository, period: .masaa)
+                    } label: {
+                        CategoryRow(title: "Adkaarta Masaa", count: AdhkarCatalog.items(for: .masaa).count, icon: "sunset")
+                    }
+                    .accessibilityIdentifier("dua.adhkar.masaa")
+                    NavigationLink {
                         DuaListView(title: "Duca Quraanka", duas: library.quranDuas)
                     } label: {
                         CategoryRow(title: "Duca Quraanka", count: library.quranDuas.count, icon: "book.fill")

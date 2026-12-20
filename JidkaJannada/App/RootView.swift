@@ -20,6 +20,7 @@ struct RootView: View {
         .environment(container.tasbeeh)
         .environment(container.names)
         .environment(container.dua)
+        .environment(container.adhkar)
     }
 
     @ViewBuilder
