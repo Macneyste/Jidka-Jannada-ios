@@ -1,0 +1,73 @@
+# Android parity checklist
+
+Reference: the public Android repository `Macneyste/jidkaJannada` (branch `main`, read only).
+Status values: **Done** (implemented and covered by tests that passed in CI), **Implemented, CI pending**, **Partial**, **Pending**, **Blocked**.
+Simulator and CI results are not physical-device results. No item has been checked on a physical device yet.
+
+## App shell
+
+| Area | Android evidence | iOS implementation | Tests | Status / blockers |
+|---|---|---|---|---|
+| Five tabs: Hoyga, Salaad, Quraan, Dua, Magacyada Alle | `navigation/AppNav.kt` | `App/AppTab.swift`, `App/RootView.swift` | `AppShellTests`, `LaunchUITests` | Done |
+| Green, cream and gold palette, light and dark | `core/ui/theme/Color.kt` | `Core/Theme/Palette.swift` | `AppShellTests` | Done |
+| Amiri and Amiri Quran fonts | `res/font/`, `LICENSES.md` | `Core/Theme/AppFonts.swift` | `AppFontsTests` | Done. `sura_names.ttf` not copied: its licence is not documented |
+| Home dashboard: dates, next prayer, continue reading, and the Adkaar, Qibla, Tasbeeh, Dua and Taariikh tiles in Android order | `feature/home/HomeScreen.kt` | `Features/Home/HomeView.swift` | `HomeUITests` | Done for the dashboard; the Dua and Taariikh tiles are CI pending |
+| About: app text, privacy, sources, version and copyright | `feature/more/MoreScreens.kt` (`AboutScreen`) | `Features/About/`, info button on Home | `AboutTests`, `HomeUITests` | Done. Privacy text describes iOS: location only on request, place names from Apple instead of Google. Full OFL, Apache 2.0 and MIT texts are bundled and shown in the app |
+| Drawer menu (location, settings) | `feature/more/DrawerMenu.kt` | – | – | Pending |
+| Language choice: Somali, English, French, Arabic | `core/locale/`, `values-*/strings.xml` | Somali strings only | – | Pending |
+| App icon | `design/icon/icon.svg`, `play-store/graphics/icon-512.png` | Empty `AppIcon` set | – | Pending: needs a 1024×1024 PNG approved by the owner |
+
+## Quran
+
+| Area | Android evidence | iOS implementation | Tests | Status / blockers |
+|---|---|---|---|---|
+| Offline Tanzil Uthmani text, 114 surahs, 6236 verses | `assets/quran.json`, `QuranRepository.kt` | Same file, `Features/Quran/Data/` | `QuranDataTests` | Done |
+| Madinah Mushaf, 604 pages | `assets/quran_pages.txt`, `QuranPages.kt` | Same file, `QuranPages.swift` | `QuranDataTests` (page 293, every verse once, last page) | Done |
+| Juz table and lookup | `Juz.kt` | `Juz` in `QuranPages.swift` | `QuranDataTests` | Done |
+| Bismillah header except surahs 1 and 9 | `ReaderScreen.kt` (Block) | `QuranText.showsBismillahHeader` | `QuranDataTests` | Done |
+| Surah and Juz index, search, continue reading | `QuranListScreen.kt`, `QuranViewModels.kt` | `QuranListView.swift` | `QuranUITests` | Done |
+| Reader: right-to-left pages, bars on tap, font size 18–48, single bookmark, dark page, share text, index | `ReaderScreen.kt` | `ReaderView.swift`, `MushafPageView.swift` | `MushafTextTests`, `ReadingStoreTests`, `QuranUITests` | Done |
+| Last read saved when the reader opens and per settled page | `ReaderViewModel.onPage` | `ReadingStore.setLastRead` | `ReadingStoreTests`, `QuranUITests` | Done |
+| Decorative opening pages, page-curl animation, page-turn sound | `OpeningPage.kt`, `PageCurl.kt`, `PageTurnSound.kt` | – | – | Pending (visual only) |
+| "Waan xifdiyay" memorised verses (Journey) | `ReaderScreen.kt`, `JourneyStore.kt` | – | – | Pending, depends on Journey |
+| Somali Quran translation | Not present on Android | Not added | – | Not planned without an authorised translation |
+
+## Prayer, location and Qibla
+
+| Area | Android evidence | iOS implementation | Tests | Status / blockers |
+|---|---|---|---|---|
+| Offline prayer time calculation, five methods, Africa/Mogadishu default | `PrayerTimesCalc.kt`, `CalcMethodTest.kt` | `Features/Prayer/Data/PrayerTimes.swift` | `PrayerTimesTests`, `PrayerSettingsTests` | Done. Values match the Android algorithm; they are not official mosque times |
+| Next prayer and countdown | `PrayerScreen.kt`, `PrayerCountdown.kt` | `Features/Prayer/UI/PrayerView.swift` | `PrayerTimesTests`, `PrayerUITests` | Done |
+| Manual prayer times (Auto switch off) | `core/data/SettingsStore.kt` (`setPrayerAuto`, `prayer_time_*`), `PrayerScreen.kt` (`TimeDialog`) | `PrayerSettings.setAuto` / `setTime`, time picker in `PrayerView.swift` | `PrayerSettingsTests`, `PrayerUITests` | Implemented, CI pending. As on Android, turning Auto off copies today's times, they repeat daily, and the city and method pickers are hidden |
+| Reminders at the time or 5/10/15 minutes before, per-prayer switches | `feature/prayer/reminder/`, `Prayer.kt` (`ReminderOffsets`) | `Features/Prayer/Reminders/` | `ReminderPlanTests`, `PrayerRemindersTests`, `PrayerUITests` | Done in CI. As on Android, sunrise has no switch and is always reminded, and the early alert applies to sunrise too. Permission is asked only when the switch is turned on. iOS allows 64 pending notifications, so at most 60 are planned and the list is refilled when the app opens. Delivery needs a physical-device check |
+| Adhan sound choice | `feature/prayer/reminder/` | System notification sound | – | Not copied: the Makkah adhan licence is unverified on Android |
+| City picker (15 cities) | `feature/location/` | `Cities` in `PrayerTimes.swift`, pickers in `PrayerView.swift` | `PrayerSettingsTests` | Done |
+| Optional coarse location ("Isticmaal goobtayda") | `feature/location/LocationProvider.kt`, `LocationViewModel.kt`, `SettingsStore.effectiveCity` | `Features/Location/DeviceLocator.swift`, `PrayerSettings.setDeviceLocation` | `DeviceLocationTests`, `PrayerUITests` | Implemented, CI pending. Permission is asked only when the button is tapped; denial falls back to the city list. Same keys and GPS default as Android; device location follows the device time zone. The place name comes from Apple reverse geocoding (Android uses Google). Needs a physical-device check |
+| Place search and recent places | `feature/location/LocationPickerScreen.kt`, `PlaceGeocoder.kt`, `Place.kt` | – | – | Pending |
+| Qibla bearing and compass | `QiblaMath.kt`, `QiblaScreen.kt` | `Features/Qibla/` | `QiblaMathTests` | Done in CI; sensor behaviour needs a physical device |
+| Hijri date | `core/date/HijriDate.kt` | `Core/Date/HijriDate.swift` | `PrayerTimesTests` | Done |
+
+## Remembrance
+
+| Area | Android evidence | iOS implementation | Tests | Status / blockers |
+|---|---|---|---|---|
+| Tasbeeh 33×3 with haptics, skip and reset | `feature/tasbeeh/` | `Features/Tasbeeh/` | `TasbeehTests`, `TasbeehUITests` | Done. Tap sounds not copied: their licence is unknown |
+| Morning, evening, after-prayer, sleep and daily adhkar | `feature/adhkar/` (Seen-Arabic, MIT) | `Features/Adhkar/` | `AdhkarTests`, `AdhkarUITests` | Done. Android notes the texts still need scholarly review |
+| Duas (Quranic and Hisn al-Muslim), favourites, recent, counter | `assets/dua.json` (Apache 2.0), `feature/dua/` | `Features/Dua/` | `DuaTests`, `DuaUITests` | Done. Meanings marked unverified on Android |
+| 99 Names with learning progress | `assets/names.json`, `feature/names/` | `Features/Names/` | `NamesTests`, `NamesUITests` | Done. Names marked unverified on Android. The `.ogg` recordings are not used (iOS cannot play them); Arabic text-to-speech is used instead |
+| Tasbeeh history: today, week, streak, challenges, last 7 days, per dhikr | `feature/history/HistoryScreen.kt`, `StatsRepository.kt` | `Features/History/`, Taariikh tile on Home | `HistoryStatsTests`, `HomeUITests` | Implemented, CI pending. Reads the same `day_<date>_<id>` counters as Android |
+| Activity (app usage) and Journey (goals, memorised verses) | `feature/history/ActivityScreen.kt`, `feature/journey/` | – | – | Pending |
+
+## Protected audio and links
+
+| Area | Android evidence | iOS implementation | Status / blockers |
+|---|---|---|---|
+| `/api/challenge`, `/api/session`, `/api/reciters`, `/api/audio` | `site/api/`, `docs/AUDIO_SECURITY.md` | – | **Blocked.** `/api/session` accepts only a Google Play Integrity token for `com.jidkajannada`. iOS needs a server change that verifies Apple App Attest; the backend is not changed from this repository. The Android app on `main` has no INTERNET permission and no audio client |
+| Encrypted offline downloads | `docs/AUDIO_SECURITY.md` | – | Blocked by the above |
+| `https://jidkajannada.macneyste.com/listen/...` links | `docs/APP_LINKS.md`, `site/listen.js` | – | Pending. Needs Associated Domains and a server `apple-app-site-association` file |
+
+## Not taken from Android
+- Android release tooling, Play Store listing, signing and `assetlinks.json`.
+- The Makkah adhan recording (licence unverified).
+- Tasbeeh tap sounds (licence unknown).
+- `sura_names.ttf` (licence not documented).
