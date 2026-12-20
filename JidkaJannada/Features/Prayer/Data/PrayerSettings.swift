@@ -43,17 +43,19 @@ final class PrayerSettings {
         self.defaults = defaults
         let storedCity = defaults.string(forKey: Key.city)
         selectedCity = Cities.byID(storedCity)
+        var location: DeviceLocation?
         if let latitude = defaults.object(forKey: Key.latitude) as? Double,
            let longitude = defaults.object(forKey: Key.longitude) as? Double {
-            deviceLocation = DeviceLocation(
+            location = DeviceLocation(
                 latitude: latitude,
                 longitude: longitude,
                 name: defaults.string(forKey: Key.name),
                 country: defaults.string(forKey: Key.country)
             )
         }
+        deviceLocation = location
         // Same default as Android: GPS when a location is stored or no city was ever chosen.
-        let mode = defaults.string(forKey: Key.placeMode) ?? (deviceLocation != nil || storedCity == nil ? "gps" : "manual")
+        let mode = defaults.string(forKey: Key.placeMode) ?? (location != nil || storedCity == nil ? "gps" : "manual")
         usesDeviceLocation = mode == "gps"
         method = CalcMethod.byKey(defaults.string(forKey: Key.method))
         isAuto = defaults.object(forKey: Key.auto) as? Bool ?? true
