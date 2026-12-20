@@ -39,6 +39,16 @@ CI (`.github/workflows/ios.yml`) runs the same command on a macOS runner for eve
 
 UI tests launch the app with `-ui-testing`, which uses throw-away settings.
 
+## See the app without a Mac or an iPhone
+
+The "App tour" workflow (`.github/workflows/tour.yml`) runs the app on an iPhone simulator, takes a screenshot of each main screen in light and dark mode, and records a video of the walk-through. To use it:
+
+1. Open the repository's **Actions** tab and choose **App tour (screenshots and video)**.
+2. Press **Run workflow** on the `main` branch.
+3. When the run finishes, download the `jidka-jannada-tour` artifact from the run page. It is kept for 14 days.
+
+The tour is the `ScreenshotTour` UI test. Normal test runs skip it. Simulator screenshots are not physical-device results.
+
 ## Content and licences
 
 Quran text, fonts, adhkar and duas come from openly licensed sources. See `LICENSES.md`.
