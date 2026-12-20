@@ -7,8 +7,10 @@ final class AppContainer {
     let reading: ReadingStore
     let prayer: PrayerSettings
     let tasbeeh: TasbeehStore
+    let names: NamesProgress
 
     init(defaults: UserDefaults, bundle: Bundle = .main) {
+        names = NamesProgress(defaults: defaults)
         quran = QuranRepository(bundle: bundle)
         reading = ReadingStore(defaults: defaults)
         prayer = PrayerSettings(defaults: defaults)

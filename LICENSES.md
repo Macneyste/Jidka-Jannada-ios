@@ -10,5 +10,9 @@
 - Amiri 1.000, https://github.com/aliftype/amiri, Copyright 2010-2022 The Amiri Project Authors.
 - **SIL Open Font License 1.1**, full text: [docs/licenses/OFL-Amiri.txt](docs/licenses/OFL-Amiri.txt). The font files are unmodified; only the file names differ.
 
+## Names of Allah (`JidkaJannada/Resources/Names/names.json`)
+- The list, readings and Somali meanings belong to the Jidka Jannada app (same file as Android, `needsReview: true`).
+- The meanings have not yet been checked by scholars; the app says so on the Names screen.
+
 ## Mushaf pages (`JidkaJannada/Resources/Quran/quran_pages.txt`)
 - Start verse of each of the 604 Madinah Mushaf pages, from Tanzil `quran-data.xml` (metadata, CC BY 3.0, https://tanzil.net).

@@ -1,0 +1,897 @@
+{
+  "version": 1,
+  "needsReview": true,
+  "names": [
+    {
+      "id": 1,
+      "ar": "الرَّحْمَٰنُ",
+      "latin": "Ar-Raxmaan",
+      "so": "Naxariistaha guud",
+      "en": "General mercy",
+      "fr": "Miséricorde générale",
+      "ar_meaning": "الرحمة العامة"
+    },
+    {
+      "id": 2,
+      "ar": "الرَّحِيمُ",
+      "latin": "Ar-Raxiim",
+      "so": "Naxariistaha gaarka ah",
+      "en": "Special mercy",
+      "fr": "Miséricorde spéciale",
+      "ar_meaning": "رحمة خاصة"
+    },
+    {
+      "id": 3,
+      "ar": "الْمَلِكُ",
+      "latin": "Al-Malik",
+      "so": "Boqorka",
+      "en": "The king",
+      "fr": "Le roi",
+      "ar_meaning": "الملك"
+    },
+    {
+      "id": 4,
+      "ar": "الْقُدُّوسُ",
+      "latin": "Al-Qudduus",
+      "so": "Kan daahirka ah",
+      "en": "The pure one",
+      "fr": "Le pur",
+      "ar_meaning": "النقي"
+    },
+    {
+      "id": 5,
+      "ar": "السَّلَامُ",
+      "latin": "As-Salaam",
+      "so": "Kan nabadgelyada bixiya",
+      "en": "The one who provides security",
+      "fr": "Celui qui assure la sécurité",
+      "ar_meaning": "هو الذي يوفر الأمن"
+    },
+    {
+      "id": 6,
+      "ar": "الْمُؤْمِنُ",
+      "latin": "Al-Mu'min",
+      "so": "Kan ammaanka siiya",
+      "en": "The one who gives security",
+      "fr": "Celui qui donne la sécurité",
+      "ar_meaning": "هو الذي يعطي الأمان"
+    },
+    {
+      "id": 7,
+      "ar": "الْمُهَيْمِنُ",
+      "latin": "Al-Muhaymin",
+      "so": "Kan wax walba ilaaliya",
+      "en": "The one who preserves everything",
+      "fr": "Celui qui préserve tout",
+      "ar_meaning": "هو الذي يحفظ كل شيء"
+    },
+    {
+      "id": 8,
+      "ar": "الْعَزِيزُ",
+      "latin": "Al-Caziiz",
+      "so": "Kan awoodda leh ee aan laga adkaan",
+      "en": "The mighty and invincible",
+      "fr": "Le puissant et l'invincible",
+      "ar_meaning": "الجبار الذي لا يقهر"
+    },
+    {
+      "id": 9,
+      "ar": "الْجَبَّارُ",
+      "latin": "Al-Jabbaar",
+      "so": "Kan wax walba ka sarreeya",
+      "en": "The one who is above all",
+      "fr": "Celui qui est avant tout",
+      "ar_meaning": "الذي هو فوق كل شيء"
+    },
+    {
+      "id": 10,
+      "ar": "الْمُتَكَبِّرُ",
+      "latin": "Al-Mutakabbir",
+      "so": "Kan weynida iska leh",
+      "en": "The one who belongs to greatness",
+      "fr": "Celui qui appartient à la grandeur",
+      "ar_meaning": "الذي ينتمي إلى العظمة"
+    },
+    {
+      "id": 11,
+      "ar": "الْخَالِقُ",
+      "latin": "Al-Khaaliq",
+      "so": "Abuuraha",
+      "en": "The Creator",
+      "fr": "Le Créateur",
+      "ar_meaning": "الخالق"
+    },
+    {
+      "id": 12,
+      "ar": "الْبَارِئُ",
+      "latin": "Al-Baari'",
+      "so": "Kan wax ka dhex saara waxla'aan",
+      "en": "He who brings something out of nothing",
+      "fr": "Celui qui fait sortir quelque chose de rien",
+      "ar_meaning": "هو الذي يخرج شيئا من لا شيء"
+    },
+    {
+      "id": 13,
+      "ar": "الْمُصَوِّرُ",
+      "latin": "Al-Musawwir",
+      "so": "Qaab-yeelaha",
+      "en": "The shaper",
+      "fr": "Le façonneur",
+      "ar_meaning": "المشكل"
+    },
+    {
+      "id": 14,
+      "ar": "الْغَفَّارُ",
+      "latin": "Al-Ghaffaar",
+      "so": "Dambi-dhaafka badan",
+      "en": "Too much guilt",
+      "fr": "Trop de culpabilité",
+      "ar_meaning": "الكثير من الذنب"
+    },
+    {
+      "id": 15,
+      "ar": "الْقَهَّارُ",
+      "latin": "Al-Qahhaar",
+      "so": "Kan wax walba ka adkaada",
+      "en": "The one who overcomes everything",
+      "fr": "Celui qui surmonte tout",
+      "ar_meaning": "الشخص الذي يتغلب على كل شيء"
+    },
+    {
+      "id": 16,
+      "ar": "الْوَهَّابُ",
+      "latin": "Al-Wahhaab",
+      "so": "Hibeeyaha",
+      "en": "The giver",
+      "fr": "Le donneur",
+      "ar_meaning": "المعطي"
+    },
+    {
+      "id": 17,
+      "ar": "الرَّزَّاقُ",
+      "latin": "Ar-Razzaaq",
+      "so": "Arsaaq-bixiyaha",
+      "en": "Provider",
+      "fr": "Fournisseur",
+      "ar_meaning": "مزود"
+    },
+    {
+      "id": 18,
+      "ar": "الْفَتَّاحُ",
+      "latin": "Al-Fattaax",
+      "so": "Furaha khayrka",
+      "en": "The key to goodness",
+      "fr": "La clé du bien",
+      "ar_meaning": "مفتاح الخير"
+    },
+    {
+      "id": 19,
+      "ar": "الْعَلِيمُ",
+      "latin": "Al-Caliim",
+      "so": "Kan wax walba og",
+      "en": "The one who knows everything",
+      "fr": "Celui qui sait tout",
+      "ar_meaning": "الشخص الذي يعرف كل شيء"
+    },
+    {
+      "id": 20,
+      "ar": "الْقَابِضُ",
+      "latin": "Al-Qaabid",
+      "so": "Kan wax qabta (yareeya)",
+      "en": "The doer (minimize)",
+      "fr": "L'acteur (minimiser)",
+      "ar_meaning": "الفاعل (التصغير)"
+    },
+    {
+      "id": 21,
+      "ar": "الْبَاسِطُ",
+      "latin": "Al-Baasid",
+      "so": "Kan wax fidiya",
+      "en": "The giver",
+      "fr": "Le donneur",
+      "ar_meaning": "المعطي"
+    },
+    {
+      "id": 22,
+      "ar": "الْخَافِضُ",
+      "latin": "Al-Khaafid",
+      "so": "Kan wax hoos u dhiga",
+      "en": "The one who puts things down",
+      "fr": "Celui qui pose les choses",
+      "ar_meaning": "هو الذي يضع الأشياء"
+    },
+    {
+      "id": 23,
+      "ar": "الرَّافِعُ",
+      "latin": "Ar-Raafic",
+      "so": "Kan wax sare u qaada",
+      "en": "The one who lifts things up",
+      "fr": "Celui qui élève les choses",
+      "ar_meaning": "هو الذي يرفع الأشياء"
+    },
+    {
+      "id": 24,
+      "ar": "الْمُعِزُّ",
+      "latin": "Al-Mucizz",
+      "so": "Kan sharafta bixiya",
+      "en": "The one who gives honor",
+      "fr": "Celui qui fait honneur",
+      "ar_meaning": "من يعطي الشرف"
+    },
+    {
+      "id": 25,
+      "ar": "الْمُذِلُّ",
+      "latin": "Al-Mudill",
+      "so": "Kan dulliga u geeya cidduu doono",
+      "en": "He who humiliates whomever He wills",
+      "fr": "Celui qui humilie qui Il veut",
+      "ar_meaning": "ومن يذل من يشاء"
+    },
+    {
+      "id": 26,
+      "ar": "السَّمِيعُ",
+      "latin": "As-Samiic",
+      "so": "Kan wax walba maqla",
+      "en": "He who hears everything",
+      "fr": "Celui qui entend tout",
+      "ar_meaning": "هو الذي يسمع كل شيء"
+    },
+    {
+      "id": 27,
+      "ar": "الْبَصِيرُ",
+      "latin": "Al-Basiir",
+      "so": "Kan wax walba arka",
+      "en": "The one who sees everything",
+      "fr": "Celui qui voit tout",
+      "ar_meaning": "الشخص الذي يرى كل شيء"
+    },
+    {
+      "id": 28,
+      "ar": "الْحَكَمُ",
+      "latin": "Al-Xakam",
+      "so": "Xaakimka",
+      "en": "The judge",
+      "fr": "Le juge",
+      "ar_meaning": "القاضي"
+    },
+    {
+      "id": 29,
+      "ar": "الْعَدْلُ",
+      "latin": "Al-Cadl",
+      "so": "Caadilka",
+      "en": "Normality",
+      "fr": "Normalité",
+      "ar_meaning": "الحياة الطبيعية"
+    },
+    {
+      "id": 30,
+      "ar": "اللَّطِيفُ",
+      "latin": "Al-Latiif",
+      "so": "Kan nimcada si qarsoon u gaarsiiya",
+      "en": "The one who delivers grace in secret",
+      "fr": "Celui qui délivre la grâce en secret",
+      "ar_meaning": "الذي يمنح النعمة في الخفاء"
+    },
+    {
+      "id": 31,
+      "ar": "الْخَبِيرُ",
+      "latin": "Al-Khabiir",
+      "so": "Kan wax walba xog-ogaal u ah",
+      "en": "He who knows everything",
+      "fr": "Celui qui sait tout",
+      "ar_meaning": "هو الذي يعرف كل شيء"
+    },
+    {
+      "id": 32,
+      "ar": "الْحَلِيمُ",
+      "latin": "Al-Xaliim",
+      "so": "Kan aan degdeg u ciqaabin",
+      "en": "He who is not quick to punish",
+      "fr": "Celui qui n'est pas prompt à punir",
+      "ar_meaning": "من لا يسارع إلى العقاب"
+    },
+    {
+      "id": 33,
+      "ar": "الْعَظِيمُ",
+      "latin": "Al-Cadiim",
+      "so": "Weynaha",
+      "en": "The big one",
+      "fr": "Le grand",
+      "ar_meaning": "الكبير"
+    },
+    {
+      "id": 34,
+      "ar": "الْغَفُورُ",
+      "latin": "Al-Ghafuur",
+      "so": "Dambi-dhaafaha",
+      "en": "The offender",
+      "fr": "Le délinquant",
+      "ar_meaning": "الجاني"
+    },
+    {
+      "id": 35,
+      "ar": "الشَّكُورُ",
+      "latin": "Ash-Shakuur",
+      "so": "Kan camalka yar ka abaal mariya",
+      "en": "He who rewards small deeds",
+      "fr": "Celui qui récompense les petites actions",
+      "ar_meaning": "هو الذي يكافئ الأعمال الصغيرة"
+    },
+    {
+      "id": 36,
+      "ar": "الْعَلِيُّ",
+      "latin": "Al-Caliyy",
+      "so": "Sarreeyaha",
+      "en": "Highness",
+      "fr": "Altesse",
+      "ar_meaning": "سمو"
+    },
+    {
+      "id": 37,
+      "ar": "الْكَبِيرُ",
+      "latin": "Al-Kabiir",
+      "so": "Kan ugu weyn",
+      "en": "The main one",
+      "fr": "Le principal",
+      "ar_meaning": "الشيء الرئيسي"
+    },
+    {
+      "id": 38,
+      "ar": "الْحَفِيظُ",
+      "latin": "Al-Xafiid",
+      "so": "Ilaaliyaha",
+      "en": "The Guardian",
+      "fr": "Le gardien",
+      "ar_meaning": "الجارديان"
+    },
+    {
+      "id": 39,
+      "ar": "الْمُقِيتُ",
+      "latin": "Al-Muqiit",
+      "so": "Kan quudka siiya abuurka",
+      "en": "He who gives nourishment to the seed",
+      "fr": "Celui qui nourrit la graine",
+      "ar_meaning": "هو الذي يغذي البذرة"
+    },
+    {
+      "id": 40,
+      "ar": "الْحَسِيبُ",
+      "latin": "Al-Xasiib",
+      "so": "Xisaabiyaha ku filan",
+      "en": "An adequate calculator",
+      "fr": "Un calculateur adéquat",
+      "ar_meaning": "آلة حاسبة كافية"
+    },
+    {
+      "id": 41,
+      "ar": "الْجَلِيلُ",
+      "latin": "Al-Jaliil",
+      "so": "Kan haybadda leh",
+      "en": "The majestic one",
+      "fr": "Le majestueux",
+      "ar_meaning": "المهيب"
+    },
+    {
+      "id": 42,
+      "ar": "الْكَرِيمُ",
+      "latin": "Al-Kariim",
+      "so": "Deeqsiga",
+      "en": "Generosity",
+      "fr": "Générosité",
+      "ar_meaning": "الكرم"
+    },
+    {
+      "id": 43,
+      "ar": "الرَّقِيبُ",
+      "latin": "Ar-Raqiib",
+      "so": "Kormeeraha",
+      "en": "The inspector",
+      "fr": "L'inspecteur",
+      "ar_meaning": "المفتش"
+    },
+    {
+      "id": 44,
+      "ar": "الْمُجِيبُ",
+      "latin": "Al-Mujiib",
+      "so": "Ducada aqbalaha",
+      "en": "The prayer of the recipient",
+      "fr": "La prière du destinataire",
+      "ar_meaning": "صلاة المتلقي"
+    },
+    {
+      "id": 45,
+      "ar": "الْوَاسِعُ",
+      "latin": "Al-Waasic",
+      "so": "Kan deeqdiisu ballaaran tahay",
+      "en": "The one whose bounty is wide",
+      "fr": "Celui dont la générosité est large",
+      "ar_meaning": "الذي واسع فضله"
+    },
+    {
+      "id": 46,
+      "ar": "الْحَكِيمُ",
+      "latin": "Al-Xakiim",
+      "so": "Xigmadda badan",
+      "en": "A lot of wisdom",
+      "fr": "Beaucoup de sagesse",
+      "ar_meaning": "الكثير من الحكمة"
+    },
+    {
+      "id": 47,
+      "ar": "الْوَدُودُ",
+      "latin": "Al-Waduud",
+      "so": "Kan jacaylka badan",
+      "en": "The most loving one",
+      "fr": "Le plus aimant",
+      "ar_meaning": "الأكثر محبة"
+    },
+    {
+      "id": 48,
+      "ar": "الْمَجِيدُ",
+      "latin": "Al-Majiid",
+      "so": "Kan sharafta weyn",
+      "en": "The one of great honor",
+      "fr": "Celui du grand honneur",
+      "ar_meaning": "صاحب الشرف العظيم"
+    },
+    {
+      "id": 49,
+      "ar": "الْبَاعِثُ",
+      "latin": "Al-Baacith",
+      "so": "Kan dadka soo saara qiyaamada",
+      "en": "The one who brings people to doomsday",
+      "fr": "Celui qui amène les gens à la fin du monde",
+      "ar_meaning": "الذي يقود الناس إلى يوم القيامة"
+    },
+    {
+      "id": 50,
+      "ar": "الشَّهِيدُ",
+      "latin": "Ash-Shahiid",
+      "so": "Markhaatiga wax walba",
+      "en": "A witness to everything",
+      "fr": "Témoin de tout",
+      "ar_meaning": "شاهد على كل شيء"
+    },
+    {
+      "id": 51,
+      "ar": "الْحَقُّ",
+      "latin": "Al-Xaqq",
+      "so": "Runta",
+      "en": "The truth",
+      "fr": "La vérité",
+      "ar_meaning": "الحقيقة"
+    },
+    {
+      "id": 52,
+      "ar": "الْوَكِيلُ",
+      "latin": "Al-Wakiil",
+      "so": "Kan la tala saarto",
+      "en": "The one who is consulted",
+      "fr": "Celui qui est consulté",
+      "ar_meaning": "الشخص الذي يتم استشارته"
+    },
+    {
+      "id": 53,
+      "ar": "الْقَوِيُّ",
+      "latin": "Al-Qawiyy",
+      "so": "Xoogga badan",
+      "en": "A lot of strength",
+      "fr": "Beaucoup de force",
+      "ar_meaning": "الكثير من القوة"
+    },
+    {
+      "id": 54,
+      "ar": "الْمَتِينُ",
+      "latin": "Al-Matiin",
+      "so": "Kan adag ee aan daciifin",
+      "en": "The strong and not weak",
+      "fr": "Le fort et non le faible",
+      "ar_meaning": "القوي وليس الضعيف"
+    },
+    {
+      "id": 55,
+      "ar": "الْوَلِيُّ",
+      "latin": "Al-Waliyy",
+      "so": "Gargaaraha mu'miniinta",
+      "en": "Helper of the believers",
+      "fr": "Aide des croyants",
+      "ar_meaning": "مساعد المؤمنين"
+    },
+    {
+      "id": 56,
+      "ar": "الْحَمِيدُ",
+      "latin": "Al-Xamiid",
+      "so": "Kan mahadda mudan",
+      "en": "The grateful one",
+      "fr": "Le reconnaissant",
+      "ar_meaning": "الممتن"
+    },
+    {
+      "id": 57,
+      "ar": "الْمُحْصِي",
+      "latin": "Al-Muxsii",
+      "so": "Kan wax walba tiriya",
+      "en": "The one who counts everything",
+      "fr": "Celui qui compte tout",
+      "ar_meaning": "الذي يحسب كل شيء"
+    },
+    {
+      "id": 58,
+      "ar": "الْمُبْدِئُ",
+      "latin": "Al-Mubdi'",
+      "so": "Kan abuurka bilaaba",
+      "en": "The seed starts",
+      "fr": "La graine commence",
+      "ar_meaning": "تبدأ البذرة"
+    },
+    {
+      "id": 59,
+      "ar": "الْمُعِيدُ",
+      "latin": "Al-Muciid",
+      "so": "Kan abuurka soo celiya",
+      "en": "The one who restores the seed",
+      "fr": "Celui qui restaure la graine",
+      "ar_meaning": "هو الذي يعيد البذرة"
+    },
+    {
+      "id": 60,
+      "ar": "الْمُحْيِي",
+      "latin": "Al-Muxyii",
+      "so": "Nooleeyaha",
+      "en": "Animator",
+      "fr": "Animateur",
+      "ar_meaning": "الرسوم المتحركة"
+    },
+    {
+      "id": 61,
+      "ar": "الْمُمِيتُ",
+      "latin": "Al-Mumiit",
+      "so": "Kan dila (geerida keena)",
+      "en": "The one who kills (causes death)",
+      "fr": "Celui qui tue (cause la mort)",
+      "ar_meaning": "الذي يقتل (يسبب الموت)"
+    },
+    {
+      "id": 62,
+      "ar": "الْحَيُّ",
+      "latin": "Al-Xayy",
+      "so": "Noolaha aan dhimanayn",
+      "en": "An immortal being",
+      "fr": "Un être immortel",
+      "ar_meaning": "كائن خالد"
+    },
+    {
+      "id": 63,
+      "ar": "الْقَيُّومُ",
+      "latin": "Al-Qayyuum",
+      "so": "Kan wax walba maamula",
+      "en": "The one who controls everything",
+      "fr": "Celui qui contrôle tout",
+      "ar_meaning": "الشخص الذي يتحكم في كل شيء"
+    },
+    {
+      "id": 64,
+      "ar": "الْوَاجِدُ",
+      "latin": "Al-Waajid",
+      "so": "Kan aan waxba ka maqnayn",
+      "en": "The one who lacks nothing",
+      "fr": "Celui à qui rien ne manque",
+      "ar_meaning": "الذي لا ينقصه شيء"
+    },
+    {
+      "id": 65,
+      "ar": "الْمَاجِدُ",
+      "latin": "Al-Maajid",
+      "so": "Kan sharafta iyo deeqda leh",
+      "en": "The honorable and gifted one",
+      "fr": "L'honorable et doué",
+      "ar_meaning": "الكريم والموهوب"
+    },
+    {
+      "id": 66,
+      "ar": "الْوَاحِدُ",
+      "latin": "Al-Waaxid",
+      "so": "Kan kaliya",
+      "en": "The only one",
+      "fr": "Le seul",
+      "ar_meaning": "الوحيد"
+    },
+    {
+      "id": 67,
+      "ar": "الْأَحَدُ",
+      "latin": "Al-Axad",
+      "so": "Kelida aan la mid lahayn",
+      "en": "A unique single",
+      "fr": "Un single unique",
+      "ar_meaning": "أغنية فريدة من نوعها"
+    },
+    {
+      "id": 68,
+      "ar": "الصَّمَدُ",
+      "latin": "As-Samad",
+      "so": "Kan loo baahdo ee aan cidna u baahnayn",
+      "en": "The one that is needed and that no one needs",
+      "fr": "Celui dont on a besoin et dont personne n'a besoin",
+      "ar_meaning": "الذي هو مطلوب والذي لا يحتاج إليه أحد"
+    },
+    {
+      "id": 69,
+      "ar": "الْقَادِرُ",
+      "latin": "Al-Qaadir",
+      "so": "Kan wax walba kara",
+      "en": "The one who can do everything",
+      "fr": "Celui qui peut tout faire",
+      "ar_meaning": "الشخص الذي يستطيع أن يفعل كل شيء"
+    },
+    {
+      "id": 70,
+      "ar": "الْمُقْتَدِرُ",
+      "latin": "Al-Muqtadir",
+      "so": "Awoodda dhammaystiran leh",
+      "en": "Absolute power",
+      "fr": "Pouvoir absolu",
+      "ar_meaning": "القوة المطلقة"
+    },
+    {
+      "id": 71,
+      "ar": "الْمُقَدِّمُ",
+      "latin": "Al-Muqaddim",
+      "so": "Hormariyaha",
+      "en": "The developer",
+      "fr": "Le développeur",
+      "ar_meaning": "المطور"
+    },
+    {
+      "id": 72,
+      "ar": "الْمُؤَخِّرُ",
+      "latin": "Al-Mu'akhkhir",
+      "so": "Dib-dhigaha",
+      "en": "The procrastinator",
+      "fr": "Le procrastinateur",
+      "ar_meaning": "المماطل"
+    },
+    {
+      "id": 73,
+      "ar": "الْأَوَّلُ",
+      "latin": "Al-Awwal",
+      "so": "Kan ugu horreeya",
+      "en": "The first one",
+      "fr": "Le premier",
+      "ar_meaning": "الأول"
+    },
+    {
+      "id": 74,
+      "ar": "الْآخِرُ",
+      "latin": "Al-Aakhir",
+      "so": "Kan ugu dambeeya",
+      "en": "The last one",
+      "fr": "Le dernier",
+      "ar_meaning": "الأخير"
+    },
+    {
+      "id": 75,
+      "ar": "الظَّاهِرُ",
+      "latin": "Ad-Daahir",
+      "so": "Muuqda (calaamadihiisu)",
+      "en": "Appearance (signs)",
+      "fr": "Apparence (signes)",
+      "ar_meaning": "المظهر (العلامات)"
+    },
+    {
+      "id": 76,
+      "ar": "الْبَاطِنُ",
+      "latin": "Al-Baatin",
+      "so": "Qarsoon (indhuhu ma arkaan)",
+      "en": "Hidden (not visible to the eye)",
+      "fr": "Caché (non visible à l'œil nu)",
+      "ar_meaning": "مخفي (غير مرئي للعين)"
+    },
+    {
+      "id": 77,
+      "ar": "الْوَالِي",
+      "latin": "Al-Waalii",
+      "so": "Taliyaha wax walba",
+      "en": "The ruler of all things",
+      "fr": "Le maître de toutes choses",
+      "ar_meaning": "الحاكم على كل شيء"
+    },
+    {
+      "id": 78,
+      "ar": "الْمُتَعَالِي",
+      "latin": "Al-Mutacaalii",
+      "so": "Aad u sarreeya",
+      "en": "Very high",
+      "fr": "Très élevé",
+      "ar_meaning": "عالية جدا"
+    },
+    {
+      "id": 79,
+      "ar": "الْبَرُّ",
+      "latin": "Al-Barr",
+      "so": "Samofalaha",
+      "en": "The charity",
+      "fr": "La charité",
+      "ar_meaning": "الخيرية"
+    },
+    {
+      "id": 80,
+      "ar": "التَّوَّابُ",
+      "latin": "At-Tawwaab",
+      "so": "Towbad aqbalaha",
+      "en": "Acceptance of repentance",
+      "fr": "Acceptation du repentir",
+      "ar_meaning": "قبول التوبة"
+    },
+    {
+      "id": 81,
+      "ar": "الْمُنْتَقِمُ",
+      "latin": "Al-Muntaqim",
+      "so": "Kan dembiilayaasha ka aargoosta",
+      "en": "He who avenges the sinners",
+      "fr": "Celui qui venge les pécheurs",
+      "ar_meaning": "هو الذي ينتقم للخطاة"
+    },
+    {
+      "id": 82,
+      "ar": "الْعَفُوُّ",
+      "latin": "Al-Cafuww",
+      "so": "Cafiyaha",
+      "en": "The Forgiver",
+      "fr": "Le Pardonneur",
+      "ar_meaning": "الغفور"
+    },
+    {
+      "id": 83,
+      "ar": "الرَّءُوفُ",
+      "latin": "Ar-Ra'uuf",
+      "so": "Kan aadka u turaya",
+      "en": "The one who throws the most",
+      "fr": "Celui qui lance le plus",
+      "ar_meaning": "الشخص الذي يرمي أكثر"
+    },
+    {
+      "id": 84,
+      "ar": "مَالِكُ الْمُلْكِ",
+      "latin": "Maalikul-Mulk",
+      "so": "Milkiilaha boqortooyada",
+      "en": "The owner of the kingdom",
+      "fr": "Le propriétaire du royaume",
+      "ar_meaning": "مالك المملكة"
+    },
+    {
+      "id": 85,
+      "ar": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
+      "latin": "Dhul-Jalaali wal-Ikraam",
+      "so": "Kan haybadda iyo sharafta leh",
+      "en": "The great and honorable one",
+      "fr": "Le grand et honorable",
+      "ar_meaning": "العظيم والمشرف"
+    },
+    {
+      "id": 86,
+      "ar": "الْمُقْسِطُ",
+      "latin": "Al-Muqsit",
+      "so": "Caddaaladda sameeya",
+      "en": "Do justice",
+      "fr": "Rendre justice",
+      "ar_meaning": "افعل العدالة"
+    },
+    {
+      "id": 87,
+      "ar": "الْجَامِعُ",
+      "latin": "Al-Jaamic",
+      "so": "Kulmiyaha",
+      "en": "Meeting",
+      "fr": "Réunion",
+      "ar_meaning": "اجتماع"
+    },
+    {
+      "id": 88,
+      "ar": "الْغَنِيُّ",
+      "latin": "Al-Ghaniyy",
+      "so": "Hodanka aan waxba u baahnayn",
+      "en": "The rich who need nothing",
+      "fr": "Les riches qui n'ont besoin de rien",
+      "ar_meaning": "الأغنياء الذين لا يحتاجون إلى شيء"
+    },
+    {
+      "id": 89,
+      "ar": "الْمُغْنِي",
+      "latin": "Al-Mughnii",
+      "so": "Kan wax hodmiya",
+      "en": "The one who gets rich",
+      "fr": "Celui qui devient riche",
+      "ar_meaning": "الشخص الذي يصبح غنيا"
+    },
+    {
+      "id": 90,
+      "ar": "الْمَانِعُ",
+      "latin": "Al-Maanic",
+      "so": "Kan wax diida ama celiya",
+      "en": "One who rejects or resists",
+      "fr": "Celui qui rejette ou résiste",
+      "ar_meaning": "من يرفض أو يقاوم"
+    },
+    {
+      "id": 91,
+      "ar": "الضَّارُّ",
+      "latin": "Ad-Daarr",
+      "so": "Kan dhibka qaddara",
+      "en": "The one who determines the problem",
+      "fr": "Celui qui détermine le problème",
+      "ar_meaning": "هو الذي يحدد المشكلة"
+    },
+    {
+      "id": 92,
+      "ar": "النَّافِعُ",
+      "latin": "An-Naafic",
+      "so": "Kan nafaca keena",
+      "en": "The one who brings benefits",
+      "fr": "Celui qui apporte des bienfaits",
+      "ar_meaning": "الشخص الذي يجلب الفوائد"
+    },
+    {
+      "id": 93,
+      "ar": "النُّورُ",
+      "latin": "An-Nuur",
+      "so": "Iftiinka",
+      "en": "The light",
+      "fr": "La lumière",
+      "ar_meaning": "الضوء"
+    },
+    {
+      "id": 94,
+      "ar": "الْهَادِي",
+      "latin": "Al-Haadii",
+      "so": "Hanuuniyaha",
+      "en": "The guide",
+      "fr": "Le guide",
+      "ar_meaning": "الدليل"
+    },
+    {
+      "id": 95,
+      "ar": "الْبَدِيعُ",
+      "latin": "Al-Badiic",
+      "so": "Kan wax cusub oo aan tusaale lahayn abuura",
+      "en": "The one who creates something new and unprecedented",
+      "fr": "Celui qui crée quelque chose de nouveau et d'inédit",
+      "ar_meaning": "الشخص الذي يخلق شيئًا جديدًا وغير مسبوق"
+    },
+    {
+      "id": 96,
+      "ar": "الْبَاقِي",
+      "latin": "Al-Baaqii",
+      "so": "Kan waara",
+      "en": "The lasting one",
+      "fr": "Celui qui dure",
+      "ar_meaning": "الدائم"
+    },
+    {
+      "id": 97,
+      "ar": "الْوَارِثُ",
+      "latin": "Al-Waarith",
+      "so": "Kan wax walba dhaxla",
+      "en": "He who inherits everything",
+      "fr": "Celui qui hérite de tout",
+      "ar_meaning": "هو الذي يرث كل شيء"
+    },
+    {
+      "id": 98,
+      "ar": "الرَّشِيدُ",
+      "latin": "Ar-Rashiid",
+      "so": "Kan toosnaanta tilmaama",
+      "en": "The one that indicates straightness",
+      "fr": "Celui qui indique la rectitude",
+      "ar_meaning": "الذي يدل على الاستقامة"
+    },
+    {
+      "id": 99,
+      "ar": "الصَّبُورُ",
+      "latin": "As-Sabuur",
+      "so": "Samirka badan",
+      "en": "A lot of patience",
+      "fr": "Beaucoup de patience",
+      "ar_meaning": "الكثير من الصبر"
+    }
+  ]
+}

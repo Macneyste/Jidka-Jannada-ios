@@ -1,0 +1,67 @@
+import Foundation
+import Observation
+
+struct AllahName: Identifiable, Equatable, Sendable, Decodable {
+    let id: Int
+    let arabic: String
+    let latin: String
+    let meaningSomali: String
+
+    private enum CodingKeys: String, CodingKey {
+        case id
+        case arabic = "ar"
+        case latin
+        case meaningSomali = "so"
+    }
+}
+
+/// The 99 names from the Android `names.json` (meanings still need scholarly review).
+enum NamesData {
+    private struct File: Decodable {
+        let names: [AllahName]
+    }
+
+    enum LoadError: Error, Equatable {
+        case missingResource
+    }
+
+    static func load(bundle: Bundle = .main) throws -> [AllahName] {
+        guard let url = bundle.url(forResource: "names", withExtension: "json") else { throw LoadError.missingResource }
+        return try parse(Data(contentsOf: url))
+    }
+
+    static func parse(_ data: Data) throws -> [AllahName] {
+        try JSONDecoder().decode(File.self, from: data).names
+    }
+
+    /// Search by number, reading, Somali meaning or Arabic without diacritics.
+    static func filter(_ names: [AllahName], query: String) -> [AllahName] {
+        let q = ArabicSearch.normalize(query)
+        guard !q.isEmpty else { return names }
+        return names.filter { name in
+            String(name.id) == q || [name.latin, name.meaningSomali, name.arabic].contains {
+                ArabicSearch.normalize($0).contains(q)
+            }
+        }
+    }
+}
+
+/// Names the user marked "Waan bartay", stored on the device.
+@MainActor
+@Observable
+final class NamesProgress {
+    private static let key = "names_learned"
+    private let defaults: UserDefaults
+    private(set) var learned: Set<Int>
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        let stored = defaults.stringArray(forKey: Self.key) ?? []
+        learned = Set(stored.compactMap(Int.init).filter { (1...99).contains($0) })
+    }
+
+    func toggle(_ id: Int) {
+        if learned.contains(id) { learned.remove(id) } else { learned.insert(id) }
+        defaults.set(learned.sorted().map(String.init), forKey: Self.key)
+    }
+}
