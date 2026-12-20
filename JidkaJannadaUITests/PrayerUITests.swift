@@ -35,4 +35,38 @@ final class PrayerUITests: XCTestCase {
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         XCTAssertEqual(toggle.value as? String, "0")
     }
+
+    @MainActor
+    func testManualTimesCanBeEdited() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        app.tabBars.buttons["Salaad"].tap()
+        let auto = app.switches["prayer.auto"]
+        var swipes = 0
+        while !auto.exists && swipes < 6 {
+            app.swipeUp()
+            swipes += 1
+        }
+        XCTAssertTrue(auto.waitForExistence(timeout: 5))
+        XCTAssertEqual(auto.value as? String, "1")
+        auto.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        XCTAssertEqual(auto.value as? String, "0")
+
+        let duhur = app.buttons["prayer.duhur"]
+        swipes = 0
+        while !(duhur.exists && duhur.isHittable) && swipes < 6 {
+            app.swipeDown()
+            swipes += 1
+        }
+        duhur.tap()
+        let save = app.buttons["prayer.time.save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Dooro waqtiga Duhur"].exists)
+        save.tap()
+        let closed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: save)
+        XCTAssertEqual(XCTWaiter().wait(for: [closed], timeout: 5), .completed)
+        XCTAssertTrue(duhur.waitForExistence(timeout: 5))
+    }
 }

@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Automatic prayer times for the chosen city, next prayer and countdown (Android: PrayerScreen).
+/// Automatic or manual prayer times, next prayer, countdown and reminders (Android: PrayerScreen).
 struct PrayerView: View {
     @Environment(PrayerSettings.self) private var settings
     @Environment(PrayerReminders.self) private var reminders
+    @State private var editing: Prayer?
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -11,6 +12,12 @@ struct PrayerView: View {
         }
         .background(Palette.creamPanel)
         .navigationTitle("Waqtiyada salaadda")
+        .sheet(item: $editing) { prayer in
+            PrayerTimeEditor(prayer: prayer, initialMinute: settings.manualTimes[prayer] ?? 12 * 60) { minute in
+                settings.setTime(prayer, minute: minute)
+                rescheduleReminders()
+            }
+        }
     }
 
     private func content(now: Date) -> some View {
@@ -30,32 +37,58 @@ struct PrayerView: View {
 
             Section {
                 ForEach(entries, id: \.prayer) { entry in
-                    PrayerRow(entry: entry, isCurrent: entry.prayer == current?.prayer)
+                    let isCurrent = entry.prayer == current?.prayer
+                    Group {
+                        if settings.isAuto {
+                            PrayerRow(entry: entry, isCurrent: isCurrent, editable: false)
+                        } else {
+                            Button { editing = entry.prayer } label: {
+                                PrayerRow(entry: entry, isCurrent: isCurrent, editable: true)
+                            }
+                            .accessibilityHint("Taabo si aad u beddesho waqtiga")
+                        }
+                    }
+                    .listRowBackground(isCurrent ? Palette.sand : Palette.cardCream)
+                    .accessibilityIdentifier("prayer.\(entry.prayer.rawValue)")
                 }
             } header: {
                 Text("\(HijriDate.of(now, in: zone).formatted) · \(now.formatted(.dateTime.day().month(.wide).year().locale(Locale(identifier: "so"))))")
             } footer: {
-                Text("Waqtiyadu waa xisaab offline ah (\(settings.method.label)), ma aha waqtiyada rasmiga ah ee masaajidka.")
+                if settings.isAuto {
+                    Text("Waqtiyadu waa xisaab offline ah (\(settings.method.label)), ma aha waqtiyada rasmiga ah ee masaajidka.")
+                } else {
+                    Text("Waqtiyada gacanta lagu geliyay maalin kasta waa lagu celinayaa. Taabo waqti si aad u beddesho.")
+                }
             }
 
             Section("Goobta iyo waqtiyada") {
-                Picker("Dooro magaalada", selection: Binding(
-                    get: { settings.city.id },
+                Toggle("Si toos ah u xisaabi", isOn: Binding(
+                    get: { settings.isAuto },
                     set: {
-                        settings.select(city: Cities.byID($0))
+                        settings.setAuto($0)
                         rescheduleReminders()
                     }
-                )) {
-                    ForEach(Cities.all) { Text($0.nameSomali).tag($0.id) }
-                }
-                Picker("Habka xisaabinta", selection: Binding(
-                    get: { settings.method },
-                    set: {
-                        settings.select(method: $0)
-                        rescheduleReminders()
+                ))
+                .accessibilityIdentifier("prayer.auto")
+                if settings.isAuto {
+                    Picker("Dooro magaalada", selection: Binding(
+                        get: { settings.city.id },
+                        set: {
+                            settings.select(city: Cities.byID($0))
+                            rescheduleReminders()
+                        }
+                    )) {
+                        ForEach(Cities.all) { Text($0.nameSomali).tag($0.id) }
                     }
-                )) {
-                    ForEach(CalcMethod.allCases) { Text($0.label).tag($0) }
+                    Picker("Habka xisaabinta", selection: Binding(
+                        get: { settings.method },
+                        set: {
+                            settings.select(method: $0)
+                            rescheduleReminders()
+                        }
+                    )) {
+                        ForEach(CalcMethod.allCases) { Text($0.label).tag($0) }
+                    }
                 }
             }
 
@@ -149,6 +182,7 @@ private struct NextPrayerCard: View {
 private struct PrayerRow: View {
     let entry: PrayerEntry
     let isCurrent: Bool
+    let editable: Bool
 
     var body: some View {
         HStack {
@@ -164,10 +198,75 @@ private struct PrayerRow: View {
             Spacer()
             Text(entry.minuteOfDay.map(PrayerMath.format) ?? "--:--")
                 .font(.body.monospacedDigit())
+                .foregroundStyle(editable ? Palette.green : (entry.prayer.isSalah ? Palette.brownInk : Palette.brownMid))
+            if editable {
+                Image(systemName: "pencil").foregroundStyle(Palette.green).accessibilityHidden(true)
+            }
         }
         .foregroundStyle(entry.prayer.isSalah ? Palette.brownInk : Palette.brownMid)
-        .listRowBackground(isCurrent ? Palette.sand : Palette.cardCream)
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("prayer.\(entry.prayer.rawValue)")
     }
+}
+
+/// Converts a minute of the day to and from the `Date` shown by a UTC time picker.
+enum PickerTime {
+    static let zone = TimeZone(identifier: "UTC")!
+
+    static func date(minute: Int) -> Date {
+        Date(timeIntervalSince1970: TimeInterval(minute * 60))
+    }
+
+    static func minute(of date: Date) -> Int {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let parts = calendar.dateComponents([.hour, .minute], from: date)
+        return (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+    }
+}
+
+/// 24-hour time picker for one manual prayer time (Android: TimeDialog).
+private struct PrayerTimeEditor: View {
+    let prayer: Prayer
+    let onSave: (Int) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var selection: Date
+
+    init(prayer: Prayer, initialMinute: Int, onSave: @escaping (Int) -> Void) {
+        self.prayer = prayer
+        self.onSave = onSave
+        _selection = State(initialValue: PickerTime.date(minute: initialMinute))
+    }
+
+    var body: some View {
+        NavigationStack {
+            DatePicker("Waqtiga", selection: $selection, displayedComponents: .hourAndMinute)
+                .datePickerStyle(.wheel)
+                .labelsHidden()
+                .environment(\.timeZone, PickerTime.zone)
+                .environment(\.locale, Locale(identifier: "en_GB"))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Palette.creamPanel)
+                .navigationTitle("Dooro waqtiga \(prayer.nameSomali)")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Jooji") { dismiss() }
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Hagaag") {
+                            onSave(PickerTime.minute(of: selection))
+                            dismiss()
+                        }
+                        .accessibilityIdentifier("prayer.time.save")
+                    }
+                }
+        }
+        .presentationDetents([.medium])
+    }
+}
+
+extension Prayer: Identifiable {
+    var id: String { rawValue }
 }
