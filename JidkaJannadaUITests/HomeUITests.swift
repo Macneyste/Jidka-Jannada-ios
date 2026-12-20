@@ -30,6 +30,20 @@ final class HomeUITests: XCTestCase {
     }
 
     @MainActor
+    func testDuaTileOpensDuaTab() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        let dua = app.buttons["home.dua"]
+        XCTAssertTrue(dua.waitForExistence(timeout: 10))
+        if !dua.isHittable { app.swipeUp() }
+        dua.tap()
+        XCTAssertTrue(app.buttons["dua.quran"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Dua"].isSelected)
+    }
+
+    @MainActor
     func testHistoryStartsEmptyAndCountsTasbeehTaps() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing"]
@@ -44,6 +58,7 @@ final class HomeUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         let tasbeeh = app.buttons["home.tasbeeh"]
         XCTAssertTrue(tasbeeh.waitForExistence(timeout: 5))
+        if !tasbeeh.isHittable { app.swipeUp() }
         tasbeeh.tap()
         let tap = app.buttons["tasbeeh.tap"]
         XCTAssertTrue(tap.waitForExistence(timeout: 5))

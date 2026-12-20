@@ -128,7 +128,12 @@ struct HomeView: View {
     }
 
     private var tools: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 12)], spacing: 12) {
+        // Same tiles and order as Android: Adkaar, Qibla, Tasbeeh, Dua, Taariikh.
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 12)], spacing: 12) {
+            NavigationLink(value: Route.adhkar) {
+                tile(title: "Adkaar", icon: "sun.horizon")
+            }
+            .accessibilityIdentifier("home.adhkar")
             NavigationLink(value: Route.qibla) {
                 tile(title: "Qibla", icon: "safari")
             }
@@ -137,10 +142,10 @@ struct HomeView: View {
                 tile(title: "Tasbeeh", icon: "circle.hexagongrid")
             }
             .accessibilityIdentifier("home.tasbeeh")
-            NavigationLink(value: Route.adhkar) {
-                tile(title: "Adkaar", icon: "sun.horizon")
+            Button { openTab(.dua) } label: {
+                tile(title: "Dua", icon: "hands.sparkles")
             }
-            .accessibilityIdentifier("home.adhkar")
+            .accessibilityIdentifier("home.dua")
             NavigationLink(value: Route.history) {
                 tile(title: "Taariikh", icon: "chart.bar")
             }
