@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct RootView: View {
+    let container: AppContainer
     @State private var selection: AppTab = .home
 
     var body: some View {
@@ -14,14 +15,20 @@ struct RootView: View {
             }
         }
         .tint(Palette.green)
+        .environment(container.reading)
     }
 
     @ViewBuilder
     private func rootContent(for tab: AppTab) -> some View {
-        ComingSoonView(title: tab.title)
+        switch tab {
+        case .quran:
+            QuranListView(repository: container.quran)
+        default:
+            ComingSoonView(title: tab.title)
+        }
     }
 }
 
 #Preview {
-    RootView()
+    RootView(container: AppContainer(defaults: .standard))
 }

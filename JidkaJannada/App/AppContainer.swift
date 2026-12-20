@@ -1,0 +1,22 @@
+import Foundation
+
+/// Shared services, created once at launch and passed down to the screens.
+@MainActor
+final class AppContainer {
+    let quran: QuranRepository
+    let reading: ReadingStore
+
+    init(defaults: UserDefaults, bundle: Bundle = .main) {
+        quran = QuranRepository(bundle: bundle)
+        reading = ReadingStore(defaults: defaults)
+    }
+
+    /// UI tests launch with `-ui-testing` and get empty, throw-away settings.
+    static func live(arguments: [String] = ProcessInfo.processInfo.arguments) -> AppContainer {
+        guard arguments.contains("-ui-testing") else { return AppContainer(defaults: .standard) }
+        let suite = "com.jidkajannada.ui-testing"
+        let defaults = UserDefaults(suiteName: suite) ?? .standard
+        defaults.removePersistentDomain(forName: suite)
+        return AppContainer(defaults: defaults)
+    }
+}
