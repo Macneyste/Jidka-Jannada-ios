@@ -29,7 +29,7 @@ Simulator and CI results are not physical-device results. No item has been check
 | Reader: right-to-left pages, bars on tap, font size 18–48, single bookmark, dark page, share text, index | `ReaderScreen.kt` | `ReaderView.swift`, `MushafPageView.swift` | `MushafTextTests`, `ReadingStoreTests`, `QuranUITests` | Done |
 | Last read saved when the reader opens and per settled page | `ReaderViewModel.onPage` | `ReadingStore.setLastRead` | `ReadingStoreTests`, `QuranUITests` | Done |
 | Decorative opening pages, page-curl animation, page-turn sound | `OpeningPage.kt`, `PageCurl.kt`, `PageTurnSound.kt` | – | – | Pending (visual only) |
-| "Waan xifdiyay" memorised verses (Journey) | `ReaderScreen.kt`, `JourneyStore.kt` | – | – | Pending, depends on Journey |
+| "Waan xifdiyay" memorised verses (Journey) | `ReaderScreen.kt` (`MemorizeDialog`), `SettingsStore.toggleMemorized` | `MemorizeSheet` in `ReaderView.swift`, `JourneyStore.toggleMemorized` | `JourneyStoreTests`, `QuranUITests` | Done. Lists the verses of the open page; ticking does not mark the page |
 | Somali Quran translation | Not present on Android | Not added | – | Not planned without an authorised translation |
 
 ## Prayer, location and Qibla
@@ -56,7 +56,8 @@ Simulator and CI results are not physical-device results. No item has been check
 | Duas (Quranic and Hisn al-Muslim), favourites, recent, counter | `assets/dua.json` (Apache 2.0), `feature/dua/` | `Features/Dua/` | `DuaTests`, `DuaUITests` | Done. Meanings marked unverified on Android |
 | 99 Names with learning progress | `assets/names.json`, `feature/names/` | `Features/Names/` | `NamesTests`, `NamesUITests` | Done. Names marked unverified on Android. The `.ogg` recordings are not used (iOS cannot play them); Arabic text-to-speech is used instead |
 | Tasbeeh history: today, week, streak, challenges, last 7 days, per dhikr | `feature/history/HistoryScreen.kt`, `StatsRepository.kt` | `Features/History/`, Taariikh tile on Home | `HistoryStatsTests`, `HomeUITests` | Done. Reads the same `day_<date>_<id>` counters as Android |
-| Activity (app usage) and Journey (goals, memorised verses) | `feature/history/ActivityScreen.kt`, `feature/journey/` | – | – | Pending |
+| Activity ("Hawshaada"): time in the app today and this week, time per area | `feature/history/ActivityScreen.kt`, `SettingsStore.dailyUsage` | `Features/Activity/`, activity box on Home | `UsageCalcTests`, `UsageTrackerTests`, `HomeUITests` | Done. Same `time_<date>_<area>` keys as Android. Time counts only while the app is active and is saved every 15 seconds |
+| Daily Journey ("Safarka Maalinlaha ah"): check-in, streak, nine daily tasks, rewards at 1/3/7/14/30/100 days | `feature/journey/` (`JourneyLogic.kt`, `JourneyStore.kt`, `JourneyScreen.kt`) | `Features/Journey/`, streak box and Journey button on Home | `JourneyCalcTests`, `JourneyStoreTests`, `HomeUITests`, `QuranUITests` | Done. Same keys and Africa/Mogadishu day as Android. Bookmark, page theme, verse share, dua reading and favourites record their tasks. iOS has no app-wide dark switch, so only the reader page theme counts for the theme task |
 
 ## Protected audio and links
 

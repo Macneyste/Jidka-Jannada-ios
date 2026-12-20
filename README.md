@@ -8,6 +8,7 @@ Status: in development, not released. What works offline today:
 - Prayer: offline prayer times for 15 cities or the device location (asked only on request), five calculation methods, manual times, next prayer countdown, Hijri date and local reminders.
 - Qibla bearing and compass.
 - Tasbeeh with history and streaks, adhkar, duas and the 99 Names.
+- Activity (time spent in the app and per area) and the Daily Journey (check-in streak, daily tasks, memorised verses and rewards), kept on the device only.
 - About screen with privacy, sources and the bundled licence texts.
 
 Protected audio is blocked until the server supports Apple App Attest. See `docs/PARITY.md` for the Android parity checklist and blockers.
