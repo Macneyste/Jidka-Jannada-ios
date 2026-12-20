@@ -33,7 +33,7 @@ final class UsageCalcTests: XCTestCase {
         XCTAssertEqual(quran?.today, 120)
         XCTAssertEqual(quran?.week, 180, "Day 8 is outside the week")
         XCTAssertEqual(summary.today, 150, "App time is not an area")
-        XCTAssertEqual(summary.week, 200)
+        XCTAssertEqual(summary.week, 220, "Quran 180, prayer 30 and names 10 from the seventh day")
         XCTAssertEqual(summary.last7.map(\.total), [10, 0, 0, 0, 0, 60, 150])
         XCTAssertEqual(summary.last7.last?.date, today)
     }
