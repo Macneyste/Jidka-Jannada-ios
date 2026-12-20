@@ -1,0 +1,26 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "xcode-error",
+      "pattern": [
+        {
+          "regexp": "^(/[^:]+):(\\d+):(?:(\\d+):)?\\s+(error|fatal error):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      ]
+    },
+    {
+      "owner": "xcodebuild-error",
+      "pattern": [
+        {
+          "regexp": "^(xcodebuild: error: .*)$",
+          "message": 1
+        }
+      ]
+    }
+  ]
+}
