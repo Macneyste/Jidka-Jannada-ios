@@ -11,6 +11,7 @@ struct HomeView: View {
 
     enum Route: Hashable {
         case qibla
+        case tasbeeh
     }
 
     var body: some View {
@@ -35,6 +36,7 @@ struct HomeView: View {
         .navigationDestination(for: Route.self) { route in
             switch route {
             case .qibla: QiblaView()
+            case .tasbeeh: TasbeehView()
             }
         }
         .task {
@@ -117,6 +119,10 @@ struct HomeView: View {
                 tile(title: "Qibla", icon: "safari")
             }
             .accessibilityIdentifier("home.qibla")
+            NavigationLink(value: Route.tasbeeh) {
+                tile(title: "Tasbeeh", icon: "circle.hexagongrid")
+            }
+            .accessibilityIdentifier("home.tasbeeh")
         }
         .buttonStyle(.plain)
     }

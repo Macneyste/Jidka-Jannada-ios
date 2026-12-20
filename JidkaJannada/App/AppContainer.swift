@@ -6,11 +6,13 @@ final class AppContainer {
     let quran: QuranRepository
     let reading: ReadingStore
     let prayer: PrayerSettings
+    let tasbeeh: TasbeehStore
 
     init(defaults: UserDefaults, bundle: Bundle = .main) {
         quran = QuranRepository(bundle: bundle)
         reading = ReadingStore(defaults: defaults)
         prayer = PrayerSettings(defaults: defaults)
+        tasbeeh = TasbeehStore(defaults: defaults)
     }
 
     /// UI tests launch with `-ui-testing` and get empty, throw-away settings.

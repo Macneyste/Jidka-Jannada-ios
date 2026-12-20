@@ -17,6 +17,7 @@ struct RootView: View {
         .tint(Palette.green)
         .environment(container.reading)
         .environment(container.prayer)
+        .environment(container.tasbeeh)
     }
 
     @ViewBuilder
