@@ -98,6 +98,40 @@ final class HomeUITests: XCTestCase {
     }
 
     @MainActor
+    func testJourneyCheckInStartsTheStreakAndUnlocksTheFirstReward() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        let journey = app.buttons["home.journey"]
+        XCTAssertTrue(journey.waitForExistence(timeout: 10))
+        var swipes = 0
+        while !journey.isHittable && swipes < 4 {
+            app.swipeUp()
+            swipes += 1
+        }
+        journey.tap()
+
+        let checkIn = app.buttons["journey.checkIn"]
+        XCTAssertTrue(checkIn.waitForExistence(timeout: 5))
+        XCTAssertEqual(checkIn.label, "Calaamadee Maanta")
+        checkIn.tap()
+        XCTAssertEqual(checkIn.label, "Maanta waa la calaamadeeyay")
+        XCTAssertFalse(checkIn.isEnabled)
+        XCTAssertEqual(app.staticTexts["journey.streak"].label, "1 maalmood")
+        XCTAssertTrue(app.descendants(matching: .any)["journey.task.checkIn"].label.contains("La dhammaystiray"))
+
+        app.buttons["Abaalmarino"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["journey.share.1"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["journey.share.3"].exists)
+
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let streak = app.buttons["home.streak"]
+        XCTAssertTrue(streak.waitForExistence(timeout: 5))
+        XCTAssertTrue(streak.label.contains("1 maalmood"), streak.label)
+    }
+
+    @MainActor
     func testAboutShowsBundledLicence() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing"]

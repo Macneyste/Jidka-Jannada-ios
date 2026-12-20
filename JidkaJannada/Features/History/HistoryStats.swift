@@ -57,6 +57,11 @@ enum StatsCalc {
         return out
     }
 
+    /// Streak of days the app was checked in: one count per day (Android: StatsCalc.visits).
+    static func visits(_ days: Set<String>, today: CivilDate) -> StatsSummary {
+        summarize(Dictionary(uniqueKeysWithValues: days.map { ($0, ["open": 1]) }), today: today)
+    }
+
     static func summarize(_ daily: [String: [String: Int]], today: CivilDate) -> StatsSummary {
         func total(_ date: CivilDate) -> Int { daily[dateKey(date)]?.values.reduce(0, +) ?? 0 }
 

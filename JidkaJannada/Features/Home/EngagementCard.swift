@@ -1,17 +1,39 @@
 import SwiftUI
 
-/// Home: "Ka-qaybgalkayga", app minutes this week (Android: journey/EngagementCard).
+/// Home: "Ka-qaybgalkayga", app minutes this week, the check-in streak and the way into the journey
+/// (Android: journey/EngagementCard).
 struct EngagementCard: View {
     let weekMinutes: Int
+    let streak: Int
 
     var body: some View {
         CreamCard {
             Text("Ka-qaybgalkayga").font(.headline).foregroundStyle(Palette.brownInk)
-            NavigationLink(value: HomeView.Route.activity) {
-                StatBox(icon: "clock.arrow.circlepath", label: "Todobaadkan", value: "\(weekMinutes) daq")
+            HStack(spacing: 10) {
+                NavigationLink(value: HomeView.Route.activity) {
+                    StatBox(icon: "clock.arrow.circlepath", label: "Todobaadkan", value: "\(weekMinutes) daq")
+                }
+                .accessibilityIdentifier("home.activity")
+                // The flame has colour while the streak runs, otherwise it is grey.
+                NavigationLink(value: HomeView.Route.journey) {
+                    StatBox(icon: "flame.fill", tint: streak > 0 ? Palette.sun : Palette.brownMid,
+                            label: "Silsilad", value: "\(streak) maalmood")
+                }
+                .accessibilityIdentifier("home.streak")
             }
             .buttonStyle(.plain)
-            .accessibilityIdentifier("home.activity")
+            NavigationLink(value: HomeView.Route.journey) {
+                HStack {
+                    Text("Safarka Maalinlaha ah").font(.headline).foregroundStyle(.white)
+                    Spacer()
+                    Text("Sii wad ›").font(.headline).foregroundStyle(Palette.sun)
+                }
+                .padding(.horizontal, 14)
+                .frame(minHeight: 56)
+                .background(RoundedRectangle(cornerRadius: 14).fill(Palette.green))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("home.journey")
         }
     }
 }

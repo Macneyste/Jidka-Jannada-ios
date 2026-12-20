@@ -14,12 +14,14 @@ final class AppContainer {
     let locator: DeviceLocator
     let usage: UsageStore
     let tracker: UsageTracker
+    let journey: JourneyStore
 
     init(defaults: UserDefaults, bundle: Bundle = .main) {
         reminders = PrayerReminders(defaults: defaults)
         locator = DeviceLocator()
         usage = UsageStore(defaults: defaults)
         tracker = UsageTracker(store: usage)
+        journey = JourneyStore(defaults: defaults)
         names = NamesProgress(defaults: defaults)
         dua = DuaStore(defaults: defaults)
         adhkar = AdhkarStore(defaults: defaults)

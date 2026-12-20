@@ -26,6 +26,7 @@ struct RootView: View {
         .environment(container.locator)
         .environment(container.usage)
         .environment(container.tracker)
+        .environment(container.journey)
         .task {
             // Save counted time regularly so totals stay current (Android: TrackAppTime, every 15 s).
             while !Task.isCancelled {
