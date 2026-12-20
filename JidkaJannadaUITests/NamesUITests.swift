@@ -18,8 +18,9 @@ final class NamesUITests: XCTestCase {
 
         let meaning = app.buttons["name.meaning"]
         XCTAssertTrue(meaning.waitForExistence(timeout: 5))
+        XCTAssertFalse(meaning.label.contains("Naxariistaha guud"), "Meaning is hidden until tapped")
         meaning.tap()
-        XCTAssertTrue(app.staticTexts["Naxariistaha guud"].waitForExistence(timeout: 5))
+        XCTAssertTrue(meaning.label.contains("Naxariistaha guud"), meaning.label)
 
         app.buttons["name.learned"].tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()
