@@ -11,9 +11,11 @@ final class AppContainer {
     let dua: DuaStore
     let adhkar: AdhkarStore
     let reminders: PrayerReminders
+    let locator: DeviceLocator
 
     init(defaults: UserDefaults, bundle: Bundle = .main) {
         reminders = PrayerReminders(defaults: defaults)
+        locator = DeviceLocator()
         names = NamesProgress(defaults: defaults)
         dua = DuaStore(defaults: defaults)
         adhkar = AdhkarStore(defaults: defaults)

@@ -36,6 +36,24 @@ final class PrayerUITests: XCTestCase {
         XCTAssertEqual(toggle.value as? String, "0")
     }
 
+    /// The location button is offered for automatic times. It is not tapped: that opens the permission prompt.
+    @MainActor
+    func testLocationButtonIsOffered() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        app.tabBars.buttons["Salaad"].tap()
+        let locate = app.buttons["prayer.locate"]
+        var swipes = 0
+        while !locate.exists && swipes < 6 {
+            app.swipeUp()
+            swipes += 1
+        }
+        XCTAssertTrue(locate.waitForExistence(timeout: 5))
+        XCTAssertTrue(locate.label.contains("Isticmaal goobtayda"), locate.label)
+    }
+
     @MainActor
     func testManualTimesCanBeEdited() {
         let app = XCUIApplication()

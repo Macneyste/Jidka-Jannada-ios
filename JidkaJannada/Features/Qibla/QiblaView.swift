@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Qibla direction for the chosen prayer city, with a compass when the device has one
+/// Qibla direction for the chosen prayer city or device location, with a compass when the device has one
 /// (Android: QiblaScreen). Somali texts come from the Android `strings.xml` (qibla_*).
 struct QiblaView: View {
     @Environment(PrayerSettings.self) private var settings
@@ -13,7 +13,9 @@ struct QiblaView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                Text("Jihada Kacbada ee \(settings.city.nameSomali). Goobta GPS lama isticmaalin.")
+                Text(settings.city.id == "gps"
+                     ? "Jihada Kacbada ee goobtaada hadda (\(settings.city.nameSomali))."
+                     : "Jihada Kacbada ee \(settings.city.nameSomali). Goobtaada si aad u isticmaasho: Salaad → Isticmaal goobtayda.")
                     .font(.subheadline)
                     .foregroundStyle(Palette.brownMid)
                     .multilineTextAlignment(.center)

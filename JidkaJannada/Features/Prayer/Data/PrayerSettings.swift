@@ -1,7 +1,15 @@
 import Foundation
 import Observation
 
-/// Chosen city, calculation method and optional manual times, stored on the device (Android key names).
+/// A place found from the device location (Android: loc_* keys). Kept on the device only.
+struct DeviceLocation: Equatable, Sendable {
+    let latitude: Double
+    let longitude: Double
+    var name: String?
+    var country: String?
+}
+
+/// Chosen city or device location, calculation method and optional manual times, stored on the device (Android key names).
 @MainActor
 @Observable
 final class PrayerSettings {
@@ -9,12 +17,23 @@ final class PrayerSettings {
         static let city = "prayer_city"
         static let method = "calc_method"
         static let auto = "prayer_auto"
+        static let placeMode = "place_mode"
+        static let latitude = "loc_lat"
+        static let longitude = "loc_lng"
+        static let name = "loc_name"
+        static let country = "loc_country"
         static func time(_ prayer: Prayer) -> String { "prayer_time_\(prayer.rawValue)" }
     }
 
+    /// Shown when the device location has no place name (Android: City.GPS_FALLBACK).
+    static let deviceLocationFallbackName = "Goobtaada"
+
     private let defaults: UserDefaults
 
-    private(set) var city: City
+    private(set) var selectedCity: City
+    private(set) var deviceLocation: DeviceLocation?
+    /// True when prayer times follow the device location rather than a chosen city (Android: place_mode "gps").
+    private(set) var usesDeviceLocation: Bool
     private(set) var method: CalcMethod
     /// On: times are calculated. Off: the manual times below repeat every day (Android: prayer_auto).
     private(set) var isAuto: Bool
@@ -22,7 +41,20 @@ final class PrayerSettings {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        city = Cities.byID(defaults.string(forKey: Key.city))
+        let storedCity = defaults.string(forKey: Key.city)
+        selectedCity = Cities.byID(storedCity)
+        if let latitude = defaults.object(forKey: Key.latitude) as? Double,
+           let longitude = defaults.object(forKey: Key.longitude) as? Double {
+            deviceLocation = DeviceLocation(
+                latitude: latitude,
+                longitude: longitude,
+                name: defaults.string(forKey: Key.name),
+                country: defaults.string(forKey: Key.country)
+            )
+        }
+        // Same default as Android: GPS when a location is stored or no city was ever chosen.
+        let mode = defaults.string(forKey: Key.placeMode) ?? (deviceLocation != nil || storedCity == nil ? "gps" : "manual")
+        usesDeviceLocation = mode == "gps"
         method = CalcMethod.byKey(defaults.string(forKey: Key.method))
         isAuto = defaults.object(forKey: Key.auto) as? Bool ?? true
         var manual: [Prayer: Int] = [:]
@@ -52,11 +84,56 @@ final class PrayerSettings {
         defaults.set(minute, forKey: Key.time(prayer))
     }
 
+    /// The place used for prayer times and Qibla (Android: SettingsStore.effectiveCity).
+    var city: City {
+        if usesDeviceLocation, let location = deviceLocation {
+            return City(
+                id: "gps",
+                nameSomali: location.name ?? Self.deviceLocationFallbackName,
+                latitude: location.latitude,
+                longitude: location.longitude,
+                country: location.country
+            )
+        }
+        return selectedCity
+    }
+
+    /// Device location follows the device time zone; built-in cities use Africa/Mogadishu.
     var zone: TimeZone { PrayerTimesCalc.zone(for: city) }
 
+    /// A chosen city takes priority over the device location, which is kept (Android: setPrayerCity).
     func select(city: City) {
-        self.city = city
+        selectedCity = city
+        usesDeviceLocation = false
         defaults.set(city.id, forKey: Key.city)
+        defaults.set("manual", forKey: Key.placeMode)
+    }
+
+    /// Stores a newly found device location and switches to it (Android: setLocation).
+    func setDeviceLocation(_ location: DeviceLocation) {
+        guard (-90...90).contains(location.latitude), (-180...180).contains(location.longitude) else { return }
+        deviceLocation = location
+        usesDeviceLocation = true
+        defaults.set(location.latitude, forKey: Key.latitude)
+        defaults.set(location.longitude, forKey: Key.longitude)
+        if let name = location.name { defaults.set(name, forKey: Key.name) } else { defaults.removeObject(forKey: Key.name) }
+        if let country = location.country {
+            defaults.set(country, forKey: Key.country)
+        } else {
+            defaults.removeObject(forKey: Key.country)
+        }
+        defaults.set("gps", forKey: Key.placeMode)
+        if !isAuto {
+            isAuto = true
+            defaults.set(true, forKey: Key.auto)
+        }
+    }
+
+    /// Switches back to the last stored device location, if there is one.
+    func useStoredDeviceLocation() {
+        guard deviceLocation != nil else { return }
+        usesDeviceLocation = true
+        defaults.set("gps", forKey: Key.placeMode)
     }
 
     func select(method: CalcMethod) {

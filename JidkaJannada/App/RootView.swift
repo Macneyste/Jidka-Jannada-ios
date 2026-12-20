@@ -23,12 +23,18 @@ struct RootView: View {
         .environment(container.dua)
         .environment(container.adhkar)
         .environment(container.reminders)
+        .environment(container.locator)
         .onChange(of: scenePhase, initial: true) { _, phase in
             guard phase == .active else { return }
-            // Keep the rolling window of reminders filled and the permission state current.
             Task {
+                // Follow the device when the user chose "Isticmaal goobtayda"; never prompt here (Android: refresh(onlyIfGps)).
+                let prayer = container.prayer
+                if prayer.usesDeviceLocation, prayer.deviceLocation != nil, container.locator.isAuthorized {
+                    await container.locator.locate(into: prayer, prompt: false)
+                }
+                // Keep the rolling window of reminders filled and the permission state current.
                 await container.reminders.refreshAuthorization()
-                await container.reminders.reschedule(settings: container.prayer)
+                await container.reminders.reschedule(settings: prayer)
             }
         }
     }

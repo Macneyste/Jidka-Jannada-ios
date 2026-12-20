@@ -31,9 +31,11 @@ enum AboutContent {
 
     static let app = "Jidka Jannada: app Islaami ah oo Soomaali ah, offline ah. Xayeysiis, akoon iyo raadraac ma laha."
 
-    /// iOS differs from Android here: no location is used, so nothing is sent to a location service.
+    /// Android names Google's location service; on iOS the place name comes from Apple's.
     static let privacy = "Ma lihin server aan xogtaada ku ururinno, mana jiraan xayeysiis, akoon ama raadraac. "
-        + "Waqtiyada salaadda iyo Qibla waxaa lagu xisaabiyaa qalabkaaga iyadoo la adeegsanayo magaalada aad dooratay; goobtaada lama weydiiyo. "
+        + "Waqtiyada salaadda iyo Qibla waxaa lagu xisaabiyaa qalabkaaga. "
+        + "Goobtaada qiyaasta ah waxaa la isticmaalaa oo kaliya marka aad doorato \"Isticmaal goobtayda\"; si magaca magaalada loo garto, "
+        + "goobta waxaa la weydiiyaa adeegga goobaha ee telefoonka (Apple). "
         + "Ogeysiisyada salaadda waxaa jadwaleeya telefoonkaaga. "
         + "Akhriska, calaamadaha, tirinta, dejimaha iyo duada aad doorato qalabkaaga ayay ku kaydsan yihiin."
 
