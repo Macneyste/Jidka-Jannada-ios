@@ -22,6 +22,8 @@ struct RootView: View {
     @ViewBuilder
     private func rootContent(for tab: AppTab) -> some View {
         switch tab {
+        case .home:
+            HomeView(repository: container.quran) { selection = $0 }
         case .prayer:
             PrayerView()
         case .quran:
