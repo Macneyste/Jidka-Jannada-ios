@@ -179,9 +179,12 @@ struct ReaderView: View {
         guard content == nil else { return }
         do {
             let loaded = Content(surahs: try await repository.all(), pages: try await repository.pages())
+            let page = loaded.pages.pageOf(start)
             selected = start.verse > 1 ? start : nil
-            pageID = loaded.pages.pageOf(start)
+            pageID = page
             content = loaded
+            // As on Android, the opened page counts as read even before any page turn.
+            reading.setLastRead(loaded.pages.firstVerse(ofPage: page))
         } catch {
             failed = true
         }
