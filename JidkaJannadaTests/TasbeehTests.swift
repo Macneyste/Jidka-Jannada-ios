@@ -37,9 +37,10 @@ final class TasbeehStateTests: XCTestCase {
     }
 
     func testTapsCloserThan120msAreRejected() {
-        XCTAssertTrue(TasbeehState.acceptTap(now: 10, lastAccepted: nil))
-        XCTAssertFalse(TasbeehState.acceptTap(now: 10.119, lastAccepted: 10))
-        XCTAssertTrue(TasbeehState.acceptTap(now: 10.120, lastAccepted: 10))
+        XCTAssertTrue(TasbeehState.acceptTap(nowMs: 10_000, lastAcceptedMs: nil))
+        XCTAssertFalse(TasbeehState.acceptTap(nowMs: 10_119, lastAcceptedMs: 10_000))
+        XCTAssertTrue(TasbeehState.acceptTap(nowMs: 10_120, lastAcceptedMs: 10_000))
+        XCTAssertEqual(TasbeehState.milliseconds(Date(timeIntervalSince1970: 10.12)), 10_120)
     }
 }
 

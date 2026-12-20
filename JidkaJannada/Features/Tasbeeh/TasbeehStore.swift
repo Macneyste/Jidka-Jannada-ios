@@ -7,7 +7,7 @@ import Observation
 final class TasbeehStore {
     private let defaults: UserDefaults
     private let now: () -> Date
-    private var lastTap: TimeInterval?
+    private var lastTapMs: Int64?
 
     private(set) var state: TasbeehState
 
@@ -28,8 +28,9 @@ final class TasbeehStore {
     @discardableResult
     func tap() -> TapOutcome? {
         let moment = now()
-        guard TasbeehState.acceptTap(now: moment.timeIntervalSinceReferenceDate, lastAccepted: lastTap) else { return nil }
-        lastTap = moment.timeIntervalSinceReferenceDate
+        let nowMs = TasbeehState.milliseconds(moment)
+        guard TasbeehState.acceptTap(nowMs: nowMs, lastAcceptedMs: lastTapMs) else { return nil }
+        lastTapMs = nowMs
         let countedIndex = state.isFull(state.index) ? state.nextOpen(after: state.index) : state.index
         guard let outcome = state.tap(), let countedIndex else { return nil }
         let dayKey = "day_\(Self.dateKey(moment))_\(Dhikrs.all[countedIndex].id)"

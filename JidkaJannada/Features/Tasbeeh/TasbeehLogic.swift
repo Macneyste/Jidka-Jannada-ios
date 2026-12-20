@@ -28,7 +28,7 @@ struct TapOutcome: Equatable {
 
 /// Pure counting rules (Android: TasbeehRepository and CounterLogic).
 struct TasbeehState: Equatable {
-    static let minimumTapInterval: TimeInterval = 0.120
+    static let minimumTapIntervalMs: Int64 = 120
 
     var index: Int
     var counts: [Int]
@@ -79,9 +79,14 @@ struct TasbeehState: Equatable {
         index = 0
     }
 
-    /// A tap closer than 120 ms to the last accepted one is ignored.
-    static func acceptTap(now: TimeInterval, lastAccepted: TimeInterval?) -> Bool {
-        guard let lastAccepted else { return true }
-        return now - lastAccepted >= minimumTapInterval
+    /// A tap closer than 120 ms to the last accepted one is ignored. Whole milliseconds,
+    /// as on Android, so 120 ms is never lost to floating-point rounding.
+    static func acceptTap(nowMs: Int64, lastAcceptedMs: Int64?) -> Bool {
+        guard let lastAcceptedMs else { return true }
+        return nowMs - lastAcceptedMs >= minimumTapIntervalMs
+    }
+
+    static func milliseconds(_ date: Date) -> Int64 {
+        Int64((date.timeIntervalSince1970 * 1000).rounded())
     }
 }
