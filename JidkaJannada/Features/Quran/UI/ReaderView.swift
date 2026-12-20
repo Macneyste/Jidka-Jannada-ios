@@ -16,6 +16,7 @@ struct ReaderView: View {
     @State private var showBars = false
     @State private var selected: VerseRef?
     @State private var showIndex = false
+    @State private var showMemorize = false
 
     struct Content {
         let surahs: [SurahText]
@@ -91,6 +92,10 @@ struct ReaderView: View {
         .sheet(isPresented: $showIndex) {
             ReaderIndexView(surahs: content.surahs) { goTo($0, in: content) }
         }
+        .sheet(isPresented: $showMemorize) {
+            MemorizeSheet(segments: content.segments(ofPage: currentPage), surahs: content.surahs)
+                .presentationDetents([.medium, .large])
+        }
     }
 
     private var currentPage: Int { pageID ?? 0 }
@@ -148,8 +153,11 @@ struct ReaderView: View {
                 ShareLink(item: MushafText.shareText(surah: surah, verse: verse.verse)) {
                     Image(systemName: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 44)
                 }
+                .simultaneousGesture(TapGesture().onEnded { reading.recordShare() })
                 .accessibilityLabel("Wadaag")
                 barButton(reading.readerDark ? "sun.max" : "moon", "Midabka") { reading.toggleReaderDark() }
+                barButton("checkmark.circle", "Waan xifdiyay") { showMemorize = true }
+                    .accessibilityIdentifier("reader.memorize")
             }
             .font(.title3)
         }
@@ -188,6 +196,50 @@ struct ReaderView: View {
             reading.setLastRead(loaded.pages.firstVerse(ofPage: page))
         } catch {
             failed = true
+        }
+    }
+}
+
+/// "Waan xifdiyay": tick the verses on this page memorised today. It does not mark the page
+/// (Android: MemorizeDialog).
+private struct MemorizeSheet: View {
+    let segments: [QuranPages.Segment]
+    let surahs: [SurahText]
+
+    @Environment(JourneyStore.self) private var journey
+    @Environment(\.dismiss) private var dismiss
+
+    private var verses: [VerseRef] {
+        segments.flatMap { segment in segment.verses.map { VerseRef(surah: segment.surah, verse: $0) } }
+    }
+
+    var body: some View {
+        let _ = journey.revision
+        let memorized = journey.memorizedToday
+        NavigationStack {
+            List(verses, id: \.self) { ref in
+                let done = memorized.contains("\(ref.surah):\(ref.verse)")
+                Button { journey.toggleMemorized(ref) } label: {
+                    HStack {
+                        Text("\(surahs[ref.surah - 1].surah.nameSomali) \(ref.surah):\(ref.verse)")
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        if done {
+                            Image(systemName: "checkmark").foregroundStyle(Palette.green)
+                        }
+                    }
+                    .contentShape(Rectangle())
+                }
+                .accessibilityValue(done ? "La xifdiyay" : "")
+                .accessibilityIdentifier("memorize.\(ref.surah).\(ref.verse)")
+            }
+            .navigationTitle("Aayadaha aad maanta xifdisay")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Hagaag") { dismiss() }
+                }
+            }
         }
     }
 }

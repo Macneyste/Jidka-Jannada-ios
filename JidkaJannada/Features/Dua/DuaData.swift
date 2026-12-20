@@ -137,14 +137,22 @@ final class DuaStore {
         recent = (defaults.string(forKey: "dua_recent") ?? "").split(separator: ",").map(String.init)
     }
 
+    /// Adding a favourite completes today's favourite step of the dua task, as on Android.
     func toggleFavorite(_ id: String) {
-        if favorites.contains(id) { favorites.remove(id) } else { favorites.insert(id) }
+        if favorites.contains(id) {
+            favorites.remove(id)
+        } else {
+            favorites.insert(id)
+            JourneyLog.add(JourneyKeys.favorite, to: JourneyKeys.flags, in: defaults, now: now())
+        }
         defaults.set(favorites.sorted(), forKey: "dua_favorites")
     }
 
+    /// Also counts the dua as read today for the journey.
     func markRecent(_ id: String) {
         recent = Array(([id] + recent.filter { $0 != id }).prefix(Self.maxRecent))
         defaults.set(recent.joined(separator: ","), forKey: "dua_recent")
+        JourneyLog.add(id, to: JourneyKeys.duas, in: defaults, now: now())
     }
 
     func count(_ dua: Dua) -> Int {

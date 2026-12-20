@@ -29,6 +29,52 @@ final class QuranUITests: XCTestCase {
     }
 
     @MainActor
+    func testMemorizedVerseAndThemeCountTowardsTodaysJourney() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        app.tabBars.buttons["Quraan"].tap()
+        let fatiha = app.buttons["surah.1"]
+        XCTAssertTrue(fatiha.waitForExistence(timeout: 10))
+        fatiha.tap()
+
+        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        let memorize = app.buttons["reader.memorize"]
+        XCTAssertTrue(memorize.waitForExistence(timeout: 5))
+        memorize.tap()
+        let verse = app.buttons["memorize.1.1"]
+        XCTAssertTrue(verse.waitForExistence(timeout: 5))
+        verse.tap()
+        XCTAssertEqual(verse.value as? String, "La xifdiyay")
+        app.buttons["Hagaag"].tap()
+
+        app.buttons["Midabka"].tap()
+        app.buttons["Dib"].tap()
+
+        app.tabBars.buttons["Hoyga"].tap()
+        let journey = app.buttons["home.journey"]
+        XCTAssertTrue(journey.waitForExistence(timeout: 10))
+        var swipes = 0
+        while !journey.isHittable && swipes < 4 {
+            app.swipeUp()
+            swipes += 1
+        }
+        journey.tap()
+
+        let memorized = app.descendants(matching: .any)["journey.task.memorize"]
+        XCTAssertTrue(memorized.waitForExistence(timeout: 5))
+        XCTAssertTrue(memorized.label.contains("1/3"), memorized.label)
+        let theme = app.descendants(matching: .any)["journey.task.theme"]
+        swipes = 0
+        while !theme.isHittable && swipes < 4 {
+            app.swipeUp()
+            swipes += 1
+        }
+        XCTAssertTrue(theme.label.contains("La dhammaystiray"), theme.label)
+    }
+
+    @MainActor
     func testSearchFindsSurahBySomaliName() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing"]

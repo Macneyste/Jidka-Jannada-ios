@@ -139,4 +139,49 @@ final class JourneyStoreTests: XCTestCase {
         now.addTimeInterval(24 * 3600)
         XCTAssertEqual(store.memorizedToday, [], "Tasks start again every day")
     }
+
+    func testReaderRecordsBookmarkThemeAndShareTasks() {
+        let reading = ReadingStore(defaults: defaults, now: { [unowned self] in now })
+        let ref = VerseRef(surah: 2, verse: 255)
+        reading.toggleBookmark(ref)
+        reading.toggleBookmark(ref)
+        XCTAssertEqual(makeStore().dayData().flags, [JourneyKeys.bookmark], "Clearing keeps the task done")
+
+        reading.toggleReaderDark()
+        reading.recordShare()
+        let progress = Dictionary(uniqueKeysWithValues: makeStore().tasks().map { ($0.task, $0.done) })
+        XCTAssertEqual(progress[.bookmark], true)
+        XCTAssertEqual(progress[.theme], true)
+        XCTAssertEqual(progress[.shareAyah], true)
+        XCTAssertEqual(progress[.shareAchievement], false)
+    }
+
+    func testClearingABookmarkDoesNotCountAsSaving() {
+        defaults.set("36:1", forKey: "quran_bookmark")
+        let reading = ReadingStore(defaults: defaults, now: { [unowned self] in now })
+        reading.toggleBookmark(VerseRef(surah: 36, verse: 1))
+        XCTAssertNil(reading.bookmark)
+        XCTAssertEqual(makeStore().dayData().flags, [])
+    }
+
+    func testDuaStoreRecordsReadDuasAndNewFavourites() {
+        let duas = DuaStore(defaults: defaults, now: { [unowned self] in now })
+        for id in ["a", "b", "a", "c", "d", "e", "f"] { duas.markRecent(id) }
+        duas.toggleFavorite("a")
+        duas.toggleFavorite("a")
+
+        let store = makeStore()
+        XCTAssertEqual(store.dayData().duasSeen, ["a", "b", "c", "d", "e", "f"])
+        XCTAssertEqual(store.dayData().flags, [JourneyKeys.favorite])
+        let duaTask = store.tasks().first { $0.task == .duas }
+        XCTAssertEqual(duaTask?.progress, 6, "Five read duas plus one favourite")
+        XCTAssertEqual(duaTask?.done, true)
+    }
+
+    func testRemovingAFavouriteDoesNotCount() {
+        defaults.set(["a"], forKey: "dua_favorites")
+        let duas = DuaStore(defaults: defaults, now: { [unowned self] in now })
+        duas.toggleFavorite("a")
+        XCTAssertEqual(makeStore().dayData().flags, [])
+    }
 }
