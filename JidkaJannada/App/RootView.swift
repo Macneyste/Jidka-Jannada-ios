@@ -19,6 +19,7 @@ struct RootView: View {
         .environment(container.prayer)
         .environment(container.tasbeeh)
         .environment(container.names)
+        .environment(container.dua)
     }
 
     @ViewBuilder
@@ -30,10 +31,10 @@ struct RootView: View {
             PrayerView()
         case .quran:
             QuranListView(repository: container.quran)
+        case .dua:
+            DuaHomeView(repository: container.quran)
         case .names:
             NamesView()
-        default:
-            ComingSoonView(title: tab.title)
         }
     }
 }

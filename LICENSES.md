@@ -10,6 +10,11 @@
 - Amiri 1.000, https://github.com/aliftype/amiri, Copyright 2010-2022 The Amiri Project Authors.
 - **SIL Open Font License 1.1**, full text: [docs/licenses/OFL-Amiri.txt](docs/licenses/OFL-Amiri.txt). The font files are unmodified; only the file names differ.
 
+## Duas (`JidkaJannada/Resources/Dua/dua.json`)
+- Quranic duas store only surah and verse numbers; their Arabic text is read from the Tanzil dataset above, unchanged.
+- The Arabic text of the hadith duas (Hisn al-Muslim, field `text`) comes from my-prayers/muslim-data-flutter v2.7.0, https://github.com/my-prayers/muslim-data-flutter, **Apache License 2.0** (full text: [docs/licenses/Apache-2.0.txt](docs/licenses/Apache-2.0.txt)). Changes made by the Jidka Jannada app: accompanying instructions were removed from some entries and references were shortened. Only duas whose source starts with Al-Bukhari or Muslim were kept.
+- Categories and Somali meanings belong to the Jidka Jannada app and are marked as not yet checked by scholars.
+
 ## Names of Allah (`JidkaJannada/Resources/Names/names.json`)
 - The list, readings and Somali meanings belong to the Jidka Jannada app (same file as Android, `needsReview: true`).
 - The meanings have not yet been checked by scholars; the app says so on the Names screen.

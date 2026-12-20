@@ -8,9 +8,11 @@ final class AppContainer {
     let prayer: PrayerSettings
     let tasbeeh: TasbeehStore
     let names: NamesProgress
+    let dua: DuaStore
 
     init(defaults: UserDefaults, bundle: Bundle = .main) {
         names = NamesProgress(defaults: defaults)
+        dua = DuaStore(defaults: defaults)
         quran = QuranRepository(bundle: bundle)
         reading = ReadingStore(defaults: defaults)
         prayer = PrayerSettings(defaults: defaults)

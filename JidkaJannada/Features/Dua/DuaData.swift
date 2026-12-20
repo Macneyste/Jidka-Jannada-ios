@@ -1,0 +1,169 @@
+import Foundation
+import Observation
+
+struct DuaCategory: Identifiable, Equatable, Sendable {
+    let id: String
+    let nameSomali: String
+    let order: Int
+}
+
+struct Dua: Identifiable, Equatable, Sendable {
+    let id: String
+    let categoryID: String
+    let surah: Int
+    let from: Int
+    let to: Int
+    let repeatCount: Int
+    let meaningSomali: String
+    let needsReview: Bool
+    /// Arabic text: from the Quran dataset for Quranic duas, from Hisn al-Muslim for the others.
+    var arabic: String
+    let hadithReference: String
+
+    var isQuran: Bool { surah > 0 }
+
+    var reference: String {
+        if !isQuran { return hadithReference }
+        return to > from ? "\(surah):\(from)-\(to)" : "\(surah):\(from)"
+    }
+
+    /// Source line shown under the text (Android: dua_source).
+    var sourceLine: String { isQuran ? "Quraan \(reference)" : hadithReference }
+}
+
+struct DuaLibrary: Sendable {
+    let categories: [DuaCategory]
+    let duas: [Dua]
+
+    func duas(in categoryID: String) -> [Dua] {
+        duas.filter { $0.categoryID == categoryID }
+    }
+
+    var quranDuas: [Dua] { duas.filter(\.isQuran) }
+}
+
+enum DuaParser {
+    private struct RawCategory: Decodable {
+        let id: String
+        let so: String
+        let order: Int
+    }
+
+    private struct RawDua: Decodable {
+        let id: String
+        let category: String
+        let surah: Int
+        let from: Int
+        let to: Int
+        let `repeat`: Int
+        let so: String
+        let needsReview: Bool?
+        let text: String?
+        let ref: String?
+    }
+
+    private struct File: Decodable {
+        let categories: [RawCategory]
+        let duas: [RawDua]
+    }
+
+    enum ParseError: Error, Equatable {
+        case missingResource
+        case invalidVerses(String)
+    }
+
+    /// Parses `dua.json` and fills Quranic duas with the unchanged verses from the Quran dataset.
+    static func parse(_ data: Data, quran: [SurahText]) throws -> DuaLibrary {
+        let file = try JSONDecoder().decode(File.self, from: data)
+        let duas = try file.duas.map { raw -> Dua in
+            var arabic = raw.text ?? ""
+            if raw.surah > 0 {
+                guard quran.indices.contains(raw.surah - 1), raw.from >= 1, raw.to >= raw.from,
+                      raw.to <= quran[raw.surah - 1].verses.count else {
+                    throw ParseError.invalidVerses(raw.id)
+                }
+                arabic = quran[raw.surah - 1].verses[(raw.from - 1)..<raw.to].joined(separator: " ")
+            }
+            return Dua(
+                id: raw.id,
+                categoryID: raw.category,
+                surah: raw.surah,
+                from: raw.from,
+                to: raw.to,
+                repeatCount: max(raw.repeat, 1),
+                meaningSomali: raw.so,
+                needsReview: raw.needsReview ?? true,
+                arabic: arabic,
+                hadithReference: raw.ref ?? ""
+            )
+        }
+        let categories = file.categories
+            .map { DuaCategory(id: $0.id, nameSomali: $0.so, order: $0.order) }
+            .sorted { $0.order < $1.order }
+        return DuaLibrary(categories: categories, duas: duas)
+    }
+
+    static func load(bundle: Bundle = .main, quran: [SurahText]) throws -> DuaLibrary {
+        guard let url = bundle.url(forResource: "dua", withExtension: "json") else { throw ParseError.missingResource }
+        return try parse(Data(contentsOf: url), quran: quran)
+    }
+
+    /// Search by reference, Somali meaning or Arabic without diacritics.
+    static func filter(_ duas: [Dua], query: String) -> [Dua] {
+        let q = ArabicSearch.normalize(query)
+        guard !q.isEmpty else { return duas }
+        return duas.filter { dua in
+            dua.reference == q || [dua.meaningSomali, dua.arabic].contains { ArabicSearch.normalize($0).contains(q) }
+        }
+    }
+}
+
+/// Favourites, recently opened duas and today's repeat counts (Android keys).
+@MainActor
+@Observable
+final class DuaStore {
+    static let maxRecent = 20
+
+    private let defaults: UserDefaults
+    private let now: () -> Date
+    private(set) var favorites: Set<String>
+    private(set) var recent: [String]
+    private var countsVersion = 0
+
+    init(defaults: UserDefaults = .standard, now: @escaping () -> Date = Date.init) {
+        self.defaults = defaults
+        self.now = now
+        favorites = Set(defaults.stringArray(forKey: "dua_favorites") ?? [])
+        recent = (defaults.string(forKey: "dua_recent") ?? "").split(separator: ",").map(String.init)
+    }
+
+    func toggleFavorite(_ id: String) {
+        if favorites.contains(id) { favorites.remove(id) } else { favorites.insert(id) }
+        defaults.set(favorites.sorted(), forKey: "dua_favorites")
+    }
+
+    func markRecent(_ id: String) {
+        recent = Array(([id] + recent.filter { $0 != id }).prefix(Self.maxRecent))
+        defaults.set(recent.joined(separator: ","), forKey: "dua_recent")
+    }
+
+    func count(_ dua: Dua) -> Int {
+        _ = countsVersion
+        return defaults.integer(forKey: countKey(dua.id))
+    }
+
+    /// Adds one repetition for today, never above the dua's repeat count.
+    func increment(_ dua: Dua) {
+        defaults.set(min(dua.repeatCount, count(dua) + 1), forKey: countKey(dua.id))
+        countsVersion += 1
+    }
+
+    func resetCount(_ dua: Dua) {
+        defaults.removeObject(forKey: countKey(dua.id))
+        countsVersion += 1
+    }
+
+    private func countKey(_ id: String) -> String {
+        "duac_\(TasbeehStore.dateKey(now()))_\(id)"
+    }
+}
