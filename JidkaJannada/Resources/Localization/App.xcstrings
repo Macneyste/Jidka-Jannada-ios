@@ -2652,6 +2652,75 @@
         }
       }
     },
+    "Dhageysiga Quraanka": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستماع للقرآن"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quran listening"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio Coran"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dhageysiga Quraanka"
+          }
+        }
+      }
+    },
+    "Dhageysigu weli kuma shaqeeyo iPhone-ka. Codka Quraanka waa la ilaaliyaa, server-kuna weli ma aqoonsan karo iPhone-ka. Marka taas la dhammeeyo ayuu halkan ka furmi doonaa. Akhriska Quraanka wuu shaqeynayaa, xataa internet la'aan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dhageysigu weli kuma shaqeeyo iPhone-ka. Codka Quraanka waa la ilaaliyaa, server-kuna weli ma aqoonsan karo iPhone-ka. Marka taas la dhammeeyo ayuu halkan ka furmi doonaa. Akhriska Quraanka wuu shaqeynayaa, xataa internet la'aan."
+          }
+        }
+      }
+    },
+    "Dhageyso": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استماع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écouter"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dhageyso"
+          }
+        }
+      }
+    },
     "Dhammaad": {
       "extractionState": "manual",
       "localizations": {

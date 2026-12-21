@@ -66,6 +66,25 @@ final class QuranUITests: XCTestCase {
         XCTAssertTrue(theme.label.contains("La dhammaystiray"), theme.label)
     }
 
+    /// Protected audio is not available on iOS yet, so the button explains that and plays nothing.
+    @MainActor
+    func testListenButtonExplainsThatAudioIsNotReady() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        app.tabBars.buttons["Quraan"].tap()
+        let listen = app.buttons["quran.listen"]
+        XCTAssertTrue(listen.waitForExistence(timeout: 10))
+        XCTAssertEqual(listen.label, "Dhageyso")
+        listen.tap()
+        let message = app.staticTexts["quran.listen.message"]
+        XCTAssertTrue(message.waitForExistence(timeout: 5))
+        XCTAssertTrue(message.label.contains("weli kuma shaqeeyo iPhone-ka"), message.label)
+        app.buttons["quran.listen.close"].tap()
+        XCTAssertTrue(message.waitForNonExistence(timeout: 5))
+    }
+
     @MainActor
     func testJuzTabListsTheThirtyParts() {
         let app = XCUIApplication()

@@ -9,6 +9,7 @@ struct QuranListView: View {
     @State private var phase: LoadPhase = .loading
     @State private var query = ""
     @State private var mode: IndexMode = .surah
+    @State private var showsListen = false
     @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 42
 
     enum LoadPhase { case loading, failed, loaded }
@@ -66,6 +67,7 @@ struct QuranListView: View {
         .navigationDestination(for: VerseRef.self) { ref in
             ReaderView(repository: repository, start: ref)
         }
+        .sheet(isPresented: $showsListen) { ListenSheet() }
         .task { if phase != .loaded { await load() } }
     }
 
@@ -73,12 +75,15 @@ struct QuranListView: View {
 
     private var header: some View {
         VStack(spacing: 14) {
-            Text(tr("Quraan"))
-                .font(.system(size: titleSize, weight: .bold))
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityAddTraits(.isHeader)
+            HStack(alignment: .lastTextBaseline, spacing: 12) {
+                Text(tr("Quraan"))
+                    .font(.system(size: titleSize, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityAddTraits(.isHeader)
+                ListenPill { showsListen = true }
+            }
             HStack(spacing: 8) {
                 goldLine(from: .leading)
                 RoundedRectangle(cornerRadius: 2).fill(QuranColors.gold).frame(width: 9, height: 9)

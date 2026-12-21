@@ -15,6 +15,7 @@ the app shows them in Somali in every language. Fill in a row and the text goes 
 | Bog %lld | | | |
 | Bogagga Mushafka | | | |
 | Codka ogeysiisyada salaadda waxaa laga beddelaa dejimaha iPhone-ka: Settings → Sounds & Haptics. | | | |
+| Dhageysigu weli kuma shaqeeyo iPhone-ka. Codka Quraanka waa la ilaaliyaa, server-kuna weli ma aqoonsan karo iPhone-ka. Marka taas la dhammeeyo ayuu halkan ka furmi doonaa. Akhriska Quraanka wuu shaqeynayaa, xataa internet la'aan. | | | |
 | Duada | | | |
 | Duada Quraanka: Tanzil. Xisnul Muslim: my-prayers/muslim-data-flutter v2.7.0 (Apache 2.0), kaliya kuwa Al-Bukhari ama Muslim; tilmaamaha qaar waa laga saaray. | | | |
 | Ducooyinka lama furi karo. | | | |
