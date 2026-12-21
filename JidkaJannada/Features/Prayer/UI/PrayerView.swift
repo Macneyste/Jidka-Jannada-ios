@@ -4,7 +4,6 @@ import SwiftUI
 struct PrayerView: View {
     @Environment(PrayerSettings.self) private var settings
     @Environment(PrayerReminders.self) private var reminders
-    @Environment(DeviceLocator.self) private var locator
     @State private var editing: Prayer?
 
     var body: some View {
@@ -73,7 +72,7 @@ struct PrayerView: View {
                 ))
                 .accessibilityIdentifier("prayer.auto")
                 if settings.isAuto {
-                    locationRows
+                    LocationControls(onChange: rescheduleReminders)
                     Picker("Dooro magaalada", selection: Binding(
                         get: { settings.usesDeviceLocation && settings.deviceLocation != nil ? "gps" : settings.selectedCity.id },
                         set: { id in
@@ -146,45 +145,6 @@ struct PrayerView: View {
             if reminders.isEnabled {
                 Text("Qorrax soo bax had iyo jeer waa la xasuusiyaa. \(reminders.scheduledCount) ogeysiis ayaa la jadwaleeyay; liiska waa la cusbooneysiiyaa marka app-ka la furo.")
             }
-        }
-    }
-
-    /// "Isticmaal goobtayda": asks for location only when tapped (Android: loc_* strings).
-    @ViewBuilder
-    private var locationRows: some View {
-        Button {
-            Task {
-                if await locator.locate(into: settings) { rescheduleReminders() }
-            }
-        } label: {
-            HStack {
-                Label(locator.status == .busy ? "Waa la raadinayaa…" : "Isticmaal goobtayda", systemImage: "location.fill")
-                Spacer()
-                if locator.status == .busy { ProgressView() }
-            }
-        }
-        .disabled(locator.status == .busy)
-        .accessibilityIdentifier("prayer.locate")
-
-        if settings.usesDeviceLocation, let location = settings.deviceLocation {
-            Text("Waqtiyada waxaa lagu xisaabiyay goobtaada hadda: \([location.name, location.country].compactMap { $0 }.joined(separator: ", ")).")
-                .font(.footnote)
-                .foregroundStyle(Palette.brownMid)
-        }
-        switch locator.status {
-        case .denied:
-            Text("Goobta lama oggolaan. Dooro magaalo, ama u oggolow Location dejimaha app-ka.")
-                .font(.footnote)
-                .foregroundStyle(Palette.errorRed)
-            Button("Fur dejimaha app-ka") {
-                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-            }
-        case .failed:
-            Text("Goobta lama helin. Hubi inuu Location shidan yahay, ama dooro magaalo.")
-                .font(.footnote)
-                .foregroundStyle(Palette.errorRed)
-        case .idle, .busy:
-            EmptyView()
         }
     }
 

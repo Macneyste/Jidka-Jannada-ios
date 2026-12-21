@@ -6,13 +6,30 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
+        @Bindable var drawer = container.drawer
         TabView(selection: $selection) {
             ForEach(AppTab.allCases) { tab in
                 NavigationStack {
                     rootContent(for: tab)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarLeading) { DrawerButton() }
+                        }
                 }
                 .tabItem { Label(tab.title, systemImage: tab.systemImage) }
                 .tag(tab)
+            }
+        }
+        .accessibilityHidden(drawer.isOpen)
+        .overlay { DrawerOverlay() }
+        .sheet(item: $drawer.destination) { destination in
+            NavigationStack {
+                drawerPage(destination)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Xir") { drawer.destination = nil }
+                                .accessibilityIdentifier("drawer.page.close")
+                        }
+                    }
             }
         }
         .tint(Palette.green)
@@ -27,6 +44,8 @@ struct RootView: View {
         .environment(container.usage)
         .environment(container.tracker)
         .environment(container.journey)
+        .environment(container.settings)
+        .environment(container.drawer)
         .task {
             // Save counted time regularly so totals stay current (Android: TrackAppTime, every 15 s).
             while !Task.isCancelled {
@@ -47,6 +66,23 @@ struct RootView: View {
                 await container.reminders.refreshAuthorization()
                 await container.reminders.reschedule(settings: prayer)
             }
+        }
+    }
+
+    @ViewBuilder
+    private func drawerPage(_ destination: DrawerDestination) -> some View {
+        switch destination {
+        case .location:
+            LocationView()
+        case .volume:
+            VolumeView()
+        case .settings:
+            SettingsView {
+                container.drawer.destination = nil
+                selection = .prayer
+            }
+        case .about:
+            AboutView()
         }
     }
 

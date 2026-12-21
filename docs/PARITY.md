@@ -13,7 +13,7 @@ Simulator and CI results are not physical-device results. No item has been check
 | Amiri and Amiri Quran fonts | `res/font/`, `LICENSES.md` | `Core/Theme/AppFonts.swift` | `AppFontsTests` | Done. `sura_names.ttf` not copied: its licence is not documented |
 | Home dashboard: dates, next prayer, continue reading, and the Adkaar, Qibla, Tasbeeh, Dua and Taariikh tiles in Android order | `feature/home/HomeScreen.kt` | `Features/Home/HomeView.swift` | `HomeUITests` | Done |
 | About: app text, privacy, sources, version and copyright | `feature/more/MoreScreens.kt` (`AboutScreen`) | `Features/About/`, info button on Home | `AboutTests`, `HomeUITests` | Done. Privacy text describes iOS: location only on request, place names from Apple instead of Google. Full OFL, Apache 2.0 and MIT texts are bundled and shown in the app |
-| Drawer menu (location, settings) | `feature/more/DrawerMenu.kt` | – | – | Pending |
+| Drawer menu: location, volume, settings, about, version | `feature/more/DrawerMenu.kt`, `feature/settings/SettingsScreen.kt` | `Features/Drawer/`, `Features/Settings/`, `Features/Location/LocationView.swift` | `DrawerTests`, `DrawerUITests`, `HomeUITests` | Implemented, CI pending. The header is drawn in code; the logo artwork waits for the owner's approved icon. iOS shows the volume slider only on a device, and apps cannot change the notification volume. Counting vibration is on by default on iOS (off on Android); there are no tap sounds, so no sound switch |
 | Language choice: Somali, English, French, Arabic | `core/locale/`, `values-*/strings.xml` | Somali strings only | – | Pending |
 | App icon | `design/icon/icon.svg`, `play-store/graphics/icon-512.png` | Empty `AppIcon` set | – | Pending: needs a 1024×1024 PNG approved by the owner |
 

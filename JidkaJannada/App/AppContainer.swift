@@ -15,6 +15,8 @@ final class AppContainer {
     let usage: UsageStore
     let tracker: UsageTracker
     let journey: JourneyStore
+    let settings: AppSettings
+    let drawer: DrawerState
 
     init(defaults: UserDefaults, bundle: Bundle = .main) {
         reminders = PrayerReminders(defaults: defaults)
@@ -22,6 +24,8 @@ final class AppContainer {
         usage = UsageStore(defaults: defaults)
         tracker = UsageTracker(store: usage)
         journey = JourneyStore(defaults: defaults)
+        settings = AppSettings(defaults: defaults)
+        drawer = DrawerState()
         names = NamesProgress(defaults: defaults)
         dua = DuaStore(defaults: defaults)
         adhkar = AdhkarStore(defaults: defaults)

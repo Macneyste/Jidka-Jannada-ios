@@ -3,6 +3,7 @@ import SwiftUI
 /// Tasbeeh: one tap is one count, 33 per dhikr, three jars (Android: TasbeehScreen).
 struct TasbeehView: View {
     @Environment(TasbeehStore.self) private var store
+    @Environment(AppSettings.self) private var settings
     @State private var confirmReset = false
     @State private var tapTick = 0
     @State private var fillTick = 0
@@ -42,8 +43,8 @@ struct TasbeehView: View {
         .navigationTitle("Tasbeeh")
         .tracksUsage(.tasbeeh)
         .navigationBarTitleDisplayMode(.inline)
-        .sensoryFeedback(.impact(weight: .light), trigger: tapTick)
-        .sensoryFeedback(.success, trigger: fillTick)
+        .sensoryFeedback(trigger: tapTick) { _, _ in settings.hapticsOn ? .impact(weight: .light) : nil }
+        .sensoryFeedback(trigger: fillTick) { _, _ in settings.hapticsOn ? .success : nil }
         .alert("Dib u bilow?", isPresented: $confirmReset) {
             Button("Dib u bilow", role: .destructive) { store.reset() }
             Button("Jooji", role: .cancel) {}

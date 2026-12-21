@@ -52,9 +52,12 @@ final class ScreenshotTour: XCTestCase {
             }
             back()
         }
-        if open("home.about") {
-            shoot("ku-saabsan")
-            back()
+        if open("drawer.open") {
+            shoot("menu")
+            if open("drawer.about") {
+                shoot("ku-saabsan")
+                app.buttons["drawer.page.close"].tap()
+            }
         }
 
         tab("Salaad")

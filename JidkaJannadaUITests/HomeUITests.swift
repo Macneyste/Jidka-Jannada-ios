@@ -137,8 +137,11 @@ final class HomeUITests: XCTestCase {
         app.launchArguments = ["-ui-testing"]
         app.launch()
 
-        let about = app.buttons["home.about"]
-        XCTAssertTrue(about.waitForExistence(timeout: 10))
+        let menu = app.buttons["drawer.open"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 10))
+        menu.tap()
+        let about = app.buttons["drawer.about"]
+        XCTAssertTrue(about.waitForExistence(timeout: 5))
         about.tap()
 
         let link = app.buttons["about.license.OFL-Amiri"]
