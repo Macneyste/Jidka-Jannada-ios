@@ -1,4 +1,3 @@
-import AVFoundation
 import SwiftUI
 import UIKit
 
@@ -9,8 +8,30 @@ struct NamesView: View {
     @State private var failed = false
     @State private var query = ""
     @State private var speech = NameSpeech()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
+        ScrollViewReader { proxy in
+            list.onChange(of: speech.currentID) { _, id in
+                guard speech.isPlayingAll, let id else { return }
+                withAnimation { proxy.scrollTo(id, anchor: .center) }
+            }
+        }
+        .background(Palette.creamPanel)
+        .navigationTitle(tr("Magacyada Alle"))
+        .tracksUsage(.names)
+        // Another tab, an opened name or a closed app ends the reading.
+        .onDisappear { speech.stop() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { speech.stop() }
+        }
+        .task {
+            guard names.isEmpty else { return }
+            do { names = try NamesData.load() } catch { failed = true }
+        }
+    }
+
+    private var list: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 8) {
                 summary
@@ -21,9 +42,12 @@ struct NamesView: View {
                     Text(tr("Magacyada lama furi karo.")).foregroundStyle(Palette.errorRed)
                 }
                 ForEach(NamesData.filter(names, query: query)) { name in
-                    NameRow(names: names, name: name, learned: progress.learned.contains(name.id)) {
-                        speech.speak(name.arabic)
-                    }
+                    NameRow(
+                        names: names, name: name,
+                        learned: progress.learned.contains(name.id),
+                        isPlaying: speech.currentID == name.id
+                    ) { speech.speak(name) }
+                    .id(name.id)
                 }
                 NamesNote().padding(.top, 8)
             }
@@ -33,14 +57,30 @@ struct NamesView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.immediately)
-        .background(Palette.creamPanel)
-        .navigationTitle(tr("Magacyada Alle"))
-        .tracksUsage(.names)
-        .onDisappear { speech.stop() }
-        .task {
-            guard names.isEmpty else { return }
-            do { names = try NamesData.load() } catch { failed = true }
+        .safeAreaInset(edge: .bottom) {
+            if speech.isPlayingAll, let name = names.first(where: { $0.id == speech.currentID }) { nowPlaying(name) }
         }
+    }
+
+    /// The list follows the reading, so stopping stays within reach here.
+    private func nowPlaying(_ name: AllahName) -> some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name.latin).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.brownInk)
+                Text("\(name.id) / \(names.count)").font(.footnote.monospacedDigit()).foregroundStyle(Palette.brownMid)
+            }
+            Spacer(minLength: 8)
+            Text(name.arabic).font(.arabic(size: 22)).foregroundStyle(Palette.brownInk)
+            Button(tr("names.stop")) { speech.stop() }
+                .buttonStyle(FilledButtonStyle())
+                .fixedSize()
+                .accessibilityIdentifier("names.stop")
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .frame(maxWidth: 720)
+        .frame(maxWidth: .infinity)
+        .background(Palette.sand)
     }
 
     private var summary: some View {
@@ -62,6 +102,11 @@ struct NamesView: View {
             }
             .buttonStyle(FilledButtonStyle())
             .accessibilityIdentifier("names.start")
+            Button(speech.isPlayingAll ? tr("names.stop") : tr("Dhagayso dhammaan")) {
+                if speech.isPlayingAll { speech.stop() } else { speech.playAll(names) }
+            }
+            .buttonStyle(OutlinedButtonStyle())
+            .accessibilityIdentifier("names.playAll")
         }
         .disabled(names.isEmpty)
     }
@@ -72,6 +117,7 @@ private struct NameRow: View {
     let names: [AllahName]
     let name: AllahName
     let learned: Bool
+    let isPlaying: Bool
     let onSpeak: () -> Void
 
     var body: some View {
@@ -101,7 +147,9 @@ private struct NameRow: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("name.\(name.id)")
             Button(action: onSpeak) {
-                Image(systemName: "speaker.wave.2.fill").foregroundStyle(Palette.green).frame(minWidth: 44, minHeight: 44)
+                Image(systemName: isPlaying ? "speaker.wave.3.fill" : "speaker.wave.2.fill")
+                    .foregroundStyle(Palette.green)
+                   .frame(minWidth: 44, minHeight: 44)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(tr("Maqal dhawaaqa \(name.latin)"))
@@ -110,8 +158,11 @@ private struct NameRow: View {
         .padding(.leading, 12)
         .padding(.trailing, 4)
         .padding(.vertical, 8)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Palette.cardCream))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(learned ? Palette.green : Palette.line))
+        .background(RoundedRectangle(cornerRadius: 16).fill(isPlaying ? Palette.sand : Palette.cardCream))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(isPlaying ? Palette.jarGold : learned ? Palette.green : Palette.line, lineWidth: isPlaying ? 2 : 1)
+        )
     }
 }
 
@@ -164,7 +215,7 @@ struct NameCardView: View {
                 card
                 VoiceWarning()
                 HStack(spacing: 8) {
-                    Button(tr("Maqal")) { speech.speak(name.arabic) }
+                    Button(tr("Maqal")) { speech.speak(name) }
                         .buttonStyle(FilledButtonStyle())
                         .accessibilityLabel(tr("Maqal dhawaaqa \(name.latin)"))
                     Button(repeating ? tr("names.stop") : tr("Ku celcelis")) {
@@ -189,7 +240,7 @@ struct NameCardView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             // Android reads a name when it is opened; VoiceOver already does so by itself.
-            if !UIAccessibility.isVoiceOverRunning { speech.speak(name.arabic) }
+            if !UIAccessibility.isVoiceOverRunning { speech.speak(name) }
         }
         .onDisappear { speech.stop() }
         .task(id: RepeatStep(id: startID, on: repeating)) {
@@ -197,7 +248,7 @@ struct NameCardView: View {
             try? await Task.sleep(for: .milliseconds(500))
             for _ in 0..<Self.repeats {
                 guard !Task.isCancelled else { return }
-                speech.speak(name.arabic)
+                speech.speak(name)
                 try? await Task.sleep(for: Self.repeatPause)
             }
             if !Task.isCancelled { move(1) }
@@ -206,7 +257,7 @@ struct NameCardView: View {
 
     private var card: some View {
         Button {
-            speech.speak(name.arabic)
+            speech.speak(name)
             meaningShown = true
         } label: {
             VStack(spacing: 8) {
@@ -253,25 +304,5 @@ struct NameCardView: View {
     private func move(_ delta: Int) {
         startID = names[(index + delta + names.count) % names.count].id
         meaningShown = false
-    }
-}
-
-/// Speaks Arabic text with the device voice. Android uses CC0 Ogg recordings, which iOS cannot play natively.
-@MainActor
-final class NameSpeech {
-    private lazy var synthesizer = AVSpeechSynthesizer()
-
-    static let hasArabicVoice = AVSpeechSynthesisVoice(language: "ar-SA") != nil
-
-    func speak(_ text: String) {
-        synthesizer.stopSpeaking(at: .immediate)
-        let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "ar-SA")
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.8
-        synthesizer.speak(utterance)
-    }
-
-    func stop() {
-        synthesizer.stopSpeaking(at: .immediate)
     }
 }

@@ -6,6 +6,31 @@ final class NamesUITests: XCTestCase {
     }
 
     @MainActor
+    func testListenToAllStopsWithTheButtonAndOnAnotherTab() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        app.tabBars.buttons["Magacyada Alle"].tap()
+        let button = app.buttons["names.playAll"]
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        XCTAssertEqual(button.label, "Dhagayso dhammaan")
+        button.tap()
+        XCTAssertEqual(button.label, "Jooji")
+        button.tap()
+        XCTAssertEqual(button.label, "Dhagayso dhammaan")
+
+        button.tap()
+        XCTAssertEqual(button.label, "Jooji")
+        XCTAssertTrue(app.buttons["names.stop"].exists)
+        app.tabBars.buttons["Hoyga"].tap()
+        XCTAssertTrue(app.buttons["home.prayer"].waitForExistence(timeout: 5))
+        app.tabBars.buttons["Magacyada Alle"].tap()
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        XCTAssertEqual(button.label, "Dhagayso dhammaan")
+    }
+
+    @MainActor
     func testRevealMeaningAndMarkLearned() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing"]

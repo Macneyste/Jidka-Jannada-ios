@@ -55,3 +55,66 @@ final class NamesProgressTests: XCTestCase {
         XCTAssertEqual(NamesProgress(defaults: defaults).learned, [7])
     }
 }
+
+@MainActor
+final class NameSpeechTests: XCTestCase {
+    private final class SilentVoice: SpeechVoice {
+        var onFinish: (() -> Void)?
+        private(set) var spoken: [String] = []
+        private(set) var stops = 0
+
+        func speak(_ text: String) { spoken.append(text) }
+        func stop() { stops += 1 }
+    }
+
+    private let names = (1...3).map { AllahName(id: $0, arabic: "a\($0)", latin: "l\($0)", meaning: LocalizedText(somali: "m")) }
+
+    func testAllNamesAreReadInOrderAndThenItEnds() {
+        let voice = SilentVoice()
+        let speech = NameSpeech { voice }
+        speech.playAll(names)
+        XCTAssertTrue(speech.isPlayingAll)
+        XCTAssertEqual(speech.currentID, 1)
+        voice.onFinish?()
+        XCTAssertEqual(speech.currentID, 2)
+        voice.onFinish?()
+        XCTAssertEqual(speech.currentID, 3)
+        voice.onFinish?()
+        XCTAssertNil(speech.currentID)
+        XCTAssertFalse(speech.isPlayingAll)
+        XCTAssertEqual(voice.spoken, ["a1", "a2", "a3"])
+    }
+
+    func testStopEndsTheList() {
+        let voice = SilentVoice()
+        let speech = NameSpeech { voice }
+        speech.playAll(names)
+        speech.stop()
+        XCTAssertFalse(speech.isPlayingAll)
+        XCTAssertNil(speech.currentID)
+        XCTAssertEqual(voice.stops, 1)
+        voice.onFinish?()
+        XCTAssertEqual(voice.spoken, ["a1"])
+    }
+
+    func testOneNameInterruptsTheList() {
+        let voice = SilentVoice()
+        let speech = NameSpeech { voice }
+        speech.playAll(names)
+        speech.speak(names[2])
+        XCTAssertFalse(speech.isPlayingAll)
+        XCTAssertEqual(speech.currentID, 3)
+        voice.onFinish?()
+        XCTAssertNil(speech.currentID)
+        XCTAssertEqual(voice.spoken, ["a1", "a3"])
+    }
+
+    func testNothingIsReadWithoutNames() {
+        let voice = SilentVoice()
+        let speech = NameSpeech { voice }
+        speech.playAll([])
+        speech.stop()
+        XCTAssertFalse(speech.isPlayingAll)
+        XCTAssertEqual(voice.spoken, [])
+    }
+}

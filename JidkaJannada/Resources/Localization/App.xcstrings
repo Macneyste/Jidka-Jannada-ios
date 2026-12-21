@@ -2623,6 +2623,35 @@
         }
       }
     },
+    "Dhagayso dhammaan": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استمع للجميع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen to all"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écoutez tout"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dhagayso dhammaan"
+          }
+        }
+      }
+    },
     "Dhammaan caqabadaha waad gaartay. Alxamdulillaah!": {
       "extractionState": "manual",
       "localizations": {
