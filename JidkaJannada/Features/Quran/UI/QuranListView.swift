@@ -13,15 +13,15 @@ struct QuranListView: View {
     enum LoadPhase { case loading, failed, loaded }
 
     enum IndexMode: String, CaseIterable, Identifiable {
-        case surah = "Suurad"
-        case juz = "Juz"
+        case surah, juz
         var id: String { rawValue }
+        var title: String { self == .surah ? tr("Suurad") : tr("Juz") }
     }
 
     var body: some View {
         content
             .background(Palette.creamPanel)
-            .navigationTitle("Quraan")
+            .navigationTitle(tr("Quraan"))
             .tracksUsage(.quran)
             .navigationDestination(for: VerseRef.self) { ref in
                 ReaderView(repository: repository, start: ref)
@@ -33,13 +33,13 @@ struct QuranListView: View {
     private var content: some View {
         switch phase {
         case .loading:
-            ProgressView("Waa la soo rarayaa…")
+            ProgressView(tr("Waa la soo rarayaa…"))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .failed:
             ContentUnavailableView {
-                Label("Quraanka lama furi karo. Isku day mar kale.", systemImage: "exclamationmark.triangle")
+                Label(tr("Quraanka lama furi karo. Isku day mar kale."), systemImage: "exclamationmark.triangle")
             } actions: {
-                Button("Isku day mar kale") { Task { await load() } }
+                Button(tr("Isku day mar kale")) { Task { await load() } }
                     .buttonStyle(.borderedProminent)
             }
         case .loaded:
@@ -49,8 +49,8 @@ struct QuranListView: View {
 
     private var list: some View {
         List {
-            Picker("Tusmo", selection: $mode) {
-                ForEach(IndexMode.allCases) { Text($0.rawValue).tag($0) }
+            Picker(tr("Tusmo"), selection: $mode) {
+                ForEach(IndexMode.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
             .listRowBackground(Color.clear)
@@ -60,8 +60,8 @@ struct QuranListView: View {
                     Section {
                         NavigationLink(value: last) {
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("Sii wad akhriska").font(.headline).foregroundStyle(Palette.green)
-                                Text("\(surahs[last.surah - 1].nameSomali) · aayadda \(last.verse)")
+                                Text(tr("Sii wad akhriska")).font(.headline).foregroundStyle(Palette.green)
+                                Text(tr("\(surahs[last.surah - 1].displayName) · aayadda \(last.verse)"))
                                     .font(.subheadline).foregroundStyle(Palette.brownMid)
                             }
                         }
@@ -70,7 +70,7 @@ struct QuranListView: View {
                 }
                 let filtered = QuranParser.filter(surahs, query: query)
                 if filtered.isEmpty {
-                    Text("Suurad lama helin.").foregroundStyle(Palette.brownMid)
+                    Text(tr("Suurad lama helin.")).foregroundStyle(Palette.brownMid)
                 }
                 ForEach(filtered) { surah in
                     NavigationLink(value: VerseRef(surah: surah.id, verse: 1)) {
@@ -82,9 +82,9 @@ struct QuranListView: View {
                 ForEach(Array(Juz.starts.enumerated()), id: \.offset) { index, start in
                     NavigationLink(value: start) {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Juz \(index + 1)").font(.headline).foregroundStyle(Palette.brownInk)
+                            Text(tr("Juz \(index + 1)")).font(.headline).foregroundStyle(Palette.brownInk)
                             if surahs.indices.contains(start.surah - 1) {
-                                Text("Waxay ka bilaabataa \(surahs[start.surah - 1].nameSomali) · aayadda \(start.verse)")
+                                Text(tr("Waxay ka bilaabataa \(surahs[start.surah - 1].displayName) · aayadda \(start.verse)"))
                                     .font(.subheadline).foregroundStyle(Palette.brownMid)
                             }
                         }
@@ -94,7 +94,7 @@ struct QuranListView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .searchable(text: $query, prompt: "Raadi suurad")
+        .searchable(text: $query, prompt: tr("Raadi suurad"))
     }
 
     private func load() async {
@@ -120,8 +120,8 @@ private struct SurahRow: View {
                 .background(Circle().fill(Palette.sand))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(surah.nameSomali).font(.headline).foregroundStyle(Palette.brownInk)
-                Text("\(surah.verseCount) aayad · \(surah.isMakki ? "Makki" : "Madani")")
+                Text(surah.displayName).font(.headline).foregroundStyle(Palette.brownInk)
+                Text("\(tr("\(surah.verseCount) aayad")) · \(surah.isMakki ? tr("Makki") : tr("Madani"))")
                     .font(.caption).foregroundStyle(Palette.brownMid)
             }
             Spacer(minLength: 8)

@@ -7,13 +7,13 @@ enum UsageArea: String, CaseIterable, Sendable {
     /// Somali labels from the Android `strings.xml` (nav_*).
     var label: String {
         switch self {
-        case .quran: "Quraan"
-        case .adhkar: "Adkaar"
-        case .tasbeeh: "Tasbeeh"
-        case .dua: "Dua"
-        case .prayer: "Salaad"
-        case .qibla: "Qibla"
-        case .names: "Magacyada Alle"
+        case .quran: tr("Quraan")
+        case .adhkar: tr("Adkaar")
+        case .tasbeeh: tr("Tasbeeh")
+        case .dua: tr("Dua")
+        case .prayer: tr("Salaad")
+        case .qibla: tr("Qibla")
+        case .names: tr("Magacyada Alle")
         }
     }
 
@@ -88,9 +88,9 @@ enum UsageCalc {
     /// Somali duration (Android: duration_seconds, duration_minutes, duration_hours).
     static func format(seconds: Int) -> String {
         switch seconds {
-        case ..<60: "\(max(seconds, 0)) sek"
-        case ..<3600: "\(seconds / 60) daq"
-        default: "\(seconds / 3600) saac \(seconds % 3600 / 60) daq"
+        case ..<60: tr("\(max(seconds, 0)) sek")
+        case ..<3600: tr("\(seconds / 60) daq")
+        default: tr("\(seconds / 3600) saac \(seconds % 3600 / 60) daq")
         }
     }
 }

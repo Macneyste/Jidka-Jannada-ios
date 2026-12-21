@@ -48,15 +48,15 @@ enum ReminderPlan {
         return Array(result.sorted { $0.fireDate < $1.fireDate }.prefix(maximumPending))
     }
 
-    /// Somali notification title (Android: NotificationHelper with notif_sunrise, notif_title_now, notif_title_before).
+    /// Notification title (Android: NotificationHelper with notif_sunrise, notif_title_now, notif_title_before).
     static func title(for reminder: PlannedReminder) -> String {
         if reminder.earlyMinutes > 0 {
-            return "\(reminder.prayer.nameSomali): \(reminder.earlyMinutes) daqiiqo ayaa ka hadhay"
+            return tr("\(reminder.prayer.name): \(reminder.earlyMinutes) daqiiqo ayaa ka hadhay")
         }
         return nowTitle(for: reminder.prayer)
     }
 
     static func nowTitle(for prayer: Prayer) -> String {
-        prayer == .sunrise ? "Qorraxdii way soo baxday" : "Waa waqtiga \(prayer.nameSomali)"
+        prayer == .sunrise ? tr("Qorraxdii way soo baxday") : tr("Waa waqtiga \(prayer.name)")
     }
 }

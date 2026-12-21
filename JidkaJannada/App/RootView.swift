@@ -6,6 +6,8 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
+        let language = container.settings.language
+        let _ = L10n.use(language)
         @Bindable var drawer = container.drawer
         TabView(selection: $selection) {
             ForEach(AppTab.allCases) { tab in
@@ -19,18 +21,21 @@ struct RootView: View {
                 .tag(tab)
             }
         }
+        // A new language rebuilds every screen, as Android recreates its activity.
+        .id(language)
         .accessibilityHidden(drawer.isOpen)
-        .overlay { DrawerOverlay() }
+        .overlay { DrawerOverlay().id(language) }
         .sheet(item: $drawer.destination) { destination in
             NavigationStack {
                 drawerPage(destination)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button("Xir") { drawer.destination = nil }
+                            Button(tr("Xir")) { drawer.destination = nil }
                                 .accessibilityIdentifier("drawer.page.close")
                         }
                     }
             }
+            .id(language)
         }
         .tint(Palette.green)
         .preferredColorScheme(container.settings.appearance.colorScheme)
@@ -47,12 +52,18 @@ struct RootView: View {
         .environment(container.journey)
         .environment(container.settings)
         .environment(container.drawer)
+        .environment(\.locale, language.locale)
+        .environment(\.layoutDirection, language.isRightToLeft ? .rightToLeft : .leftToRight)
         .task {
             // Save counted time regularly so totals stay current (Android: TrackAppTime, every 15 s).
             while !Task.isCancelled {
                 try? await Task.sleep(for: UsageTracker.flushInterval)
                 container.tracker.flush()
             }
+        }
+        .onChange(of: language) {
+            // Pending reminders carry texts in the old language.
+            Task { await container.reminders.reschedule(settings: container.prayer) }
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             container.tracker.setActive(phase == .active)
@@ -75,6 +86,8 @@ struct RootView: View {
         switch destination {
         case .location:
             LocationView()
+        case .language:
+            LanguageView()
         case .volume:
             VolumeView()
         case .settings:

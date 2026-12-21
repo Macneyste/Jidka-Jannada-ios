@@ -21,7 +21,7 @@ struct MosqueView: View {
                 }
                 .accessibilityIdentifier("mosque.place")
             } footer: {
-                Text("Raadintu internet ayay u baahan tahay. Goobtan waxaa loo diraa Apple Maps si masaajidda ku dhow loo helo.")
+                Text(tr("Raadintu internet ayay u baahan tahay. Goobtan waxaa loo diraa Apple Maps si masaajidda ku dhow loo helo."))
             }
 
             Section {
@@ -29,13 +29,13 @@ struct MosqueView: View {
                 case .loading:
                     HStack {
                         ProgressView()
-                        Text("Waa la raadinayaa…").foregroundStyle(Palette.brownMid)
+                        Text(tr("Waa la soo rarayaa…")).foregroundStyle(Palette.brownMid)
                     }
                 case .failed:
-                    Text("Masaajidda lama soo heli karin. Hubi internetka.").foregroundStyle(Palette.errorRed)
-                    Button("Isku day mar kale") { attempt += 1 }
+                    Text(tr("Masaajidda lama soo heli karin. Hubi internetka.")).foregroundStyle(Palette.errorRed)
+                    Button(tr("Isku day mar kale")) { attempt += 1 }
                 case .loaded where search.mosques.isEmpty:
-                    Text("Masjid lagama helin agagaarka.").foregroundStyle(Palette.brownMid)
+                    Text(tr("Masjid lagama helin agagaarka.")).foregroundStyle(Palette.brownMid)
                 case .loaded:
                     map
                     ForEach(search.mosques) { row($0) }
@@ -45,7 +45,7 @@ struct MosqueView: View {
         .tint(Palette.green)
         .scrollContentBackground(.hidden)
         .background(Palette.creamPanel)
-        .navigationTitle("Masjidka ku dhow")
+        .navigationTitle(tr("Masjidka ku dhow"))
         .task(id: "\(place.latitude),\(place.longitude),\(attempt)") {
             await search.search(near: place)
         }
@@ -74,6 +74,6 @@ struct MosqueView: View {
                 Image(systemName: "arrow.triangle.turn.up.right.diamond").foregroundStyle(Palette.green).accessibilityHidden(true)
             }
         }
-        .accessibilityHint("Ka fur Apple Maps")
+        .accessibilityHint(tr("Ka fur Apple Maps"))
     }
 }

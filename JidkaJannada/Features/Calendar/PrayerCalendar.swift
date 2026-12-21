@@ -6,7 +6,7 @@ struct PrayerEvent: Equatable, Sendable {
     let prayer: Prayer
     let start: Date
 
-    var title: String { "\(prayer.nameSomali) · Jidka Jannada" }
+    var title: String { "\(prayer.name) · Jidka Jannada" }
     /// Same length as on Android (DrawerMenu: 30 minutes).
     var end: Date { start.addingTimeInterval(30 * 60) }
 }

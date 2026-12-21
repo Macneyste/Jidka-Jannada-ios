@@ -10,17 +10,17 @@ struct HistoryView: View {
             VStack(alignment: .leading, spacing: 16) {
                 if summary.perDhikr.values.reduce(0, +) == 0 {
                     card {
-                        Text("Weli wax lama tirin. Tirinta marka aad bilowdo halkan ayay ka muuqan doontaa.")
+                        Text(tr("Weli wax lama tirin. Tirinta marka aad bilowdo halkan ayay ka muuqan doontaa."))
                             .font(.body)
                             .foregroundStyle(Palette.brownInk)
                             .accessibilityIdentifier("history.empty")
                     }
                 } else {
                     HStack(spacing: 12) {
-                        stat("Maanta", "\(summary.today)", id: "history.today")
-                        stat("Todobaadkan", "\(summary.week)", id: "history.week")
+                        stat(tr("Maanta"), "\(summary.today)", id: "history.today")
+                        stat(tr("Todobaadkan"), "\(summary.week)", id: "history.week")
                     }
-                    stat("Silsilad", "\(summary.streak) maalmood", id: "history.streak")
+                    stat(tr("Silsilad"), tr("\(summary.streak) maalmood"), id: "history.streak")
                     challengeCard(summary)
                     weekChart(summary)
                     perDhikrCard(summary)
@@ -31,7 +31,7 @@ struct HistoryView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Palette.creamPanel)
-        .navigationTitle("Taariikh")
+        .navigationTitle(tr("Taariikh"))
     }
 
     private func stat(_ label: String, _ value: String, id: String) -> some View {
@@ -47,7 +47,7 @@ struct HistoryView: View {
         let achieved = Challenges.achieved(bestStreak: summary.bestStreak)
         let next = Challenges.next(bestStreak: summary.bestStreak)
         return card {
-            Text("Caqabadaha silsiladda (maalmo)").font(.headline).foregroundStyle(Palette.brownInk)
+            Text(tr("Caqabadaha silsiladda (maalmo)")).font(.headline).foregroundStyle(Palette.brownInk)
             HStack(spacing: 8) {
                 ForEach(Challenges.milestones, id: \.self) { milestone in
                     let done = achieved.contains(milestone)
@@ -57,18 +57,18 @@ struct HistoryView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
                         .background(RoundedRectangle(cornerRadius: 12).fill(done ? Palette.sun : Palette.sand))
-                        .accessibilityLabel(done ? "\(milestone): la gaaray" : "\(milestone)")
+                        .accessibilityLabel(done ? "\(milestone): \(tr("Waad gaartay"))" : "\(milestone)")
                 }
             }
             if let next {
-                Text("Caqabadda xigta: \(next) maalmood isku xigta. Waxaa kuu hadhay \(max(next - summary.streak, 0)).")
+                Text(tr("Caqabadda xigta: \(next) maalmood isku xigta. Waxaa kuu hadhay \(max(next - summary.streak, 0))."))
                     .foregroundStyle(Palette.brownInk)
                 ProgressView(value: min(Double(summary.streak) / Double(next), 1))
                     .tint(Palette.greenLight)
             } else {
-                Text("Dhammaan caqabadaha waad gaartay. Alxamdulillaah!").foregroundStyle(Palette.brownInk)
+                Text(tr("Dhammaan caqabadaha waad gaartay. Alxamdulillaah!")).foregroundStyle(Palette.brownInk)
             }
-            Text("Silsiladda ugu dheer: \(summary.bestStreak) maalmood")
+            Text(tr("Silsiladda ugu dheer: \(summary.bestStreak) maalmood"))
                 .font(.subheadline)
                 .foregroundStyle(Palette.brownMid)
         }
@@ -76,9 +76,9 @@ struct HistoryView: View {
 
     private func weekChart(_ summary: StatsSummary) -> some View {
         let maximum = max(summary.last7.map(\.total).max() ?? 0, 1)
-        let labels = summary.last7.map { weekday($0.date) }
+        let labels = summary.last7.map(\.date.shortWeekday)
         return card {
-            Text("7-ka maalmood ee ugu dambeeyay").font(.headline).foregroundStyle(Palette.brownInk)
+            Text(tr("7-ka maalmood ee ugu dambeeyay")).font(.headline).foregroundStyle(Palette.brownInk)
             HStack(alignment: .bottom, spacing: 10) {
                 ForEach(Array(summary.last7.enumerated()), id: \.offset) { index, bar in
                     VStack(spacing: 8) {
@@ -104,10 +104,10 @@ struct HistoryView: View {
 
     private func perDhikrCard(_ summary: StatsSummary) -> some View {
         card {
-            Text("Dikhri kasta").font(.headline).foregroundStyle(Palette.brownInk)
+            Text(tr("Dikhri kasta")).font(.headline).foregroundStyle(Palette.brownInk)
             ForEach(Dhikrs.all, id: \.id) { dhikr in
                 HStack {
-                    Text(dhikr.nameSomali).foregroundStyle(Palette.brownInk)
+                    Text(dhikr.name).foregroundStyle(Palette.brownInk)
                     Spacer()
                     Text("\(summary.perDhikr[dhikr.id] ?? 0)")
                         .font(.headline.monospacedDigit())
@@ -118,11 +118,6 @@ struct HistoryView: View {
                 .accessibilityIdentifier("history.dhikr.\(dhikr.id)")
             }
         }
-    }
-
-    private func weekday(_ date: CivilDate) -> String {
-        guard let noon = date.date(atMinute: 12 * 60, in: .current) else { return "" }
-        return noon.formatted(.dateTime.weekday(.abbreviated).locale(Locale(identifier: "so")))
     }
 
     private func card<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {

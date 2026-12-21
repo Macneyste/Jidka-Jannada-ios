@@ -10,9 +10,9 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .system: "Sida telefoonka"
-        case .light: "Iftiin"
-        case .dark: "Madow"
+        case .system: tr("Sida telefoonka")
+        case .light: tr("Iftiin")
+        case .dark: tr("Madow")
         }
     }
 
@@ -32,6 +32,9 @@ final class AppSettings {
     private enum Key {
         static let haptics = "haptics_enabled"
         static let dark = "dark_mode"
+        static let language = "app_language"
+        /// iOS reads the language of its own controls from here at the next launch.
+        static let phoneLanguages = "AppleLanguages"
     }
 
     private let defaults: UserDefaults
@@ -40,8 +43,10 @@ final class AppSettings {
     /// Vibration while counting. On by default on iOS; Android starts with it off.
     private(set) var hapticsOn: Bool
     private(set) var appearance: AppAppearance
+    private(set) var language: AppLanguage
 
-    init(defaults: UserDefaults = .standard, now: @escaping () -> Date = Date.init) {
+    /// `phoneLanguage` is the language chosen for this app in the iPhone settings; it wins, as on Android.
+    init(defaults: UserDefaults = .standard, phoneLanguage: AppLanguage? = nil, now: @escaping () -> Date = Date.init) {
         self.defaults = defaults
         self.now = now
         hapticsOn = defaults.object(forKey: Key.haptics) as? Bool ?? true
@@ -50,6 +55,20 @@ final class AppSettings {
         case .some(false): appearance = .light
         case .none: appearance = .system
         }
+        language = phoneLanguage ?? AppLanguage(identifier: defaults.string(forKey: Key.language)) ?? .somali
+    }
+
+    /// The language set for this app only, never the general language of the phone.
+    static func phoneLanguage(bundle: Bundle = .main) -> AppLanguage? {
+        guard let id = bundle.bundleIdentifier,
+              let own = UserDefaults.standard.persistentDomain(forName: id)?[Key.phoneLanguages] as? [String] else { return nil }
+        return AppLanguage(identifier: own.first)
+    }
+
+    func setLanguage(_ new: AppLanguage) {
+        language = new
+        defaults.set(new.rawValue, forKey: Key.language)
+        defaults.set([new.rawValue], forKey: Key.phoneLanguages)
     }
 
     func setHaptics(_ on: Bool) {

@@ -15,7 +15,7 @@ struct LocationControls: View {
                 }
             } label: {
                 HStack {
-                    Label(locator.status == .busy ? "Waa la raadinayaa…" : "Isticmaal goobtayda", systemImage: "location.fill")
+                    Label(locator.status == .busy ? tr("Waa la raadinayaa…") : tr("Isticmaal goobtayda"), systemImage: "location.fill")
                     Spacer()
                     if locator.status == .busy { ProgressView() }
                 }
@@ -24,20 +24,20 @@ struct LocationControls: View {
             .accessibilityIdentifier("prayer.locate")
 
             if settings.usesDeviceLocation, let location = settings.deviceLocation {
-                Text("Waqtiyada waxaa lagu xisaabiyay goobtaada hadda: \([location.name, location.country].compactMap { $0 }.joined(separator: ", ")).")
+                Text(([tr("Waqtiyada waxaa lagu xisaabiyay goobtaada hadda.")] + [location.name, location.country].compactMap { $0 }).joined(separator: " · "))
                     .font(.footnote)
                     .foregroundStyle(Palette.brownMid)
             }
             switch locator.status {
             case .denied:
-                Text("Goobta lama oggolaan. Dooro magaalo, ama u oggolow Location dejimaha app-ka.")
+                Text(tr("Goobta lama oggolaan. Dooro magaalo, ama u oggolow Location dejimaha app-ka."))
                     .font(.footnote)
                     .foregroundStyle(Palette.errorRed)
-                Button("Fur dejimaha app-ka") {
+                Button(tr("Fur dejimaha app-ka")) {
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                 }
             case .failed:
-                Text("Goobta lama helin. Hubi inuu Location shidan yahay, ama dooro magaalo.")
+                Text(tr("Goobta lama helin. Hubi inuu Location shidan yahay, ama dooro magaalo."))
                     .font(.footnote)
                     .foregroundStyle(Palette.errorRed)
             case .idle, .busy:
@@ -59,9 +59,9 @@ struct LocationView: View {
             Section {
                 LocationControls(onChange: reschedule)
             } footer: {
-                Text("Goobtaadu waxay ka caawinaysaa in si sax ah loo xisaabiyo waqtiga salaadda.")
+                Text(tr("Goobtaadu waxay ka caawinaysaa in si sax ah loo xisaabiyo waqtiga salaadda."))
             }
-            Section("Dooro magaalada") {
+            Section(tr("Dooro magaalada")) {
                 ForEach(Cities.all) { city in
                     let selected = !usesGPS && city.id == settings.selectedCity.id
                     Button {
@@ -83,7 +83,7 @@ struct LocationView: View {
         .tint(Palette.green)
         .scrollContentBackground(.hidden)
         .background(Palette.creamPanel)
-        .navigationTitle("Dooro Goobtaada")
+        .navigationTitle(tr("Dooro Goobtaada"))
     }
 
     private func reschedule() {

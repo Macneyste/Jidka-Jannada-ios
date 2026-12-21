@@ -58,6 +58,6 @@ enum MushafText {
     /// Text shared for a verse (Android: reader_share_text).
     static func shareText(surah: SurahText, verse: Int) -> String {
         guard surah.verses.indices.contains(verse - 1) else { return "" }
-        return "\(surah.verses[verse - 1])\n\n(\(surah.surah.nameSomali) \(surah.surah.id):\(verse))"
+        return "\(surah.verses[verse - 1])\n\n(\(surah.surah.displayName) \(surah.surah.id):\(verse))"
     }
 }

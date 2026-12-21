@@ -1,17 +1,31 @@
 import Foundation
 import Observation
 
-struct AllahName: Identifiable, Equatable, Sendable, Decodable {
+struct AllahName: Identifiable, Equatable, Sendable {
     let id: Int
     let arabic: String
     let latin: String
-    let meaningSomali: String
+    let meaning: LocalizedText
+}
 
+extension AllahName: Decodable {
     private enum CodingKeys: String, CodingKey {
-        case id
+        case id, latin, so, en, fr
         case arabic = "ar"
-        case latin
-        case meaningSomali = "so"
+        case meaningArabic = "ar_meaning"
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        id = try values.decode(Int.self, forKey: .id)
+        arabic = try values.decode(String.self, forKey: .arabic)
+        latin = try values.decode(String.self, forKey: .latin)
+        meaning = LocalizedText(
+            somali: try values.decode(String.self, forKey: .so),
+            english: try values.decodeIfPresent(String.self, forKey: .en),
+            french: try values.decodeIfPresent(String.self, forKey: .fr),
+            arabic: try values.decodeIfPresent(String.self, forKey: .meaningArabic)
+        )
     }
 }
 
@@ -34,12 +48,12 @@ enum NamesData {
         try JSONDecoder().decode(File.self, from: data).names
     }
 
-    /// Search by number, reading, Somali meaning or Arabic without diacritics.
+    /// Search by number, reading, meaning in any language or Arabic without diacritics.
     static func filter(_ names: [AllahName], query: String) -> [AllahName] {
         let q = ArabicSearch.normalize(query)
         guard !q.isEmpty else { return names }
         return names.filter { name in
-            String(name.id) == q || [name.latin, name.meaningSomali, name.arabic].contains {
+            String(name.id) == q || (name.meaning.all + [name.latin, name.arabic]).contains {
                 ArabicSearch.normalize($0).contains(q)
             }
         }

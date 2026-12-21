@@ -56,7 +56,7 @@ final class DuaLibraryTests: XCTestCase {
 @MainActor
 final class DuaStoreTests: XCTestCase {
     private let dua = Dua(id: "d1", categoryID: "c", surah: 0, from: 0, to: 0, repeatCount: 3,
-                          meaningSomali: "m", needsReview: true, arabic: "ا", hadithReference: "r")
+                          meaning: LocalizedText(somali: "m"), needsReview: true, arabic: "ا", hadithReference: "r")
 
     func testFavoritesRecentAndCounts() {
         let suite = "DuaStoreTests.\(UUID().uuidString)"

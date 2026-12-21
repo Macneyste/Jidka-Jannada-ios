@@ -6,6 +6,9 @@ struct Surah: Identifiable, Hashable, Sendable {
     let nameArabic: String
     let verseCount: Int
     let isMakki: Bool
+
+    /// The Arabic name in Arabic, otherwise the reading (Android: Surah.displayName).
+    var displayName: String { L10n.language == .arabic ? nameArabic : nameSomali }
 }
 
 struct SurahText: Sendable {

@@ -3,15 +3,15 @@ import Foundation
 enum Prayer: String, CaseIterable, Codable, Sendable {
     case subax, sunrise, duhur, casar, maghrib, cishe
 
-    /// Somali names from the Android `strings.xml` (prayer_*).
-    var nameSomali: String {
+    /// Names from the Android `strings.xml` (prayer_*).
+    var name: String {
         switch self {
-        case .subax: "Subax"
-        case .sunrise: "Qorrax soo bax"
-        case .duhur: "Duhur"
-        case .casar: "Casar"
-        case .maghrib: "Maghrib"
-        case .cishe: "Cishe"
+        case .subax: tr("Subax")
+        case .sunrise: tr("Qorrax soo bax")
+        case .duhur: tr("Duhur")
+        case .casar: tr("Casar")
+        case .maghrib: tr("Maghrib")
+        case .cishe: tr("Cishe")
         }
     }
 
@@ -47,11 +47,11 @@ enum CalcMethod: String, CaseIterable, Identifiable, Sendable {
 
     var label: String {
         switch self {
-        case .mwl: "Muslim World League (18° / 17°)"
-        case .fr12: "Faransiis 12° (12° / 12°)"
-        case .fr15: "Faransiis 15° / ISNA (15° / 15°)"
-        case .egypt: "Masar (19.5° / 17.5°)"
-        case .karachi: "Karachi (18° / 18°)"
+        case .mwl: tr("Muslim World League (18° / 17°)")
+        case .fr12: tr("Faransiis 12° (12° / 12°)")
+        case .fr15: tr("Faransiis 15° / ISNA (15° / 15°)")
+        case .egypt: tr("Masar (19.5° / 17.5°)")
+        case .karachi: tr("Karachi (18° / 18°)")
         }
     }
 

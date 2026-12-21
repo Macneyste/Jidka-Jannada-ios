@@ -154,7 +154,7 @@ final class ScreenshotTour: XCTestCase {
     @MainActor
     private func leaveReader() {
         // The reader hides its bars until the page is tapped.
-        let dib = app.buttons["Dib"]
+        let dib = app.buttons["reader.back"]
         if !dib.exists { app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
         if dib.waitForExistence(timeout: 3) { dib.tap() }
     }

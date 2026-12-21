@@ -7,8 +7,8 @@ final class NamesDataTests: XCTestCase {
         XCTAssertEqual(names.count, 99)
         XCTAssertEqual(names.map(\.id), Array(1...99))
         XCTAssertEqual(names[0].latin, "Ar-Raxmaan")
-        XCTAssertEqual(names[0].meaningSomali, "Naxariistaha guud")
-        XCTAssertFalse(names.contains { $0.arabic.isEmpty || $0.latin.isEmpty || $0.meaningSomali.isEmpty })
+        XCTAssertEqual(names[0].meaning.somali, "Naxariistaha guud")
+        XCTAssertFalse(names.contains { $0.arabic.isEmpty || $0.latin.isEmpty || $0.meaning.all.count != 4 })
     }
 
     func testSearchIgnoresDiacriticsHyphensAndCase() throws {

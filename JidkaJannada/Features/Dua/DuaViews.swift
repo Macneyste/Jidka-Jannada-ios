@@ -12,10 +12,16 @@ struct DuaHomeView: View {
     @State private var tab: Tab = .categories
 
     enum Tab: String, CaseIterable, Identifiable {
-        case categories = "Qaybaha"
-        case favorites = "Kuwa la doortay"
-        case recent = "Dhawaan"
+        case categories, favorites, recent
         var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .categories: tr("Qaybaha")
+            case .favorites: tr("Kuwa la doortay")
+            case .recent: tr("Dhawaan")
+            }
+        }
     }
 
     var body: some View {
@@ -23,13 +29,13 @@ struct DuaHomeView: View {
             if let library {
                 list(library)
             } else if failed {
-                ContentUnavailableView("Ducooyinka lama furi karo.", systemImage: "exclamationmark.triangle")
+                ContentUnavailableView(tr("Ducooyinka lama furi karo."), systemImage: "exclamationmark.triangle")
             } else {
-                ProgressView("Waa la soo rarayaa…").frame(maxWidth: .infinity, maxHeight: .infinity)
+                ProgressView(tr("Waa la soo rarayaa…")).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .background(Palette.creamPanel)
-        .navigationTitle("Dua")
+        .navigationTitle(tr("Dua"))
         .tracksUsage(.dua)
         .task { await load() }
     }
@@ -38,11 +44,11 @@ struct DuaHomeView: View {
         List {
             if !query.isEmpty {
                 let results = DuaParser.filter(library.duas, query: query)
-                if results.isEmpty { Text("Waxba lama helin.").foregroundStyle(Palette.brownMid) }
+                if results.isEmpty { Text(tr("Waxba lama helin.")).foregroundStyle(Palette.brownMid) }
                 ForEach(results) { DuaLink(dua: $0, list: results) }
             } else {
-                Picker("Dua", selection: $tab) {
-                    ForEach(Tab.allCases) { Text($0.rawValue).tag($0) }
+                Picker(tr("Dua"), selection: $tab) {
+                    ForEach(Tab.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .listRowBackground(Color.clear)
@@ -52,43 +58,43 @@ struct DuaHomeView: View {
                     NavigationLink {
                         AdhkarView(repository: repository, period: .subax)
                     } label: {
-                        CategoryRow(title: "Adkaarta Subax", count: AdhkarCatalog.items(for: .subax).count, icon: "sunrise")
+                        CategoryRow(title: tr("Adkaarta Subax"), count: AdhkarCatalog.items(for: .subax).count, icon: "sunrise")
                     }
                     .accessibilityIdentifier("dua.adhkar.subax")
                     NavigationLink {
                         AdhkarView(repository: repository, period: .masaa)
                     } label: {
-                        CategoryRow(title: "Adkaarta Masaa", count: AdhkarCatalog.items(for: .masaa).count, icon: "sunset")
+                        CategoryRow(title: tr("Adkaarta Masaa"), count: AdhkarCatalog.items(for: .masaa).count, icon: "sunset")
                     }
                     .accessibilityIdentifier("dua.adhkar.masaa")
                     NavigationLink {
-                        DuaListView(title: "Duca Quraanka", duas: library.quranDuas)
+                        DuaListView(title: tr("Duca Quraanka"), duas: library.quranDuas)
                     } label: {
-                        CategoryRow(title: "Duca Quraanka", count: library.quranDuas.count, icon: "book.fill")
+                        CategoryRow(title: tr("Duca Quraanka"), count: library.quranDuas.count, icon: "book.fill")
                     }
                     .accessibilityIdentifier("dua.quran")
                     ForEach(library.categories) { category in
                         let duas = library.duas(in: category.id)
                         NavigationLink {
-                            DuaListView(title: category.nameSomali, duas: duas)
+                            DuaListView(title: category.name.text, duas: duas)
                         } label: {
-                            CategoryRow(title: category.nameSomali, count: duas.count, icon: "hands.sparkles")
+                            CategoryRow(title: category.name.text, count: duas.count, icon: "hands.sparkles")
                         }
                         .accessibilityIdentifier("dua.category.\(category.id)")
                     }
                 case .favorites:
                     let favorites = library.duas.filter { store.favorites.contains($0.id) }
-                    if favorites.isEmpty { Text("Weli wax halkan kuma jiraan.").foregroundStyle(Palette.brownMid) }
+                    if favorites.isEmpty { Text(tr("Weli wax halkan kuma jiraan.")).foregroundStyle(Palette.brownMid) }
                     ForEach(favorites) { DuaLink(dua: $0, list: favorites) }
                 case .recent:
                     let recent = store.recent.compactMap { id in library.duas.first { $0.id == id } }
-                    if recent.isEmpty { Text("Weli wax halkan kuma jiraan.").foregroundStyle(Palette.brownMid) }
+                    if recent.isEmpty { Text(tr("Weli wax halkan kuma jiraan.")).foregroundStyle(Palette.brownMid) }
                     ForEach(recent) { DuaLink(dua: $0, list: recent) }
                 }
             }
         }
         .scrollContentBackground(.hidden)
-        .searchable(text: $query, prompt: "Raadi duco")
+        .searchable(text: $query, prompt: tr("Raadi duco"))
     }
 
     private func load() async {
@@ -142,7 +148,7 @@ private struct DuaRow: View {
                 .lineLimit(2)
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .multilineTextAlignment(.trailing)
-            Text(dua.meaningSomali).font(.subheadline).foregroundStyle(Palette.brownInk).lineLimit(2)
+            Text(dua.meaning.text).font(.subheadline).foregroundStyle(Palette.brownInk).lineLimit(2)
             Text(dua.sourceLine).font(.caption).foregroundStyle(Palette.brownMid)
         }
         .padding(.vertical, 4)
@@ -187,9 +193,9 @@ struct DuaDetailView: View {
                     .environment(\.layoutDirection, .rightToLeft)
                     .textSelection(.enabled)
 
-                Text(dua.meaningSomali).font(.body).foregroundStyle(Palette.brownInk)
+                Text(dua.meaning.text).font(.body).foregroundStyle(Palette.brownInk)
                 if dua.needsReview {
-                    Text("Macnuhu waa soo koobid aan weli culimo hubin.")
+                    Text(tr("Macnuhu waa soo koobid aan weli culimo hubin."))
                         .font(.caption).foregroundStyle(Palette.brownMid)
                 }
                 Text(dua.sourceLine).font(.footnote.weight(.semibold)).foregroundStyle(Palette.green)
@@ -201,7 +207,7 @@ struct DuaDetailView: View {
                         store.increment(dua)
                     }
                 } label: {
-                    Text(done ? (index < duas.count - 1 ? "Ducada xigta ›" : "Dib u bilow") : "\(count) / \(dua.repeatCount)")
+                    Text(done ? (index < duas.count - 1 ? tr("Ducada xigta ›") : tr("Dib u bilow")) : "\(count) / \(dua.repeatCount)")
                         .font(.title3.weight(.semibold).monospacedDigit())
                         .frame(maxWidth: .infinity, minHeight: 56)
                 }
@@ -213,7 +219,7 @@ struct DuaDetailView: View {
                     Button {
                         store.toggleFavorite(dua.id)
                     } label: {
-                        Label(store.favorites.contains(dua.id) ? "Ka saar kuwa la doortay" : "Ku dar kuwa la doortay",
+                        Label(store.favorites.contains(dua.id) ? tr("Ka saar kuwa la doortay") : tr("Ku dar kuwa la doortay"),
                               systemImage: store.favorites.contains(dua.id) ? "heart.fill" : "heart")
                     }
                     .accessibilityIdentifier("dua.favorite")
@@ -222,9 +228,9 @@ struct DuaDetailView: View {
                         UIPasteboard.general.string = shareText
                         copied = true
                     } label: {
-                        Label(copied ? "La koobiyay" : "Koobi", systemImage: "doc.on.doc")
+                        Label(copied ? tr("La koobiyay") : tr("Koobi"), systemImage: "doc.on.doc")
                     }
-                    ShareLink(item: shareText) { Label("Wadaag", systemImage: "square.and.arrow.up") }
+                    ShareLink(item: shareText) { Label(tr("Wadaag"), systemImage: "square.and.arrow.up") }
                 }
                 .labelStyle(.iconOnly)
                 .font(.title3)
@@ -233,13 +239,13 @@ struct DuaDetailView: View {
                 HStack {
                     Button { move(-1) } label: { Image(systemName: "chevron.backward").frame(minWidth: 44, minHeight: 44) }
                         .disabled(index == 0)
-                        .accessibilityLabel("Ducadii hore")
+                        .accessibilityLabel(tr("‹ Hore"))
                     Spacer()
                     Text("\(index + 1) / \(duas.count)").font(.footnote.monospacedDigit()).foregroundStyle(Palette.brownMid)
                     Spacer()
                     Button { move(1) } label: { Image(systemName: "chevron.forward").frame(minWidth: 44, minHeight: 44) }
                         .disabled(index >= duas.count - 1)
-                        .accessibilityLabel("Ducada xigta")
+                        .accessibilityLabel(tr("Ducada xigta ›"))
                 }
                 .tint(Palette.green)
             }
@@ -258,7 +264,7 @@ struct DuaDetailView: View {
     }
 
     private var shareText: String {
-        "\(dua.arabic)\n\n\(dua.meaningSomali)\n(\(dua.sourceLine))"
+        "\(dua.arabic)\n\n\(dua.meaning.text)\n(\(dua.sourceLine))"
     }
 
     private func move(_ step: Int) {

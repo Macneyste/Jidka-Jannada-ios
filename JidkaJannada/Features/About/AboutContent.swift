@@ -29,10 +29,12 @@ enum AboutContent {
         let detail: String
     }
 
-    static let app = "Jidka Jannada: app Islaami ah oo Soomaali ah, offline ah. Xayeysiis, akoon iyo raadraac ma laha."
+    static var app: String { tr("Jidka Jannada: app Islaami ah oo Soomaali ah, offline ah. Xayeysiis, akoon iyo raadraac ma laha.") }
 
     /// Android names Google's location service; on iOS the place name comes from Apple's.
-    static let privacy = "Ma lihin server aan xogtaada ku ururinno, mana jiraan xayeysiis, akoon ama raadraac. "
+    static var privacy: String { tr(data: privacySomali) }
+
+    private static let privacySomali = "Ma lihin server aan xogtaada ku ururinno, mana jiraan xayeysiis, akoon ama raadraac. "
         + "Waqtiyada salaadda iyo Qibla waxaa lagu xisaabiyaa qalabkaaga. "
         + "Goobtaada qiyaasta ah waxaa la isticmaalaa oo kaliya marka aad doorato \"Isticmaal goobtayda\"; si magaca magaalada loo garto, "
         + "goobta waxaa la weydiiyaa adeegga goobaha ee telefoonka (Apple). "
@@ -40,20 +42,20 @@ enum AboutContent {
         + "Ogeysiisyada salaadda waxaa jadwaleeya telefoonkaaga. "
         + "Akhriska, calaamadaha, tirinta, dejimaha iyo duada aad doorato qalabkaaga ayay ku kaydsan yihiin."
 
-    static let sources: [Source] = [
-        Source(title: "Qoraalka Quraanka",
-               detail: "Tanzil Project (tanzil.net) iyo quran-json, CC BY. Qoraalka lama beddelin."),
-        Source(title: "Bogagga Mushafka",
-               detail: "Bilowga 604-ta bog ee Mushafka Madiina: Tanzil quran-data, CC BY 3.0."),
-        Source(title: "Farta",
-               detail: "Amiri iyo Amiri Quran, The Amiri Project Authors, SIL OFL 1.1."),
-        Source(title: "Adkaarta",
-               detail: "Seen Arabic, Morning-And-Evening-Adhkar-DB (MIT) iyo my-prayers/muslim-data-flutter (Apache 2.0)."),
-        Source(title: "Duada",
-               detail: "Duada Quraanka: Tanzil. Xisnul Muslim: my-prayers/muslim-data-flutter v2.7.0 (Apache 2.0), kaliya kuwa Al-Bukhari ama Muslim; tilmaamaha qaar waa laga saaray."),
-    ]
+    static var sources: [Source] { [
+        Source(title: tr("Qoraalka Quraanka"),
+               detail: tr("Tanzil Project (tanzil.net) iyo quran-json, CC BY. Qoraalka lama beddelin.")),
+        Source(title: tr("Bogagga Mushafka"),
+               detail: tr("Bilowga 604-ta bog ee Mushafka Madiina: Tanzil quran-data, CC BY 3.0.")),
+        Source(title: tr("Farta"),
+               detail: tr("Amiri iyo Amiri Quran, The Amiri Project Authors, SIL OFL 1.1.")),
+        Source(title: tr("Adkaarta"),
+               detail: tr("Seen Arabic, Morning-And-Evening-Adhkar-DB (MIT) iyo my-prayers/muslim-data-flutter (Apache 2.0).")),
+        Source(title: tr("Duada"),
+               detail: tr("Duada Quraanka: Tanzil. Xisnul Muslim: my-prayers/muslim-data-flutter v2.7.0 (Apache 2.0), kaliya kuwa Al-Bukhari ama Muslim; tilmaamaha qaar waa laga saaray.")),
+    ] }
 
-    static let reviewNote = "Macnayaasha Soomaaliga ee duada, adkaarta iyo magacyada weli culimo ma hubin."
+    static var reviewNote: String { tr("Macnayaasha Soomaaliga ee duada, adkaarta iyo magacyada weli culimo ma hubin.") }
 
     static func versionLabel(bundle: Bundle = .main) -> String {
         let info = bundle.infoDictionary ?? [:]

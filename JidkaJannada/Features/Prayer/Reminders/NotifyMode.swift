@@ -9,10 +9,10 @@ enum NotifyMode: String, CaseIterable, Identifiable, Sendable {
     /// Somali labels from the Android `strings.xml` (notif_mode_*).
     var title: String {
         switch self {
-        case .sound: "Cod"
-        case .adhan: "Aadaan"
-        case .vibrate: "Gariir"
-        case .silent: "Aamus"
+        case .sound: tr("Cod")
+        case .adhan: tr("Aadaan")
+        case .vibrate: tr("Gariir")
+        case .silent: tr("Aamus")
         }
     }
 

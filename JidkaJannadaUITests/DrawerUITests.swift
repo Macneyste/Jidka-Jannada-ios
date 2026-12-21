@@ -42,6 +42,32 @@ final class DrawerUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter().wait(for: [on], timeout: 5), .completed)
     }
 
+    @MainActor
+    func testLanguageChangesAtOnce() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        app.buttons["drawer.open"].tap()
+        let row = app.buttons["drawer.language"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+        let english = app.buttons["language.en"]
+        XCTAssertTrue(english.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["language.so"].isSelected)
+        english.tap()
+        XCTAssertTrue(app.navigationBars["Choose language"].waitForExistence(timeout: 5))
+        app.buttons["language.ar"].tap()
+        XCTAssertTrue(app.buttons["language.ar"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["language.ar"].isSelected)
+        app.buttons["drawer.page.close"].tap()
+
+        XCTAssertTrue(app.tabBars.buttons["الرئيسية"].waitForExistence(timeout: 5))
+        let first = app.buttons["home.adhkar"], second = app.buttons["home.qibla"]
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        XCTAssertGreaterThan(first.frame.midX, second.frame.midX, "Arabic starts on the right")
+    }
+
     /// Search results depend on the network, so only the page and its place are checked.
     @MainActor
     func testMosquePageUsesTheChosenPlace() {

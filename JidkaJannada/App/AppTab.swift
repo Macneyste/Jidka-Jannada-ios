@@ -13,11 +13,11 @@ enum AppTab: String, CaseIterable, Identifiable {
     /// Somali labels taken from the Android `values/strings.xml` (nav_*).
     var title: String {
         switch self {
-        case .home: "Hoyga"
-        case .prayer: "Salaad"
-        case .quran: "Quraan"
-        case .dua: "Dua"
-        case .names: "Magacyada Alle"
+        case .home: tr("Hoyga")
+        case .prayer: tr("Salaad")
+        case .quran: tr("Quraan")
+        case .dua: tr("Dua")
+        case .names: tr("Magacyada Alle")
         }
     }
 

@@ -12,7 +12,7 @@ struct PrayerView: View {
             content(now: context.date)
         }
         .background(Palette.creamPanel)
-        .navigationTitle("Waqtiyada salaadda")
+        .navigationTitle(tr("Waqtiyada salaadda"))
         .tracksUsage(.prayer)
         .sheet(item: $editing) { prayer in
             PrayerTimeEditor(prayer: prayer, initialMinute: settings.manualTimes[prayer] ?? 12 * 60) { minute in
@@ -47,24 +47,24 @@ struct PrayerView: View {
                             Button { editing = entry.prayer } label: {
                                 PrayerRow(entry: entry, isCurrent: isCurrent, editable: true)
                             }
-                            .accessibilityHint("Taabo si aad u beddesho waqtiga")
+                            .accessibilityHint(tr("Taabo si aad u beddesho waqtiga"))
                         }
                     }
                     .listRowBackground(isCurrent ? Palette.sand : Palette.cardCream)
                     .accessibilityIdentifier("prayer.\(entry.prayer.rawValue)")
                 }
             } header: {
-                Text("\(HijriDate.of(now, in: zone).formatted) · \(now.formatted(.dateTime.day().month(.wide).year().locale(Locale(identifier: "so"))))")
+                Text("\(HijriDate.of(now, in: zone).formatted) · \(now.formatted(.dateTime.day().month(.wide).year().locale(L10n.locale)))")
             } footer: {
                 if settings.isAuto {
-                    Text("Waqtiyadu waa xisaab offline ah (\(settings.method.label)), ma aha waqtiyada rasmiga ah ee masaajidka.")
+                    Text(tr("Waqtiyadu waa xisaab offline ah (\(settings.method.label)), ma aha waqtiyada rasmiga ah ee masaajidka."))
                 } else {
-                    Text("Waqtiyada gacanta lagu geliyay maalin kasta waa lagu celinayaa. Taabo waqti si aad u beddesho.")
+                    Text(tr("Waqtiyada gacanta lagu geliyay maalin kasta waa lagu celinayaa. Taabo waqti si aad u beddesho."))
                 }
             }
 
-            Section("Goobta iyo waqtiyada") {
-                Toggle("Si toos ah u xisaabi", isOn: Binding(
+            Section(tr("Goobta iyo waqtiyada")) {
+                Toggle(tr("Si toos ah u xisaabi"), isOn: Binding(
                     get: { settings.isAuto },
                     set: {
                         settings.setAuto($0)
@@ -74,7 +74,7 @@ struct PrayerView: View {
                 .accessibilityIdentifier("prayer.auto")
                 if settings.isAuto {
                     LocationControls(onChange: rescheduleReminders)
-                    Picker("Dooro magaalada", selection: Binding(
+                    Picker(tr("Dooro magaalada"), selection: Binding(
                         get: { settings.usesDeviceLocation && settings.deviceLocation != nil ? "gps" : settings.selectedCity.id },
                         set: { id in
                             if id == "gps" {
@@ -86,11 +86,11 @@ struct PrayerView: View {
                         }
                     )) {
                         if let location = settings.deviceLocation {
-                            Text("Goobtayda (\(location.name ?? PrayerSettings.deviceLocationFallbackName))").tag("gps")
+                            Text("\(tr("Goobtayda")) (\(location.name ?? PrayerSettings.deviceLocationFallbackName))").tag("gps")
                         }
                         ForEach(Cities.all) { Text($0.nameSomali).tag($0.id) }
                     }
-                    Picker("Habka xisaabinta", selection: Binding(
+                    Picker(tr("Habka xisaabinta"), selection: Binding(
                         get: { settings.method },
                         set: {
                             settings.select(method: $0)
@@ -109,17 +109,17 @@ struct PrayerView: View {
 
     private var remindersSection: some View {
         Section {
-            Toggle("Daar ogeysiisyada", isOn: Binding(
+            Toggle(tr("Ogeysiisyada salaadda"), isOn: Binding(
                 get: { reminders.isEnabled },
                 set: { on in Task { await reminders.setEnabled(on, settings: settings) } }
             ))
             .accessibilityIdentifier("prayer.reminders")
 
             if reminders.authorization == .denied {
-                Text("App-ku wuu shaqeeyaa, laakiin ogeysiin lama diri karo. Si aad u daarto: Settings → Jidka Jannada → Notifications.")
+                Text(tr("App-ku wuu shaqeeyaa, laakiin ogeysiin lama diri karo. Si aad u daarto: Settings → Jidka Jannada → Notifications."))
                     .font(.footnote)
                     .foregroundStyle(Palette.errorRed)
-                Button("Fur dejimaha app-ka") {
+                Button(tr("Fur dejimaha app-ka")) {
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                 }
             }
@@ -134,16 +134,16 @@ struct PrayerView: View {
                         onSelect: { mode in Task { await reminders.setMode(mode, settings: settings) } }
                     )
                     if reminders.mode == .adhan {
-                        Text("Duubista aadaanka weli laguma darin app-ka iPhone-ka. Hadda waxaa dhawaaqaya codka caadiga ah.")
+                        Text(tr("Duubista aadaanka weli laguma darin app-ka iPhone-ka. Hadda waxaa dhawaaqaya codka caadiga ah."))
                             .font(.footnote)
                             .foregroundStyle(Palette.brownMid)
                     }
-                    Text("Xasuusin ka hor").font(.subheadline.weight(.semibold)).foregroundStyle(Palette.brownInk)
+                    Text(tr("Xasuusin ka hor")).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.brownInk)
                         .padding(.top, 4)
                     ChoiceChips(
                         options: ReminderPlan.earlyOptions,
                         selection: reminders.earlyMinutes,
-                        title: { $0 == 0 ? "Maya" : "\($0) daq" },
+                        title: { $0 == 0 ? tr("Maya") : tr("\($0) daq") },
                         identifier: { "prayer.early.\($0)" },
                         onSelect: { minutes in Task { await reminders.setEarlyMinutes(minutes, settings: settings) } }
                     )
@@ -151,31 +151,31 @@ struct PrayerView: View {
                         testSent += 1
                         Task { await reminders.sendTest(settings: settings) }
                     } label: {
-                        Text("Tijaabi hadda").font(.headline).frame(maxWidth: .infinity, minHeight: 36)
+                        Text(tr("Tijaabi hadda")).font(.headline).frame(maxWidth: .infinity, minHeight: 36)
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(Palette.green)
                     .padding(.top, 4)
                     .accessibilityIdentifier("prayer.test")
                     if testSent > 0 {
-                        Text("Ogeysiis tijaabo ah ayaa iman doona 5 ilbiriqsi gudahood.")
+                        Text(tr("Ogeysiis tijaabo ah ayaa iman doona 5 ilbiriqsi gudahood."))
                             .font(.footnote)
                             .foregroundStyle(Palette.brownMid)
                     }
                 }
                 .padding(.vertical, 4)
                 ForEach(Prayer.allCases.filter(\.isSalah), id: \.self) { prayer in
-                    Toggle(prayer.nameSomali, isOn: Binding(
+                    Toggle(prayer.name, isOn: Binding(
                         get: { reminders.isOn(prayer) },
                         set: { on in Task { await reminders.setPrayer(prayer, on: on, settings: settings) } }
                     ))
                 }
             }
         } header: {
-            Text("Ogeysiisyada salaadda")
+            Text(tr("Xusuusinta salaadda"))
         } footer: {
             if reminders.isEnabled {
-                Text("Qorrax soo bax had iyo jeer waa la xasuusiyaa. \(reminders.scheduledCount) ogeysiis ayaa la jadwaleeyay; liiska waa la cusbooneysiiyaa marka app-ka la furo.")
+                Text(tr("Qorrax soo bax had iyo jeer waa la xasuusiyaa. \(reminders.scheduledCount) ogeysiis ayaa la jadwaleeyay; liiska waa la cusbooneysiiyaa marka app-ka la furo."))
             }
         }
     }
@@ -198,18 +198,18 @@ private struct NextPrayerCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("SALAADDA SOO SOCOTA").font(.caption.weight(.bold)).foregroundStyle(Palette.sun)
+            Text(tr("Salaadda soo socota").uppercased()).font(.caption.weight(.bold)).foregroundStyle(Palette.sun)
             if let upcoming, let minute = upcoming.entry.minuteOfDay {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(upcoming.entry.prayer.nameSomali).font(.largeTitle.bold())
+                    Text(upcoming.entry.prayer.name).font(.largeTitle.bold())
                     Spacer()
                     Text(PrayerMath.format(minute)).font(.title.monospacedDigit().weight(.semibold))
                 }
-                Text("Waxaa ka hadhay \(PrayerMath.formatCountdown(upcoming.seconds))")
+                Text(tr("Waxaa ka hadhay \(PrayerMath.formatCountdown(upcoming.seconds))"))
                     .font(.headline.monospacedDigit())
                     .accessibilityIdentifier("prayer.countdown")
             } else {
-                Text("Geli waqtiga salaadda si aad u aragto tan xigta.")
+                Text(tr("Geli waqtiga salaadda si aad u aragto tan xigta."))
             }
             Label(cityName, systemImage: "mappin.and.ellipse").font(.subheadline)
         }
@@ -227,10 +227,10 @@ private struct PrayerRow: View {
 
     var body: some View {
         HStack {
-            Text(entry.prayer.nameSomali)
+            Text(entry.prayer.name)
                 .font(isCurrent ? .headline : .body)
             if isCurrent {
-                Text("HADDA")
+                Text(tr("HADDA"))
                     .font(.caption2.weight(.bold))
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Capsule().fill(Palette.sun))
@@ -282,21 +282,21 @@ private struct PrayerTimeEditor: View {
 
     var body: some View {
         NavigationStack {
-            DatePicker("Waqtiga", selection: $selection, displayedComponents: .hourAndMinute)
+            DatePicker(tr("Geli waqtiga"), selection: $selection, displayedComponents: .hourAndMinute)
                 .datePickerStyle(.wheel)
                 .labelsHidden()
                 .environment(\.timeZone, PickerTime.zone)
                 .environment(\.locale, Locale(identifier: "en_GB"))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Palette.creamPanel)
-                .navigationTitle("Dooro waqtiga \(prayer.nameSomali)")
+                .navigationTitle(tr("Dooro waqtiga \(prayer.name)"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Jooji") { dismiss() }
+                        Button(tr("Jooji")) { dismiss() }
                     }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Hagaag") {
+                        Button(tr("Hagaag")) {
                             onSave(PickerTime.minute(of: selection))
                             dismiss()
                         }

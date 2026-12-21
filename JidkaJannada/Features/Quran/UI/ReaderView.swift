@@ -37,12 +37,12 @@ struct ReaderView: View {
                 pager(content)
             } else if failed {
                 ContentUnavailableView {
-                    Label("Quraanka lama furi karo. Isku day mar kale.", systemImage: "exclamationmark.triangle")
+                    Label(tr("Quraanka lama furi karo. Isku day mar kale."), systemImage: "exclamationmark.triangle")
                 } actions: {
-                    Button("Dib") { dismiss() }
+                    Button(tr("Dib u noqo")) { dismiss() }
                 }
             } else {
-                ProgressView("Waa la soo rarayaa…")
+                ProgressView(tr("Waa la soo rarayaa…"))
             }
         }
         .toolbar(.hidden, for: .navigationBar)
@@ -113,16 +113,17 @@ struct ReaderView: View {
                 Image(systemName: "chevron.backward").font(.title3.weight(.semibold))
                     .frame(minWidth: 44, minHeight: 44)
             }
-            .accessibilityLabel("Dib")
+            .accessibilityLabel(tr("Dib u noqo"))
+            .accessibilityIdentifier("reader.back")
             VStack(alignment: .leading, spacing: 2) {
-                Text(content.surahs[first.surah - 1].surah.nameSomali).font(.headline)
-                Text("Bog \(currentPage + 1) · Juz \(Juz.of(first))").font(.caption)
+                Text(content.surahs[first.surah - 1].surah.displayName).font(.headline)
+                Text("\(tr("Bog \(currentPage + 1)")) · \(tr("Juz \(Juz.of(first))"))").font(.caption)
             }
             Spacer()
             Button { showIndex = true } label: {
                 Image(systemName: "list.bullet").font(.title3).frame(minWidth: 44, minHeight: 44)
             }
-            .accessibilityLabel("Tusmo")
+            .accessibilityLabel(tr("Tusmo"))
         }
         .padding(.horizontal, 8)
         .padding(.bottom, 6)
@@ -135,18 +136,18 @@ struct ReaderView: View {
         let surah = content.surahs[verse.surah - 1]
         let isBookmarked = reading.bookmark == verse
         return VStack(spacing: 8) {
-            Text("\(surah.surah.nameSomali) \(verse.surah):\(verse.verse)")
+            Text("\(surah.surah.displayName) \(verse.surah):\(verse.verse)")
                 .font(.subheadline.weight(.semibold))
             HStack(spacing: 4) {
-                barButton("textformat.size.smaller", "Yaree qoraalka") { reading.makeTextSmaller() }
+                barButton("textformat.size.smaller", tr("Yaree qoraalka")) { reading.makeTextSmaller() }
                     .disabled(reading.fontSize <= ReadingStore.fontSizeRange.lowerBound)
-                barButton("textformat.size.larger", "Weynee qoraalka") { reading.makeTextBigger() }
+                barButton("textformat.size.larger", tr("Weynee qoraalka")) { reading.makeTextBigger() }
                     .disabled(reading.fontSize >= ReadingStore.fontSizeRange.upperBound)
-                barButton(isBookmarked ? "bookmark.fill" : "bookmark", "Keydi calaamad") {
+                barButton(isBookmarked ? "bookmark.fill" : "bookmark", tr("Keydi calaamad")) {
                     reading.toggleBookmark(verse)
                 }
-                .accessibilityValue(isBookmarked ? "La keydiyay" : "")
-                barButton("arrow.uturn.forward", "Tag calaamadda") {
+                .accessibilityValue(isBookmarked ? tr("La kaydiyay") : "")
+                barButton("arrow.uturn.forward", tr("Tag calaamadda")) {
                     if let mark = reading.bookmark { goTo(mark, in: content) }
                 }
                 .disabled(reading.bookmark == nil)
@@ -154,9 +155,9 @@ struct ReaderView: View {
                     Image(systemName: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .simultaneousGesture(TapGesture().onEnded { reading.recordShare() })
-                .accessibilityLabel("Wadaag")
-                barButton(reading.readerDark ? "sun.max" : "moon", "Midabka") { reading.toggleReaderDark() }
-                barButton("checkmark.circle", "Waan xifdiyay") { showMemorize = true }
+                .accessibilityLabel(tr("Wadaag"))
+                barButton(reading.readerDark ? "sun.max" : "moon", tr("Midabka")) { reading.toggleReaderDark() }
+                barButton("checkmark.circle", tr("Waan xifdiyay")) { showMemorize = true }
                     .accessibilityIdentifier("reader.memorize")
             }
             .font(.title3)
@@ -221,7 +222,7 @@ private struct MemorizeSheet: View {
                 let done = memorized.contains("\(ref.surah):\(ref.verse)")
                 Button { journey.toggleMemorized(ref) } label: {
                     HStack {
-                        Text("\(surahs[ref.surah - 1].surah.nameSomali) \(ref.surah):\(ref.verse)")
+                        Text("\(surahs[ref.surah - 1].surah.displayName) \(ref.surah):\(ref.verse)")
                             .foregroundStyle(.primary)
                         Spacer()
                         if done {
@@ -230,14 +231,14 @@ private struct MemorizeSheet: View {
                     }
                     .contentShape(Rectangle())
                 }
-                .accessibilityValue(done ? "La xifdiyay" : "")
+                .accessibilityValue(done ? tr("La xifdiyay") : "")
                 .accessibilityIdentifier("memorize.\(ref.surah).\(ref.verse)")
             }
-            .navigationTitle("Aayadaha aad maanta xifdisay")
+            .navigationTitle(tr("Aayadaha aad maanta xifdisay"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Hagaag") { dismiss() }
+                    Button(tr("Hagaag")) { dismiss() }
                 }
             }
         }
@@ -255,29 +256,29 @@ private struct ReaderIndexView: View {
     var body: some View {
         NavigationStack {
             List {
-                Picker("Tusmo", selection: $showJuz) {
-                    Text("Suurad").tag(false)
-                    Text("Juzyada").tag(true)
+                Picker(tr("Tusmo"), selection: $showJuz) {
+                    Text(tr("Suurad")).tag(false)
+                    Text(tr("Juzyada")).tag(true)
                 }
                 .pickerStyle(.segmented)
                 .listRowBackground(Color.clear)
                 if showJuz {
                     ForEach(Array(Juz.starts.enumerated()), id: \.offset) { index, start in
-                        Button("Juz \(index + 1)") { choose(start) }
+                        Button(tr("Juz \(index + 1)")) { choose(start) }
                     }
                 } else {
                     ForEach(surahs, id: \.surah.id) { item in
-                        Button("\(item.surah.id). \(item.surah.nameSomali)") {
+                        Button("\(item.surah.id). \(item.surah.displayName)") {
                             choose(VerseRef(surah: item.surah.id, verse: 1))
                         }
                     }
                 }
             }
-            .navigationTitle("Tusmo")
+            .navigationTitle(tr("Tusmo"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Xir") { dismiss() }
+                    Button(tr("Xir")) { dismiss() }
                 }
             }
         }

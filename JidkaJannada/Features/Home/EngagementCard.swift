@@ -8,25 +8,25 @@ struct EngagementCard: View {
 
     var body: some View {
         CreamCard {
-            Text("Ka-qaybgalkayga").font(.headline).foregroundStyle(Palette.brownInk)
+            Text(tr("Ka-qaybgalkayga")).font(.headline).foregroundStyle(Palette.brownInk)
             HStack(spacing: 10) {
                 NavigationLink(value: HomeView.Route.activity) {
-                    StatBox(icon: "clock.arrow.circlepath", label: "Todobaadkan", value: "\(weekMinutes) daq")
+                    StatBox(icon: "clock.arrow.circlepath", label: tr("Todobaadkan"), value: tr("\(weekMinutes) daq"))
                 }
                 .accessibilityIdentifier("home.activity")
                 // The flame has colour while the streak runs, otherwise it is grey.
                 NavigationLink(value: HomeView.Route.journey) {
                     StatBox(icon: "flame.fill", tint: streak > 0 ? Palette.sun : Palette.brownMid,
-                            label: "Silsilad", value: "\(streak) maalmood")
+                            label: tr("Silsilad"), value: tr("\(streak) maalmood"))
                 }
                 .accessibilityIdentifier("home.streak")
             }
             .buttonStyle(.plain)
             NavigationLink(value: HomeView.Route.journey) {
                 HStack {
-                    Text("Safarka Maalinlaha ah").font(.headline).foregroundStyle(.white)
+                    Text(tr("Safarka Maalinlaha ah")).font(.headline).foregroundStyle(.white)
                     Spacer()
-                    Text("Sii wad ›").font(.headline).foregroundStyle(Palette.sun)
+                    Text(tr("Sii wad ›")).font(.headline).foregroundStyle(Palette.sun)
                 }
                 .padding(.horizontal, 14)
                 .frame(minHeight: 56)

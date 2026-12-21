@@ -187,12 +187,14 @@
 				};
 			};
 			buildConfigurationList = 4A4A00000000000000000030 /* Build configuration list for PBXProject "JidkaJannada" */;
-			developmentRegion = en;
+			developmentRegion = so;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 				so,
+				fr,
+				ar,
 			);
 			mainGroup = 4A4A00000000000000000002;
 			minimizedProjectReferenceProxies = 1;

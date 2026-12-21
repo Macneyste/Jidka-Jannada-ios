@@ -3,7 +3,7 @@ import Observation
 
 struct DuaCategory: Identifiable, Equatable, Sendable {
     let id: String
-    let nameSomali: String
+    let name: LocalizedText
     let order: Int
 }
 
@@ -14,7 +14,7 @@ struct Dua: Identifiable, Equatable, Sendable {
     let from: Int
     let to: Int
     let repeatCount: Int
-    let meaningSomali: String
+    let meaning: LocalizedText
     let needsReview: Bool
     /// Arabic text: from the Quran dataset for Quranic duas, from Hisn al-Muslim for the others.
     var arabic: String
@@ -28,7 +28,7 @@ struct Dua: Identifiable, Equatable, Sendable {
     }
 
     /// Source line shown under the text (Android: dua_source).
-    var sourceLine: String { isQuran ? "Quraan \(reference)" : hadithReference }
+    var sourceLine: String { isQuran ? tr("Quraan \(reference)") : hadithReference }
 }
 
 struct DuaLibrary: Sendable {
@@ -46,6 +46,9 @@ enum DuaParser {
     private struct RawCategory: Decodable {
         let id: String
         let so: String
+        let en: String?
+        let fr: String?
+        let ar: String?
         let order: Int
     }
 
@@ -57,6 +60,9 @@ enum DuaParser {
         let to: Int
         let `repeat`: Int
         let so: String
+        let en: String?
+        let fr: String?
+        let ar: String?
         let needsReview: Bool?
         let text: String?
         let ref: String?
@@ -91,14 +97,14 @@ enum DuaParser {
                 from: raw.from,
                 to: raw.to,
                 repeatCount: max(raw.repeat, 1),
-                meaningSomali: raw.so,
+                meaning: LocalizedText(somali: raw.so, english: raw.en, french: raw.fr, arabic: raw.ar),
                 needsReview: raw.needsReview ?? true,
                 arabic: arabic,
                 hadithReference: raw.ref ?? ""
             )
         }
         let categories = file.categories
-            .map { DuaCategory(id: $0.id, nameSomali: $0.so, order: $0.order) }
+            .map { DuaCategory(id: $0.id, name: LocalizedText(somali: $0.so, english: $0.en, french: $0.fr, arabic: $0.ar), order: $0.order) }
             .sorted { $0.order < $1.order }
         return DuaLibrary(categories: categories, duas: duas)
     }
@@ -108,12 +114,12 @@ enum DuaParser {
         return try parse(Data(contentsOf: url), quran: quran)
     }
 
-    /// Search by reference, Somali meaning or Arabic without diacritics.
+    /// Search by reference, meaning in any language or Arabic without diacritics.
     static func filter(_ duas: [Dua], query: String) -> [Dua] {
         let q = ArabicSearch.normalize(query)
         guard !q.isEmpty else { return duas }
         return duas.filter { dua in
-            dua.reference == q || [dua.meaningSomali, dua.arabic].contains { ArabicSearch.normalize($0).contains(q) }
+            dua.reference == q || (dua.meaning.all + [dua.arabic]).contains { ArabicSearch.normalize($0).contains(q) }
         }
     }
 }

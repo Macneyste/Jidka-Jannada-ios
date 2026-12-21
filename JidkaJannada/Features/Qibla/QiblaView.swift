@@ -14,8 +14,8 @@ struct QiblaView: View {
         ScrollView {
             VStack(spacing: 20) {
                 Text(settings.city.id == "gps"
-                     ? "Jihada Kacbada ee goobtaada hadda (\(settings.city.nameSomali))."
-                     : "Jihada Kacbada ee \(settings.city.nameSomali). Goobtaada si aad u isticmaasho: Salaad → Isticmaal goobtayda.")
+                     ? tr("Jihada Kacbada ee goobtaada hadda.")
+                     : tr("Jihada Kacbada ee \(settings.city.nameSomali). Goobta GPS lama isticmaalin."))
                     .font(.subheadline)
                     .foregroundStyle(Palette.brownMid)
                     .multilineTextAlignment(.center)
@@ -23,7 +23,7 @@ struct QiblaView: View {
                 dial
 
                 VStack(spacing: 6) {
-                    Text("Jihada Qibla: \(Int(bearing.rounded()))° ee woqooyiga")
+                    Text(tr("Jihada Qibla: \(Int(bearing.rounded()))° ee woqooyiga"))
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(Palette.brownInk)
                         .accessibilityIdentifier("qibla.bearing")
@@ -32,8 +32,8 @@ struct QiblaView: View {
                 .multilineTextAlignment(.center)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Sida loo isticmaalo").font(.headline)
-                    Text("Ku hay telefoonka si siman (flat) oo ka fogow birta iyo makaanadaha.")
+                    Text(tr("Sida loo isticmaalo")).font(.headline)
+                    Text(tr("Ku hay telefoonka si siman (flat) oo ka fogow birta iyo makaanadaha."))
                 }
                 .font(.subheadline)
                 .foregroundStyle(Palette.brownInk)
@@ -46,7 +46,7 @@ struct QiblaView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Palette.creamPanel)
-        .navigationTitle("Qibla")
+        .navigationTitle(tr("Qibla"))
         .tracksUsage(.qibla)
         .onAppear { compass.start() }
         .onDisappear { compass.stop() }
@@ -86,22 +86,22 @@ struct QiblaView: View {
     private var statusText: some View {
         switch compass.status {
         case .unavailable:
-            Text("Qalabkaaga ma laha sensor-ka jihada (compass). Jihada Qibla waxaa lagu tusayaa darajooyin kaliya; isticmaal compass kale si aad u raacdo.")
+            Text(tr("Qalabkaaga ma laha sensor-ka jihada (compass). Jihada Qibla waxaa lagu tusayaa darajooyin kaliya; isticmaal compass kale si aad u raacdo."))
                 .foregroundStyle(Palette.brownMid)
         case .waiting:
-            Text("Sug jihada compass-ka…").foregroundStyle(Palette.brownMid)
+            Text(tr("Sug jihada compass-ka…")).foregroundStyle(Palette.brownMid)
         case .needsCalibration:
-            Text("Compass-ku ma saxna. Telefoonka u dhaqaaji qaabka siddeed (8), kana fogee birta.")
+            Text(tr("Compass-ku ma saxna. Telefoonka u dhaqaaji qaabka siddeed (8), kana fogee birta."))
                 .foregroundStyle(Palette.errorRed)
         case .ready:
             if let heading = compass.heading {
                 let turn = QiblaMath.relative(qibla: bearing, heading: heading)
                 if abs(turn) <= QiblaMath.alignedTolerance {
-                    Text("Waxaad u jeeddaa Qiblada").font(.headline).foregroundStyle(Palette.green)
+                    Text(tr("Waxaad u jeeddaa Qiblada")).font(.headline).foregroundStyle(Palette.green)
                 } else if turn > 0 {
-                    Text("U rog midig \(Int(turn.rounded()))°").font(.headline).foregroundStyle(Palette.brownInk)
+                    Text(tr("U rog midig \(Int(turn.rounded()))°")).font(.headline).foregroundStyle(Palette.brownInk)
                 } else {
-                    Text("U rog bidix \(Int((-turn).rounded()))°").font(.headline).foregroundStyle(Palette.brownInk)
+                    Text(tr("U rog bidix \(Int((-turn).rounded()))°")).font(.headline).foregroundStyle(Palette.brownInk)
                 }
             }
         }

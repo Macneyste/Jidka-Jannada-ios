@@ -30,7 +30,7 @@ struct DrawerOverlay: View {
                         .ignoresSafeArea()
                         .onTapGesture(perform: close)
                         .accessibilityElement()
-                        .accessibilityLabel("Xir")
+                        .accessibilityLabel(tr("Xir"))
                         .accessibilityAddTraits(.isButton)
                         .accessibilityIdentifier("drawer.dismiss")
                         .transition(.opacity)
@@ -71,33 +71,34 @@ struct DrawerView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     row("location", icon: "mappin.circle.fill", title: prayer.city.nameSomali, highlighted: true) { show(.location) }
-                    row("volume", icon: "speaker.wave.2", title: "Codka (Volume)") { show(.volume) }
-                    row("settings", icon: "gearshape.fill", title: "Dejinta (Settings)") { show(.settings) }
-                    row("mosques", icon: "building.columns", title: "Masjidka ku dhow", subtitle: "(Mosque Near Me)") { show(.mosques) }
+                    row("language", icon: "globe", title: tr("Luqadda (Language)")) { show(.language) }
+                    row("volume", icon: "speaker.wave.2", title: tr("Codka (Volume)")) { show(.volume) }
+                    row("settings", icon: "gearshape.fill", title: tr("Dejinta (Settings)")) { show(.settings) }
+                    row("mosques", icon: "building.columns", title: tr("Masjidka ku dhow"), subtitle: "(Mosque Near Me)") { show(.mosques) }
                     darkSwitch
 
                     DrawerDivider()
-                    shareRow("share", icon: "square.and.arrow.up", title: "La wadaag", subtitle: "(Social Network Sharing)")
-                    row("calendar", icon: "calendar", title: "Ku dar Calendar") { show(.calendar) }
+                    shareRow("share", icon: "square.and.arrow.up", title: tr("La wadaag"), subtitle: "(Social Network Sharing)")
+                    row("calendar", icon: "calendar", title: tr("Ku dar Calendar")) { show(.calendar) }
 
-                    DrawerSectionTitle("NALA SOO XIRIIR")
-                    row("email", icon: "envelope.fill", title: "Noo soo dir iimayl", subtitle: "(Send us an email)") {
+                    DrawerSectionTitle(tr("NALA SOO XIRIIR"))
+                    row("email", icon: "envelope.fill", title: tr("Noo soo dir iimayl"), subtitle: "(Send us an email)") {
                         open(AppLinks.email(subject: "Jidka Jannada"))
                     }
-                    row("report", icon: "exclamationmark.triangle.fill", title: "Soo sheeg dhibaatada", subtitle: "(Report an issue)") {
-                        open(AppLinks.email(subject: "Jidka Jannada: Soo sheeg dhibaatada"))
+                    row("report", icon: "exclamationmark.triangle.fill", title: tr("Soo sheeg dhibaatada"), subtitle: "(Report an issue)") {
+                        open(AppLinks.email(subject: "Jidka Jannada: \(tr("Soo sheeg dhibaatada"))"))
                     }
-                    row("suggest", icon: "lightbulb", title: "Soo jeedi muuqaal cusub", subtitle: "(Suggest a feature)") {
-                        open(AppLinks.email(subject: "Jidka Jannada: Soo jeedi muuqaal cusub"))
+                    row("suggest", icon: "lightbulb", title: tr("Soo jeedi muuqaal cusub"), subtitle: "(Suggest a feature)") {
+                        open(AppLinks.email(subject: "Jidka Jannada: \(tr("Soo jeedi muuqaal cusub"))"))
                     }
 
                     DrawerDivider()
                     DrawerSectionTitle("JIDKA JANNADA")
-                    row("about", icon: "info.circle.fill", title: "Ku saabsan") { show(.about) }
-                    row("rate", icon: "star.fill", title: "Qiimee app-ka") { requestReview() }
-                    shareRow("invite", icon: "person.fill", title: "Saaxiibbadaa ku casuum")
-                    row("privacy", icon: "lock.fill", title: "Asturnaanta (Privacy)") { open(AppLinks.privacy) }
-                    Text("Nooca hadda: \(AboutContent.versionLabel())")
+                    row("about", icon: "info.circle.fill", title: tr("Ku saabsan")) { show(.about) }
+                    row("rate", icon: "star.fill", title: tr("Qiimee app-ka")) { requestReview() }
+                    shareRow("invite", icon: "person.fill", title: tr("Saaxiibbadaa ku casuum"))
+                    row("privacy", icon: "lock.fill", title: tr("Asturnaanta (Privacy)")) { open(AppLinks.privacy) }
+                    Text(tr("Nooca hadda: \(AboutContent.versionLabel())"))
                         .font(.subheadline)
                         .foregroundStyle(Palette.brownMid)
                         .padding(.horizontal, 26)
@@ -106,8 +107,8 @@ struct DrawerView: View {
 
                     DrawerDivider()
                     DrawerSectionTitle("SOMAST")
-                    row("website", icon: "globe", title: "Website-keena") { open(AppLinks.website) }
-                    row("androidApps", icon: "play.fill", title: "App-yadeena Android") { open(AppLinks.androidApps) }
+                    row("website", icon: "link", title: tr("Website-keena")) { open(AppLinks.website) }
+                    row("androidApps", icon: "play.fill", title: tr("App-yadeena Android")) { open(AppLinks.androidApps) }
                 }
                 .padding(.vertical, 12)
             }
@@ -123,8 +124,8 @@ struct DrawerView: View {
         .background(alignment: .bottom) { Palette.creamPanel.ignoresSafeArea() }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("drawer.menu")
-        .alert("App qaban kara lama helin.", isPresented: $noApp) {
-            Button("Hagaag", role: .cancel) {}
+        .alert(tr("App qaban kara lama helin."), isPresented: $noApp) {
+            Button(tr("Hagaag"), role: .cancel) {}
         }
     }
 
@@ -136,7 +137,7 @@ struct DrawerView: View {
             HStack(spacing: 18) {
                 Image(systemName: "moon").font(.title3).foregroundStyle(Palette.green).frame(width: 28)
                     .accessibilityHidden(true)
-                Text("Habka Madow (Dark Mode)").font(.body.bold()).foregroundStyle(Palette.brownInk)
+                Text(tr("Habka Madow (Dark Mode)")).font(.body.bold()).foregroundStyle(Palette.brownInk)
             }
         }
         .tint(Palette.green)
@@ -211,7 +212,8 @@ struct DrawerRowLabel: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.body.bold()).foregroundStyle(Palette.brownInk)
-                if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(Palette.brownMid) }
+                // The Somali rows explain themselves in English; the other languages do not need it.
+                if let subtitle, L10n.language == .somali { Text(subtitle).font(.subheadline).foregroundStyle(Palette.brownMid) }
             }
             Spacer(minLength: 8)
             Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(Palette.brownMid).accessibilityHidden(true)
@@ -265,14 +267,14 @@ struct VolumeView: View {
                 SystemVolumeSlider().frame(height: 32)
                 Image(systemName: "speaker.wave.3.fill").foregroundStyle(Palette.green).accessibilityHidden(true)
             }
-            Text("Codka ogeysiisyada salaadda waxaa laga beddelaa dejimaha iPhone-ka: Settings → Sounds & Haptics.")
+            Text(tr("Codka ogeysiisyada salaadda waxaa laga beddelaa dejimaha iPhone-ka: Settings → Sounds & Haptics."))
                 .font(.footnote)
                 .foregroundStyle(Palette.brownMid)
             Spacer()
         }
         .padding(20)
         .background(Palette.creamPanel)
-        .navigationTitle("Codka (Volume)")
+        .navigationTitle(tr("Codka (Volume)"))
     }
 }
 

@@ -6,6 +6,7 @@ struct HijriDate: Equatable, Sendable {
     let month: Int
     let day: Int
 
+    /// Somali names, which are also the keys of the translations.
     static let monthNames = [
         "Muxarram", "Safar", "Rabiicul Awwal", "Rabiicul Aakhir", "Jumaadal Uula", "Jumaadal Aakhira",
         "Rajab", "Shacbaan", "Ramadaan", "Showaal", "Dhul Qicda", "Dhul Xijja",
@@ -19,9 +20,9 @@ struct HijriDate: Equatable, Sendable {
     }
 
     var monthName: String {
-        Self.monthNames.indices.contains(month - 1) ? Self.monthNames[month - 1] : ""
+        Self.monthNames.indices.contains(month - 1) ? tr(data: Self.monthNames[month - 1]) : ""
     }
 
-    /// For example "1 Muxarram 1446".
-    var formatted: String { "\(day) \(monthName) \(year)" }
+    /// For example "1 Muxarram 1446 H" (Android: hijri_format).
+    var formatted: String { tr("\(String(day)) \(monthName) \(String(year)) H") }
 }

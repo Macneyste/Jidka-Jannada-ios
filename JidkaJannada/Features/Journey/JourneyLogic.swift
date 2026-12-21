@@ -18,15 +18,15 @@ enum DailyTask: CaseIterable, Sendable {
     /// Somali titles from the Android `strings.xml` (task_*).
     var title: String {
         switch self {
-        case .checkIn: "Silsilad maalinle ah"
-        case .tenMinutes: "Ku qaado 10 daqiiqo app-ka"
-        case .shareAyah: "Wadaag aayad maalinle ah"
-        case .shareAchievement: "Wadaag guushaadii ugu horreysay"
-        case .memorize: "Xifdi 3 aayadood maanta"
-        case .bookmark: "Ku dar calaamad cusub"
-        case .tasbeeh: "Tijaabi Tasbeeh"
-        case .theme: "Tijaabi muuqaal (theme) cusub"
-        case .duas: "Sahamiso 5 duco oo dooro mid"
+        case .checkIn: tr("Silsilad maalinle ah")
+        case .tenMinutes: tr("Ku qaado 10 daqiiqo app-ka")
+        case .shareAyah: tr("Wadaag aayad maalinle ah")
+        case .shareAchievement: tr("Wadaag guushaadii ugu horreysay")
+        case .memorize: tr("Xifdi 3 aayadood maanta")
+        case .bookmark: tr("Ku dar calaamad cusub")
+        case .tasbeeh: tr("Tijaabi Tasbeeh")
+        case .theme: tr("Tijaabi muuqaal (theme) cusub")
+        case .duas: tr("Sahamiso 5 duco oo dooro mid")
         }
     }
 
@@ -119,6 +119,6 @@ enum JourneyCalc {
 
     /// Share text for an unlocked streak (Android: journey_share_text).
     static func shareText(days: Int) -> String {
-        "Alxamdulillaah, \(days) maalmood oo isku xiga ayaan ku jiray Safarka Maalinlaha ah ee Jidka Jannada."
+        tr("Alxamdulillaah, \(days) maalmood oo isku xiga ayaan ku jiray Safarka Maalinlaha ah ee Jidka Jannada.")
     }
 }

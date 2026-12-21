@@ -26,7 +26,7 @@ final class PrayerSettings {
     }
 
     /// Shown when the device location has no place name (Android: City.GPS_FALLBACK).
-    static let deviceLocationFallbackName = "Goobtaada"
+    static var deviceLocationFallbackName: String { tr("Goobtaada") }
 
     private let defaults: UserDefaults
 

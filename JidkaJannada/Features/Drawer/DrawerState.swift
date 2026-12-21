@@ -2,7 +2,7 @@ import Observation
 
 /// Pages opened from the side menu.
 enum DrawerDestination: String, Identifiable {
-    case location, volume, settings, mosques, calendar, about
+    case location, language, volume, settings, mosques, calendar, about
 
     var id: String { rawValue }
 }

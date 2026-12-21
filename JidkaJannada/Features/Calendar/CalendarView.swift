@@ -11,27 +11,27 @@ struct CalendarView: View {
         let events = PrayerCalendar.events(settings: settings, days: days)
         List {
             Section {
-                Picker("Maalmaha", selection: $days) {
-                    Text("Maanta").tag(1)
-                    Text("7 maalmood").tag(7)
+                Picker(tr("Maalmaha"), selection: $days) {
+                    Text(tr("Maanta")).tag(1)
+                    Text(tr("7 maalmood")).tag(7)
                 }
                 .pickerStyle(.segmented)
                 .listRowBackground(Color.clear)
                 ForEach(events.prefix(5), id: \.start) { event in
                     HStack {
-                        Text(event.prayer.nameSomali).foregroundStyle(Palette.brownInk)
+                        Text(event.prayer.name).foregroundStyle(Palette.brownInk)
                         Spacer()
                         Text(time(event.start)).font(.body.monospacedDigit()).foregroundStyle(Palette.green)
                     }
                     .accessibilityElement(children: .combine)
                 }
                 if events.isEmpty {
-                    Text("Salaadaha maanta way wada dhammaadeen. Dooro 7 maalmood.").foregroundStyle(Palette.brownMid)
+                    Text(tr("Salaadaha maanta way wada dhammaadeen. Dooro 7 maalmood.")).foregroundStyle(Palette.brownMid)
                 }
             } header: {
                 Text(settings.city.nameSomali)
             } footer: {
-                Text("Waqtiyada salaadda waxaa lagu darayaa kalandarka iPhone-kaaga. App-ku kalandarkaaga ma akhriyo; wuxuu kaliya ku darayaa salaadaha. Haddii aad mar kale ku darto, way soo labanlaabmayaan.")
+                Text(tr("Waqtiyada salaadda waxaa lagu darayaa kalandarka iPhone-kaaga. App-ku kalandarkaaga ma akhriyo; wuxuu kaliya ku darayaa salaadaha. Haddii aad mar kale ku darto, way soo labanlaabmayaan."))
             }
 
             Section {
@@ -39,7 +39,7 @@ struct CalendarView: View {
                     Task { await add(events) }
                 } label: {
                     HStack {
-                        Label("Ku dar \(events.count) salaadood", systemImage: "calendar.badge.plus")
+                        Label(tr("Ku dar \(events.count) salaadood"), systemImage: "calendar.badge.plus")
                         Spacer()
                         if busy { ProgressView() }
                     }
@@ -52,7 +52,7 @@ struct CalendarView: View {
         .tint(Palette.green)
         .scrollContentBackground(.hidden)
         .background(Palette.creamPanel)
-        .navigationTitle("Ku dar Calendar")
+        .navigationTitle(tr("Ku dar Calendar"))
         .onChange(of: days) { outcome = nil }
     }
 
@@ -60,15 +60,15 @@ struct CalendarView: View {
     private var result: some View {
         switch outcome {
         case .added(let count):
-            Label("\(count) salaadood ayaa lagu daray kalandarka.", systemImage: "checkmark.circle.fill")
+            Label(tr("\(count) salaadood ayaa lagu daray kalandarka."), systemImage: "checkmark.circle.fill")
                 .foregroundStyle(Palette.green)
         case .denied:
-            Text("Kalandarka lama oggolaan. Ka oggolow dejimaha app-ka.").foregroundStyle(Palette.errorRed)
-            Button("Fur dejimaha app-ka") {
+            Text(tr("Kalandarka lama oggolaan. Ka oggolow dejimaha app-ka.")).foregroundStyle(Palette.errorRed)
+            Button(tr("Fur dejimaha app-ka")) {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
             }
         case .failed:
-            Text("Lama gelin karin kalandarka. Isku day mar kale.").foregroundStyle(Palette.errorRed)
+            Text(tr("Lama gelin karin kalandarka. Isku day mar kale.")).foregroundStyle(Palette.errorRed)
         case .nothingToAdd, nil:
             EmptyView()
         }

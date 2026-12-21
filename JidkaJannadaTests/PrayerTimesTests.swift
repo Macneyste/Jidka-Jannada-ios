@@ -120,6 +120,6 @@ final class PrayerTimesTests: XCTestCase {
         let date = CivilDate(year: 2024, month: 7, day: 7).date(atMinute: 12 * 60, in: utc)!
         let hijri = HijriDate.of(date, in: utc)
         XCTAssertEqual(hijri, HijriDate(year: 1446, month: 1, day: 1))
-        XCTAssertEqual(hijri.formatted, "1 Muxarram 1446")
+        XCTAssertEqual(hijri.formatted, "1 Muxarram 1446 H")
     }
 }

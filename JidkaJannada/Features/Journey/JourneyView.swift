@@ -16,7 +16,7 @@ struct JourneyView: View {
             content(now: context.date)
         }
         .background(Palette.creamPanel)
-        .navigationTitle("Safarka Maalinlaha ah")
+        .navigationTitle(tr("Safarka Maalinlaha ah"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { journey.refresh() }
     }
@@ -26,9 +26,9 @@ struct JourneyView: View {
         let streak = journey.streak()
         return ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Picker("Qaybta", selection: $tab) {
-                    Text("Safar").tag(0)
-                    Text("Abaalmarino").tag(1)
+                Picker(tr("Safarka Maalinlaha ah"), selection: $tab) {
+                    Text(tr("journey.tab")).tag(0)
+                    Text(tr("Abaalmarino")).tag(1)
                 }
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("journey.tab")
@@ -37,9 +37,9 @@ struct JourneyView: View {
                     checkInCard(streak: streak.streak, best: streak.bestStreak)
                     let left = JourneyCalc.minutesUntilMidnight(now)
                     HStack {
-                        Text("Safarka Maanta").font(.headline).foregroundStyle(Palette.brownInk)
+                        Text(tr("Safarka Maanta")).font(.headline).foregroundStyle(Palette.brownInk)
                         Spacer()
-                        Text(String(format: "ku dhamaanaya %02d saac, %02d daq", left / 60, left % 60))
+                        Text(tr("ku dhamaanaya \(twoDigits(left / 60)) saac, \(twoDigits(left % 60)) daq"))
                             .font(.caption)
                             .foregroundStyle(Palette.brownMid)
                     }
@@ -56,6 +56,8 @@ struct JourneyView: View {
         }
     }
 
+    private func twoDigits(_ number: Int) -> String { String(format: "%02d", number) }
+
     private func checkInCard(streak: Int, best: Int) -> some View {
         CreamCard {
             VStack(spacing: 4) {
@@ -63,7 +65,7 @@ struct JourneyView: View {
                     .font(.system(size: 56))
                     .foregroundStyle(streak > 0 ? Palette.sun : Palette.line)
                     .accessibilityHidden(true)
-                Text("\(streak) maalmood")
+                Text(tr("\(streak) maalmood"))
                     .font(.title2.bold())
                     .foregroundStyle(Palette.brownInk)
                     .accessibilityIdentifier("journey.streak")
@@ -95,7 +97,7 @@ struct JourneyView: View {
             Button {
                 journey.checkIn()
             } label: {
-                Text(journey.checkedInToday ? "Maanta waa la calaamadeeyay" : "Calaamadee Maanta")
+                Text(journey.checkedInToday ? tr("Maanta waa la calaamadeeyay") : tr("Calaamadee Maanta"))
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 50)
             }
@@ -104,7 +106,7 @@ struct JourneyView: View {
             .disabled(journey.checkedInToday)
             .accessibilityIdentifier("journey.checkIn")
 
-            Text("Silsiladda ugu dheer: \(best) maalmood")
+            Text(tr("Silsiladda ugu dheer: \(best) maalmood"))
                 .font(.subheadline)
                 .foregroundStyle(Palette.brownMid)
                 .frame(maxWidth: .infinity)
@@ -135,7 +137,7 @@ struct JourneyView: View {
 
     private func rewards(best: Int) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Silsiladda ugu dheer: \(best) maalmood").font(.headline).foregroundStyle(Palette.brownInk)
+            Text(tr("Silsiladda ugu dheer: \(best) maalmood")).font(.headline).foregroundStyle(Palette.brownInk)
             ForEach(JourneyCalc.milestones, id: \.self) { days in
                 let unlocked = best >= days
                 CreamCard {
@@ -145,15 +147,15 @@ struct JourneyView: View {
                             .foregroundStyle(unlocked ? Palette.sun : Palette.line)
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Silsilad \(days) maalmood").foregroundStyle(Palette.brownInk)
-                            Text(unlocked ? "Waad gaartay" : "Weli ma gaarin")
+                            Text(tr("Silsilad \(days) maalmood")).foregroundStyle(Palette.brownInk)
+                            Text(unlocked ? tr("Waad gaartay") : tr("Weli ma gaarin"))
                                 .font(.caption)
                                 .foregroundStyle(unlocked ? Palette.green : Palette.brownMid)
                         }
                         Spacer()
                         if unlocked {
                             ShareLink(item: JourneyCalc.shareText(days: days)) {
-                                Text("Wadaag").font(.subheadline.weight(.semibold))
+                                Text(tr("Wadaag")).font(.subheadline.weight(.semibold))
                             }
                             .tint(Palette.green)
                             .simultaneousGesture(TapGesture().onEnded { journey.mark(JourneyKeys.shareAchievement) })
@@ -184,7 +186,7 @@ private struct TaskRow: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(task.title).foregroundStyle(Palette.brownInk)
                     if done {
-                        Text("La dhammaystiray")
+                        Text(tr("La dhammaystiray"))
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)

@@ -13,7 +13,7 @@ struct ActivityView: View {
                 totals(summary)
                 areas(summary)
                 week(summary)
-                Text("Waqtiga waxaa la tiriyaa inta bogga qaybtu furan yahay. Wuxuu ku kaydsan yahay telefoonkaaga oo keliya.")
+                Text(tr("Waqtiga waxaa la tiriyaa inta bogga qaybtu furan yahay. Wuxuu ku kaydsan yahay telefoonkaaga oo keliya."))
                     .font(.footnote)
                     .foregroundStyle(Palette.brownMid)
             }
@@ -22,7 +22,7 @@ struct ActivityView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Palette.creamPanel)
-        .navigationTitle("Hawshaada")
+        .navigationTitle(tr("Hawshaada"))
         // Save the time counted so far, so today's totals include the screen just left.
         .onAppear { tracker.flush() }
     }
@@ -30,8 +30,8 @@ struct ActivityView: View {
     private func totals(_ summary: UsageSummary) -> some View {
         CreamCard {
             HStack(alignment: .top) {
-                total("Maanta", summary.today, id: "activity.today")
-                total("Todobaadkan", summary.week, id: "activity.week")
+                total(tr("Maanta"), summary.today, id: "activity.today")
+                total(tr("Todobaadkan"), summary.week, id: "activity.week")
             }
         }
     }
@@ -49,10 +49,10 @@ struct ActivityView: View {
     private func areas(_ summary: UsageSummary) -> some View {
         CreamCard {
             HStack {
-                Text("Qayb kasta").font(.headline).foregroundStyle(Palette.brownInk)
+                Text(tr("Qayb kasta")).font(.headline).foregroundStyle(Palette.brownInk)
                 Spacer()
-                Text("Maanta").font(.caption).foregroundStyle(Palette.brownMid).frame(width: 76, alignment: .trailing)
-                Text("7 maalmood").font(.caption).foregroundStyle(Palette.brownMid).frame(width: 84, alignment: .trailing)
+                Text(tr("Maanta")).font(.caption).foregroundStyle(Palette.brownMid).frame(width: 76, alignment: .trailing)
+                Text(tr("7 maalmood")).font(.caption).foregroundStyle(Palette.brownMid).frame(width: 84, alignment: .trailing)
             }
             ForEach(summary.areas, id: \.area) { item in
                 HStack {
@@ -78,7 +78,7 @@ struct ActivityView: View {
     private func week(_ summary: UsageSummary) -> some View {
         let maximum = max(summary.last7.map(\.total).max() ?? 0, 1)
         return CreamCard {
-            Text("7-ka maalmood ee ugu dambeeyay").font(.headline).foregroundStyle(Palette.brownInk)
+            Text(tr("7-ka maalmood ee ugu dambeeyay")).font(.headline).foregroundStyle(Palette.brownInk)
             HStack(alignment: .bottom, spacing: 8) {
                 ForEach(Array(summary.last7.enumerated()), id: \.offset) { _, day in
                     VStack(spacing: 6) {
@@ -94,10 +94,10 @@ struct ActivityView: View {
                             }
                         }
                         .frame(height: 100)
-                        Text(day.date.shortWeekdaySomali).font(.caption2).foregroundStyle(Palette.brownInk).lineLimit(1)
+                        Text(day.date.shortWeekday).font(.caption2).foregroundStyle(Palette.brownInk).lineLimit(1)
                     }
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(day.date.shortWeekdaySomali): \(UsageCalc.format(seconds: day.total))")
+                    .accessibilityLabel("\(day.date.shortWeekday): \(UsageCalc.format(seconds: day.total))")
                 }
             }
         }

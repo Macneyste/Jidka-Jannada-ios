@@ -18,9 +18,9 @@ struct CreamCard<Content: View>: View {
 }
 
 extension CivilDate {
-    /// Short Somali weekday name, such as "Axd".
-    var shortWeekdaySomali: String {
+    /// Short weekday name, such as "Axd".
+    var shortWeekday: String {
         guard let noon = date(atMinute: 12 * 60, in: .current) else { return "" }
-        return noon.formatted(.dateTime.weekday(.abbreviated).locale(Locale(identifier: "so")))
+        return noon.formatted(.dateTime.weekday(.abbreviated).locale(L10n.locale))
     }
 }

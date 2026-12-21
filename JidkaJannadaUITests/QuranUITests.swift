@@ -24,7 +24,7 @@ final class QuranUITests: XCTestCase {
         saveMark.tap()
         XCTAssertTrue(app.buttons["Tag calaamadda"].isEnabled)
 
-        app.buttons["Dib"].tap()
+        app.buttons["reader.back"].tap()
         XCTAssertTrue(app.buttons["quran.continue"].waitForExistence(timeout: 5))
     }
 
@@ -50,7 +50,7 @@ final class QuranUITests: XCTestCase {
         app.buttons["Hagaag"].tap()
 
         app.buttons["Midabka"].tap()
-        app.buttons["Dib"].tap()
+        app.buttons["reader.back"].tap()
 
         app.tabBars.buttons["Hoyga"].tap()
         let journey = app.buttons["home.journey"]

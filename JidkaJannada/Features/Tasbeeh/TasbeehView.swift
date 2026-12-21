@@ -12,7 +12,7 @@ struct TasbeehView: View {
         let state = store.state
         let dhikr = store.current
         VStack(spacing: 16) {
-            Text("DHIKRI \(state.index + 1) / \(Dhikrs.all.count) · \(state.counts[state.index])/\(dhikr.goal)")
+            Text(tr("DHIKRI \(state.index + 1) / \(Dhikrs.all.count) · \(state.counts[state.index])/\(dhikr.goal)"))
                 .font(.caption.weight(.bold))
                 .padding(.horizontal, 12).padding(.vertical, 6)
                 .background(Capsule().fill(Palette.jarGold))
@@ -27,10 +27,10 @@ struct TasbeehView: View {
             jars(state)
 
             HStack(spacing: 12) {
-                Button("Dib u bilow") { confirmReset = true }
+                Button(tr("Dib u bilow")) { confirmReset = true }
                     .buttonStyle(.bordered)
                     .disabled(state.total == 0)
-                Button("Xiga ›") { store.skipToNext() }
+                Button(tr("Xiga ›")) { store.skipToNext() }
                     .buttonStyle(.borderedProminent)
                     .disabled(state.isComplete)
             }
@@ -40,16 +40,16 @@ struct TasbeehView: View {
         .frame(maxWidth: 560)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Palette.creamPanel)
-        .navigationTitle("Tasbeeh")
+        .navigationTitle(tr("Tasbeeh"))
         .tracksUsage(.tasbeeh)
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(trigger: tapTick) { _, _ in settings.hapticsOn ? .impact(weight: .light) : nil }
         .sensoryFeedback(trigger: fillTick) { _, _ in settings.hapticsOn ? .success : nil }
-        .alert("Dib u bilow?", isPresented: $confirmReset) {
-            Button("Dib u bilow", role: .destructive) { store.reset() }
-            Button("Jooji", role: .cancel) {}
+        .alert(tr("Dib u bilow?"), isPresented: $confirmReset) {
+            Button(tr("Dib u bilow"), role: .destructive) { store.reset() }
+            Button(tr("Jooji"), role: .cancel) {}
         } message: {
-            Text("Saddexda dhikri ee silsiladda waa eber noqonayaan. Taariikhda maalinlaha ah ma baabbi'ayso.")
+            Text(tr("Saddexda dhikri ee silsiladda waa eber noqonayaan. Taariikhda maalinlaha ah ma baabbi'ayso."))
         }
     }
 
@@ -62,13 +62,13 @@ struct TasbeehView: View {
                 Text(dhikr.arabic)
                     .font(.arabic(size: 40))
                     .foregroundStyle(Palette.green)
-                Text(dhikr.nameSomali).font(.title2.bold()).foregroundStyle(Palette.brownInk)
-                Text(dhikr.meaningSomali).font(.subheadline).foregroundStyle(Palette.brownMid)
+                Text(dhikr.name).font(.title2.bold()).foregroundStyle(Palette.brownInk)
+                Text(dhikr.meaning).font(.subheadline).foregroundStyle(Palette.brownMid)
                     .multilineTextAlignment(.center)
                 Text("\(count)")
                     .font(.system(size: 64, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(Palette.green)
-                Text("Taabo si aad u tirisid").font(.footnote).foregroundStyle(Palette.brownMid)
+                Text(tr("Taabo si aad u tirisid")).font(.footnote).foregroundStyle(Palette.brownMid)
             }
             .padding(24)
             .frame(maxWidth: .infinity, minHeight: 300)
@@ -77,16 +77,16 @@ struct TasbeehView: View {
             .contentShape(RoundedRectangle(cornerRadius: 26))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Tasbeeh. Taabo si aad u tirisid. \(dhikr.nameSomali), \(count) ka mid ah \(dhikr.goal)")
+        .accessibilityLabel(tr("Tasbeeh. Taabo si aad u tirisid. \(dhikr.name), \(count) ka mid ah \(dhikr.goal)"))
         .accessibilityIdentifier("tasbeeh.tap")
     }
 
     private func completion(_ state: TasbeehState) -> some View {
         VStack(spacing: 10) {
-            Text("DHAMMAYSTIRAN · \(state.total) / \(state.totalGoal)").font(.headline).foregroundStyle(Palette.green)
-            Text("Taqabbal Allaahu minnaa wa minkum").font(.title3.italic()).foregroundStyle(Palette.brownInk)
-            Text("Allaah ha na aqbalo, idinkana ha aqbalo").font(.subheadline).foregroundStyle(Palette.brownMid)
-            Button("Dib u bilow") { store.reset() }
+            Text(tr("DHAMMAYSTIRAN · \(state.total) / \(state.totalGoal)")).font(.headline).foregroundStyle(Palette.green)
+            Text(tr("Taqabbal Allaahu minnaa wa minkum")).font(.title3.italic()).foregroundStyle(Palette.brownInk)
+            Text(tr("Allaah ha na aqbalo, idinkana ha aqbalo")).font(.subheadline).foregroundStyle(Palette.brownMid)
+            Button(tr("Dib u bilow")) { store.reset() }
                 .buttonStyle(.borderedProminent)
                 .tint(Palette.green)
         }
@@ -113,7 +113,7 @@ struct TasbeehView: View {
                         .foregroundStyle(index == state.index ? Palette.green : Palette.brownMid)
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(dhikr.nameSomali): \(state.counts[index]) ka mid ah \(dhikr.goal)")
+                .accessibilityLabel(tr("\(dhikr.name): \(state.counts[index]) ka mid ah \(dhikr.goal)"))
             }
         }
     }

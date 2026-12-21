@@ -8,11 +8,12 @@ enum AdhkarPeriod: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .subax: "Subax"
-        case .masaa: "Masaa"
-        case .salaad: "Salaadda kadib"
-        case .hurdo: "Hurdo"
-        case .maalinta: "Maalinta"
+        // Not the prayer of the same Somali name.
+        case .subax: tr("adhkar.subax")
+        case .masaa: tr("Masaa")
+        case .salaad: tr("Salaadda kadib")
+        case .hurdo: tr("Hurdo")
+        case .maalinta: tr("Maalinta")
         }
     }
 

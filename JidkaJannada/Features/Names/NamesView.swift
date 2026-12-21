@@ -12,18 +12,18 @@ struct NamesView: View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Al-Asmaa'ul Xusnaa: 99-ka magac ee Alle").font(.headline).foregroundStyle(Palette.green)
-                    Text("Waxaad baratay \(progress.learned.count) / \(max(names.count, 99))")
+                    Text(tr("Al-Asmaa'ul Xusnaa: 99-ka magac ee Alle")).font(.headline).foregroundStyle(Palette.green)
+                    Text(tr("Waxaad baratay \(progress.learned.count) / \(max(names.count, 99))"))
                         .font(.subheadline).foregroundStyle(Palette.brownMid)
                         .accessibilityIdentifier("names.progress")
                     ProgressView(value: Double(progress.learned.count), total: 99).tint(Palette.green)
                 }
             } footer: {
-                Text("Liiska caanka ah ee 99-ka magac. Macnaha weli culimo ma hubin.")
+                Text(tr("Liiska caanka ah ee 99-ka magac. Macnaha weli culimo ma hubin."))
             }
 
             if failed {
-                Text("Magacyada lama furi karo.").foregroundStyle(Palette.errorRed)
+                Text(tr("Magacyada lama furi karo.")).foregroundStyle(Palette.errorRed)
             }
 
             ForEach(NamesData.filter(names, query: query)) { name in
@@ -37,9 +37,9 @@ struct NamesView: View {
         }
         .scrollContentBackground(.hidden)
         .background(Palette.creamPanel)
-        .navigationTitle("Magacyada Alle")
+        .navigationTitle(tr("Magacyada Alle"))
         .tracksUsage(.names)
-        .searchable(text: $query, prompt: "Raadi magac ama macne")
+        .searchable(text: $query, prompt: tr("Raadi magac ama macne"))
         .task {
             guard names.isEmpty else { return }
             do { names = try NamesData.load() } catch { failed = true }
@@ -61,12 +61,12 @@ private struct NameRow: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(name.latin).font(.headline).foregroundStyle(Palette.brownInk)
-                Text(name.meaningSomali).font(.subheadline).foregroundStyle(Palette.brownMid)
+                Text(name.meaning.text).font(.subheadline).foregroundStyle(Palette.brownMid)
             }
             Spacer(minLength: 8)
             if learned {
                 Image(systemName: "checkmark.seal.fill").foregroundStyle(Palette.green)
-                    .accessibilityLabel("Waan bartay")
+                    .accessibilityLabel(tr("Waan bartay"))
             }
             Text(name.arabic).font(.arabic(size: 24)).foregroundStyle(Palette.green)
         }
@@ -94,7 +94,7 @@ struct NameCardView: View {
             Button {
                 meaningShown = true
             } label: {
-                Text(meaningShown ? name.meaningSomali : "Taabo si aad u aragto macnaha")
+                Text(meaningShown ? name.meaning.text : tr("Taabo si aad u aragto macnaha"))
                     .font(meaningShown ? .title3 : .subheadline)
                     .foregroundStyle(meaningShown ? Palette.brownInk : Palette.brownMid)
                     .multilineTextAlignment(.center)
@@ -109,15 +109,15 @@ struct NameCardView: View {
                 Button {
                     speech.speak(name.arabic)
                 } label: {
-                    Label("Maqal", systemImage: "speaker.wave.2.fill")
+                    Label(tr("Maqal"), systemImage: "speaker.wave.2.fill")
                 }
                 .buttonStyle(.bordered)
-                .accessibilityLabel("Maqal dhawaaqa \(name.latin)")
+                .accessibilityLabel(tr("Maqal dhawaaqa \(name.latin)"))
 
                 Button {
                     progress.toggle(name.id)
                 } label: {
-                    Label(progress.learned.contains(name.id) ? "Weli ma baran" : "Waan bartay",
+                    Label(progress.learned.contains(name.id) ? tr("Weli ma baran") : tr("Waan bartay"),
                           systemImage: progress.learned.contains(name.id) ? "arrow.uturn.backward" : "checkmark")
                 }
                 .buttonStyle(.borderedProminent)
@@ -128,13 +128,13 @@ struct NameCardView: View {
             HStack {
                 Button { move(-1) } label: { Image(systemName: "chevron.backward").frame(minWidth: 44, minHeight: 44) }
                     .disabled(index == 0)
-                    .accessibilityLabel("Kii hore")
+                    .accessibilityLabel(tr("‹ Hore"))
                 Spacer()
                 Text("\(name.id) / \(names.count)").font(.footnote.monospacedDigit()).foregroundStyle(Palette.brownMid)
                 Spacer()
                 Button { move(1) } label: { Image(systemName: "chevron.forward").frame(minWidth: 44, minHeight: 44) }
                     .disabled(index >= names.count - 1)
-                    .accessibilityLabel("Kan xiga")
+                    .accessibilityLabel(tr("Xiga ›"))
             }
             .tint(Palette.green)
         }

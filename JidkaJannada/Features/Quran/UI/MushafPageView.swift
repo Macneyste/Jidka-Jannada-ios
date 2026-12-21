@@ -33,7 +33,7 @@ struct MushafPageView: View {
                 Text(QuranText.arabicDigits(pageNumber))
                     .font(.arabic(size: 16))
                     .foregroundStyle(colors.frame)
-                    .accessibilityLabel("Bog \(pageNumber)")
+                    .accessibilityLabel(tr("Bog \(pageNumber)"))
             }
             .padding(.horizontal, 18)
             .padding(.vertical, 28)

@@ -7,6 +7,9 @@ struct Dhikr: Identifiable, Equatable, Sendable {
     let meaningSomali: String
     let goal: Int
     let colorRGB: UInt32
+
+    var name: String { tr(data: nameSomali) }
+    var meaning: String { tr(data: meaningSomali) }
 }
 
 /// The 33×3 chain from the Android app (feature/tasbeeh/DhikrCatalog.kt).

@@ -8,7 +8,7 @@ struct AboutView: View {
                 Text(AboutContent.app)
             }
 
-            Section("Asturnaanta") {
+            Section(tr("Asturnaanta")) {
                 Text(AboutContent.privacy)
             }
 
@@ -20,12 +20,12 @@ struct AboutView: View {
                     }
                 }
             } header: {
-                Text("Ilaha")
+                Text(tr("Ilaha"))
             } footer: {
                 Text(AboutContent.reviewNote)
             }
 
-            Section("Shatiyada") {
+            Section(tr("Shatiyada")) {
                 ForEach(BundledLicense.allCases) { license in
                     NavigationLink(license.title) { LicenseTextView(license: license) }
                         .accessibilityIdentifier("about.license.\(license.rawValue)")
@@ -34,9 +34,9 @@ struct AboutView: View {
 
             Section {
                 VStack(spacing: 4) {
-                    Text("Nooca hadda: \(AboutContent.versionLabel())")
+                    Text(tr("Nooca hadda: \(AboutContent.versionLabel())"))
                         .accessibilityIdentifier("about.version")
-                    Text("© 2026 [Somast](https://somast.so). Dhammaan xuquuqdu way dhowran yihiin.")
+                    Text("© 2026 [Somast](https://somast.so). \(tr("Dhammaan xuquuqdu way dhowran yihiin."))")
                 }
                 .font(.footnote)
                 .foregroundStyle(Palette.brownMid)
@@ -47,7 +47,7 @@ struct AboutView: View {
         }
         .scrollContentBackground(.hidden)
         .background(Palette.creamPanel)
-        .navigationTitle("Ku saabsan")
+        .navigationTitle(tr("Ku saabsan"))
     }
 }
 
@@ -57,7 +57,7 @@ struct LicenseTextView: View {
 
     var body: some View {
         ScrollView {
-            Text(license.text() ?? "Qoraalka shatiga lama helin.")
+            Text(license.text() ?? tr("Qoraalka shatiga lama helin."))
                 .font(.footnote.monospaced())
                 .textSelection(.enabled)
                 .padding()
