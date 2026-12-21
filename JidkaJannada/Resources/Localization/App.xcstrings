@@ -5322,6 +5322,35 @@
         }
       }
     },
+    "Maanta waad dhammaysay %lld / %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لقد انتهيت اليوم من %1$lld / %2$lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today you finished %1$lld / %2$lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd'hui, vous avez terminé %1$lld / %2$lld"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maanta waad dhammaysay %lld / %lld"
+          }
+        }
+      }
+    },
     "Macnayaasha Soomaaliga ee duada, adkaarta iyo magacyada weli culimo ma hubin.": {
       "extractionState": "manual",
       "localizations": {
@@ -8423,6 +8452,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tiri %lld / %lld"
+          }
+        }
+      }
+    },
+    "Tiri dikrigan": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عد هذا الذكر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count this dhikr"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte ce dhikr"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiri dikrigan"
           }
         }
       }
