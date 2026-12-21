@@ -347,6 +347,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Jidka Jannada";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Waqtiyada salaadda ayaa lagu darayaa kalandarkaaga marka aad adigu codsato. App-ku kalandarkaaga ma akhriyo.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Goobtaada qiyaasta ah waxaa loo isticmaalaa oo kaliya si waqtiyada salaadda iyo jihada Qibla loogu xisaabiyo meesha aad joogto. Server-kayaga looma diro.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -378,6 +379,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Jidka Jannada";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Waqtiyada salaadda ayaa lagu darayaa kalandarkaaga marka aad adigu codsato. App-ku kalandarkaaga ma akhriyo.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Goobtaada qiyaasta ah waxaa loo isticmaalaa oo kaliya si waqtiyada salaadda iyo jihada Qibla loogu xisaabiyo meesha aad joogto. Server-kayaga looma diro.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

@@ -77,6 +77,7 @@ struct DrawerView: View {
 
                     DrawerDivider()
                     shareRow("share", icon: "square.and.arrow.up", title: "La wadaag", subtitle: "(Social Network Sharing)")
+                    row("calendar", icon: "calendar", title: "Ku dar Calendar") { show(.calendar) }
 
                     DrawerSectionTitle("NALA SOO XIRIIR")
                     row("email", icon: "envelope.fill", title: "Noo soo dir iimayl", subtitle: "(Send us an email)") {

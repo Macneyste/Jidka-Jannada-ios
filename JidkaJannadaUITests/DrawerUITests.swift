@@ -19,7 +19,7 @@ final class DrawerUITests: XCTestCase {
         app.buttons["drawer.open"].tap()
         XCTAssertTrue(app.buttons["drawer.location"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["drawer.version"].exists)
-        for row in ["share", "email", "report", "suggest", "about", "rate", "invite", "privacy", "website", "androidApps"] {
+        for row in ["share", "calendar", "email", "report", "suggest", "about", "rate", "invite", "privacy", "website", "androidApps"] {
             XCTAssertTrue(app.buttons["drawer.\(row)"].exists, "Missing menu row \(row)")
         }
         app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
@@ -40,6 +40,24 @@ final class DrawerUITests: XCTestCase {
         dark.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
         let on = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: dark)
         XCTAssertEqual(XCTWaiter().wait(for: [on], timeout: 5), .completed)
+    }
+
+    /// The add button is not tapped: that opens the calendar permission prompt.
+    @MainActor
+    func testCalendarPageOffersSevenDays() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        app.buttons["drawer.open"].tap()
+        let calendar = app.buttons["drawer.calendar"]
+        XCTAssertTrue(calendar.waitForExistence(timeout: 5))
+        calendar.tap()
+        let add = app.buttons["calendar.add"]
+        XCTAssertTrue(add.waitForExistence(timeout: 5))
+        app.buttons["7 maalmood"].tap()
+        XCTAssertTrue(add.isEnabled)
+        XCTAssertTrue(add.label.contains("salaadood"), add.label)
     }
 
     @MainActor
