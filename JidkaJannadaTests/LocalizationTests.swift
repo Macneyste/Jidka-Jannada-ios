@@ -17,7 +17,9 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(L10n.string("\(3) maalmood", in: .english), "3 days")
         let prayer = "Asr"
         XCTAssertEqual(L10n.string("\(prayer): \(10) daqiiqo ayaa ka hadhay", in: .english), "Asr: 10 minutes left")
-        XCTAssertEqual(L10n.string("\(prayer) · aayadda \(5)", in: .arabic), "Asr · الآية 5", "Arabic keeps Western digits")
+        // Foundation wraps Latin words in invisible direction marks, so they do not reorder the Arabic around them.
+        let arabic = L10n.string("\(prayer) · aayadda \(5)", in: .arabic).filter { !"\u{2068}\u{2069}".contains($0) }
+        XCTAssertEqual(arabic, "Asr · الآية 5", "Arabic keeps Western digits")
     }
 
     /// One Somali word can need two translations, so these have their own keys.

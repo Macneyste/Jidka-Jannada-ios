@@ -39,16 +39,16 @@ final class PrayerUITests: XCTestCase {
         let vibrate = app.buttons["prayer.mode.vibrate"]
         XCTAssertTrue(vibrate.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["prayer.mode.sound"].isSelected)
-        if !vibrate.isHittable { app.swipeUp() }
+        XCTAssertTrue(app.reveal(vibrate))
         vibrate.tap()
         XCTAssertTrue(vibrate.isSelected)
         XCTAssertFalse(app.buttons["prayer.mode.sound"].isSelected)
 
         let tenMinutes = app.buttons["prayer.early.10"]
-        if !tenMinutes.isHittable { app.swipeUp() }
+        XCTAssertTrue(app.reveal(tenMinutes))
         tenMinutes.tap()
         XCTAssertTrue(tenMinutes.isSelected)
-        XCTAssertTrue(app.buttons["prayer.test"].exists)
+        XCTAssertTrue(app.reveal(app.buttons["prayer.test"]))
     }
 
     /// The location button is offered for automatic times. It is not tapped: that opens the permission prompt.
