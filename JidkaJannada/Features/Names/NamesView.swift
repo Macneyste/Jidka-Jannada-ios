@@ -89,7 +89,8 @@ struct NamesView: View {
             Text(tr("Waxaad baratay \(progress.learned.count) / \(max(names.count, 99))"))
                 .font(.subheadline).foregroundStyle(Palette.brownMid)
                 .accessibilityIdentifier("names.progress")
-            ProgressView(value: Double(progress.learned.count), total: 99).tint(Palette.greenLight)
+            ProgressView(value: Double(progress.learned.count), total: 99)
+                .progressViewStyle(BarProgressStyle(height: 6))
         }
     }
 

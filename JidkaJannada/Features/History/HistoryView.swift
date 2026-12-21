@@ -64,7 +64,7 @@ struct HistoryView: View {
                 Text(tr("Caqabadda xigta: \(next) maalmood isku xigta. Waxaa kuu hadhay \(max(next - summary.streak, 0))."))
                     .foregroundStyle(Palette.brownInk)
                 ProgressView(value: min(Double(summary.streak) / Double(next), 1))
-                    .tint(Palette.greenLight)
+                    .progressViewStyle(BarProgressStyle())
             } else {
                 Text(tr("Dhammaan caqabadaha waad gaartay. Alxamdulillaah!")).foregroundStyle(Palette.brownInk)
             }
