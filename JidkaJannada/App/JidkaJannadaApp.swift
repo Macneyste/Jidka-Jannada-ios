@@ -6,6 +6,7 @@ struct JidkaJannadaApp: App {
 
     init() {
         AppFonts.registerAll()
+        AppBars.apply()
         _container = State(initialValue: AppContainer.live())
     }
 

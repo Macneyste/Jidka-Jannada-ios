@@ -8,6 +8,16 @@ final class AppShellTests: XCTestCase {
         XCTAssertEqual(AppTab.allCases.map(\.title), ["Hoyga", "Salaad", "Quraan", "Dua", "Magacyada Alle"])
     }
 
+    func testTabBarIsDarkGreenWithGoldAndMintItems() {
+        let bar = AppBars.tabBarAppearance()
+        XCTAssertNotNil(bar.backgroundImage)
+        for item in [bar.stackedLayoutAppearance, bar.inlineLayoutAppearance, bar.compactInlineLayoutAppearance] {
+            XCTAssertEqual(item.normal.iconColor, UIColor(rgb: 0xCDB57A))
+            XCTAssertEqual(item.selected.iconColor, UIColor(rgb: 0x3DDB9A))
+            XCTAssertEqual(item.selected.titleTextAttributes[.foregroundColor] as? UIColor, UIColor(rgb: 0x3DDB9A))
+        }
+    }
+
     func testRGBInitializerDecodesComponents() {
         var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
         XCTAssertTrue(UIColor(rgb: 0x0E5236).getRed(&red, green: &green, blue: &blue, alpha: &alpha))
