@@ -33,6 +33,7 @@ struct RootView: View {
             }
         }
         .tint(Palette.green)
+        .preferredColorScheme(container.settings.appearance.colorScheme)
         .environment(container.reading)
         .environment(container.prayer)
         .environment(container.tasbeeh)

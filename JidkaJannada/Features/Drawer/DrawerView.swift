@@ -58,6 +58,8 @@ struct DrawerOverlay: View {
 struct DrawerView: View {
     @Environment(DrawerState.self) private var drawer
     @Environment(PrayerSettings.self) private var prayer
+    @Environment(AppSettings.self) private var settings
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(spacing: 0) {
@@ -67,6 +69,7 @@ struct DrawerView: View {
                     row("location", icon: "mappin.circle.fill", title: prayer.city.nameSomali, highlighted: true) { show(.location) }
                     row("volume", icon: "speaker.wave.2", title: "Codka (Volume)") { show(.volume) }
                     row("settings", icon: "gearshape.fill", title: "Dejinta (Settings)") { show(.settings) }
+                    darkSwitch
 
                     DrawerSectionTitle("JIDKA JANNADA")
                     row("about", icon: "info.circle.fill", title: "Ku saabsan") { show(.about) }
@@ -91,6 +94,23 @@ struct DrawerView: View {
         .background(alignment: .bottom) { Palette.creamPanel.ignoresSafeArea() }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("drawer.menu")
+    }
+
+    private var darkSwitch: some View {
+        Toggle(isOn: Binding(
+            get: { colorScheme == .dark },
+            set: { settings.setAppearance($0 ? .dark : .light) }
+        )) {
+            HStack(spacing: 18) {
+                Image(systemName: "moon").font(.title3).foregroundStyle(Palette.green).frame(width: 28)
+                    .accessibilityHidden(true)
+                Text("Habka Madow (Dark Mode)").font(.body.bold()).foregroundStyle(Palette.brownInk)
+            }
+        }
+        .tint(Palette.green)
+        .padding(.horizontal, 26)
+        .frame(minHeight: 56)
+        .accessibilityIdentifier("drawer.dark")
     }
 
     private var header: some View {

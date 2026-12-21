@@ -24,6 +24,22 @@ final class DrawerUITests: XCTestCase {
     }
 
     @MainActor
+    func testDarkModeSwitchTurnsOn() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        XCUIDevice.shared.appearance = .light
+        app.launch()
+
+        app.buttons["drawer.open"].tap()
+        let dark = app.switches["drawer.dark"]
+        XCTAssertTrue(dark.waitForExistence(timeout: 5))
+        XCTAssertEqual(dark.value as? String, "0")
+        dark.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        let on = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: dark)
+        XCTAssertEqual(XCTWaiter().wait(for: [on], timeout: 5), .completed)
+    }
+
+    @MainActor
     func testChoosingACityUpdatesTheMenu() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing"]

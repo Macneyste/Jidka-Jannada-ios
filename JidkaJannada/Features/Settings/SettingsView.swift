@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Counting vibration, prayer times and app information (Android: settings/SettingsScreen).
+/// Counting vibration, appearance, prayer times and app information (Android: settings/SettingsScreen).
 struct SettingsView: View {
     let openPrayer: () -> Void
 
@@ -14,6 +14,13 @@ struct SettingsView: View {
                     set: { settings.setHaptics($0) }
                 ))
                 .accessibilityIdentifier("settings.haptics")
+                Picker("Habka Madow (Dark Mode)", selection: Binding(
+                    get: { settings.appearance },
+                    set: { settings.setAppearance($0) }
+                )) {
+                    ForEach(AppAppearance.allCases) { Text($0.title).tag($0) }
+                }
+                .accessibilityIdentifier("settings.appearance")
             }
 
             Section("Xusuusinta salaadda") {

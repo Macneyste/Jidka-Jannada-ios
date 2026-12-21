@@ -7,6 +7,7 @@ struct JourneyView: View {
     let openDua: () -> Void
 
     @Environment(JourneyStore.self) private var journey
+    @Environment(DrawerState.self) private var drawer
     @State private var tab = 0
 
     var body: some View {
@@ -114,8 +115,12 @@ struct JourneyView: View {
     private func taskRow(_ task: DailyTask, progress: Int) -> some View {
         let row = TaskRow(task: task, progress: progress, opens: task != .checkIn && task != .tenMinutes)
         switch task {
-        case .shareAyah, .memorize, .bookmark, .theme:
-            // The reader holds share, memorise, bookmark and the page theme.
+        case .theme:
+            // The dark mode switch is in the menu (Android: JourneyLinks.theme).
+            Button { withAnimation(.easeOut(duration: 0.25)) { drawer.open() } } label: { row }
+                .buttonStyle(.plain).accessibilityIdentifier("journey.task.\(task.key)")
+        case .shareAyah, .memorize, .bookmark:
+            // The reader holds share, memorise and bookmark.
             Button(action: openQuran) { row }.buttonStyle(.plain).accessibilityIdentifier("journey.task.\(task.key)")
         case .tasbeeh:
             NavigationLink(value: HomeView.Route.tasbeeh) { row }.buttonStyle(.plain).accessibilityIdentifier("journey.task.\(task.key)")
