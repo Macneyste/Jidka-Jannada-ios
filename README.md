@@ -7,11 +7,13 @@ Status: in development, not released. What works offline today:
 - Quran: Tanzil Uthmani text, 604-page Madinah Mushaf, surah and juz index, search, last read, bookmark, font size and dark page.
 - Prayer: offline prayer times for 15 cities or the device location (asked only on request), five calculation methods, manual times, next prayer countdown, Hijri date and local reminders.
 - Qibla bearing and compass.
-- Tasbeeh with history and streaks, adhkar, duas and the 99 Names.
+- Tasbeeh with beads, jars, history and streaks; adhkar one per page; duas in 18 categories; the 99 Names with learning cards and "Dhagayso dhammaan" (Arabic text-to-speech).
 - Activity (time spent in the app and per area) and the Daily Journey (check-in streak, daily tasks, memorised verses and rewards), kept on the device only.
-- About screen with privacy, sources and the bundled licence texts.
+- Side menu: location, language (Somali, English, French, Arabic), notification volume, settings, dark mode, mosques near the chosen place (Apple Maps, needs internet), prayer times in the iPhone calendar, sharing, contact, rating, privacy and About with the bundled licence texts.
+- Reminder modes: sound, adhan (system sound until an approved recording is added), vibration and silent, with a test reminder.
+- The look of the Android app: green and gold tab bar, prayer card with sun and mosque, dark green Quran index with gold star numbers.
 
-Protected audio is blocked until the server supports Apple App Attest. See `docs/PARITY.md` for the Android parity checklist and blockers.
+Protected audio is blocked until the server supports Apple App Attest; the Quran "Dhageyso" button explains this in Somali. See `docs/PARITY.md` for the Android parity checklist and blockers.
 
 ## Requirements
 
