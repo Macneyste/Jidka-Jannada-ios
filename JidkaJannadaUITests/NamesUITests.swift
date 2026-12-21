@@ -27,5 +27,15 @@ final class NamesUITests: XCTestCase {
         let progress = app.staticTexts["names.progress"]
         XCTAssertTrue(progress.waitForExistence(timeout: 5))
         XCTAssertTrue(progress.label.contains("1 / 99"), progress.label)
+
+        // Learning continues with the first name that is not learned yet, and goes round at the end of the list.
+        app.buttons["names.start"].tap()
+        XCTAssertTrue(meaning.waitForExistence(timeout: 5))
+        XCTAssertTrue(meaning.label.contains("2 / 99"), meaning.label)
+        app.buttons["name.previous"].tap()
+        app.buttons["name.previous"].tap()
+        XCTAssertTrue(meaning.label.contains("99 / 99"), meaning.label)
+        app.buttons["name.next"].tap()
+        XCTAssertTrue(meaning.label.contains("1 / 99"), meaning.label)
     }
 }

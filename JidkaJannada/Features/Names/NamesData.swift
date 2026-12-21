@@ -48,6 +48,11 @@ enum NamesData {
         try JSONDecoder().decode(File.self, from: data).names
     }
 
+    /// "Bilow barashada": the first name that is not learned yet, or the first of all.
+    static func firstToLearn(_ names: [AllahName], learned: Set<Int>) -> Int {
+        (names.first { !learned.contains($0.id) } ?? names.first)?.id ?? 1
+    }
+
     /// Search by number, reading, meaning in any language or Arabic without diacritics.
     static func filter(_ names: [AllahName], query: String) -> [AllahName] {
         let q = ArabicSearch.normalize(query)

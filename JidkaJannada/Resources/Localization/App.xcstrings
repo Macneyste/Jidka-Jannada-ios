@@ -1912,6 +1912,35 @@
         }
       }
     },
+    "Bilow barashada": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ التعلم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start learning"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencez à apprendre"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilow barashada"
+          }
+        }
+      }
+    },
     "Bilowga 604-ta bog ee Mushafka Madiina: Tanzil quran-data, CC BY 3.0.": {
       "extractionState": "manual",
       "localizations": {
@@ -4491,6 +4520,35 @@
         }
       }
     },
+    "Ku celcelis": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمارس"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pratique"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ku celcelis"
+          }
+        }
+      }
+    },
     "Ku dar %lld salaadood": {
       "extractionState": "manual",
       "localizations": {
@@ -5398,6 +5456,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Magacaaga ayaan dhinacayga ku dhigayaa; naftayda ilaali."
+          }
+        }
+      }
+    },
+    "Magacan duubis ma laha, telefoonkuna ma laha cod Carabi ah. Ku rakib codka Carabiga dejimaha Text-to-speech.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الاسم ليس له تسجيل والهاتف ليس به صوت عربي. تثبيت الصوت العربي في إعدادات تحويل النص إلى كلام."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This name does not have a recording and the phone does not have an Arabic voice. Install Arabic voice in Text-to-speech settings."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce nom n'a pas d'enregistrement et le téléphone n'a pas de voix arabe. Installez la voix arabe dans les paramètres de synthèse vocale."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magacan duubis ma laha, telefoonkuna ma laha cod Carabi ah. Ku rakib codka Carabiga dejimaha Text-to-speech."
           }
         }
       }
@@ -9790,6 +9877,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "ku dhamaanaya %@ saac, %@ daq"
+          }
+        }
+      }
+    },
+    "names.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêt"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jooji"
           }
         }
       }

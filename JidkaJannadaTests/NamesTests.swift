@@ -20,6 +20,14 @@ final class NamesDataTests: XCTestCase {
         XCTAssertTrue(NamesData.filter(names, query: "boqorka").map(\.id).contains(3))
     }
 
+    func testLearningStartsAtTheFirstNameNotLearned() throws {
+        let names = try NamesData.load(bundle: .main)
+        XCTAssertEqual(NamesData.firstToLearn(names, learned: []), 1)
+        XCTAssertEqual(NamesData.firstToLearn(names, learned: [1, 2, 4]), 3)
+        XCTAssertEqual(NamesData.firstToLearn(names, learned: Set(1...99)), 1)
+        XCTAssertEqual(NamesData.firstToLearn([], learned: []), 1)
+    }
+
     func testNormaliseFoldsArabicVariants() {
         XCTAssertEqual(ArabicSearch.normalize("ٱلرَّحْمَٰنُ"), "الرحمن")
         XCTAssertEqual(ArabicSearch.normalize("إِلَى"), "الي")
