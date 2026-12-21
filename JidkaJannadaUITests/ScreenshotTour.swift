@@ -59,11 +59,22 @@ final class ScreenshotTour: XCTestCase {
                 app.buttons["drawer.page.close"].tap()
             }
         }
+        page("location", "goobta")
+        page("mosques", "masaajidda-ku-dhow")
+        page("calendar", "kalandarka")
+        page("settings", "dejinta")
+        page("language", "luqadda")
 
         tab("Salaad")
         shoot("salaad")
         app.swipeUp()
         shoot("salaad-hoose")
+        let reminders = app.switches["prayer.reminders"]
+        if app.reveal(reminders) {
+            reminders.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+            app.reveal(app.buttons["prayer.test"])
+            shoot("ogeysiisyada")
+        }
 
         tab("Quraan")
         shoot("quraan-liiska")
@@ -83,16 +94,38 @@ final class ScreenshotTour: XCTestCase {
             shoot("akhriyaha-baqara")
             leaveReader()
         }
+        shoot("quraan-sii-wad")
+        if open("quran.listen") {
+            shoot("dhageyso")
+            app.buttons["quran.listen.close"].tap()
+        }
+        if open("quran.tab.juz") {
+            shoot("quraan-juz")
+            app.buttons["quran.tab.surah"].tap()
+        }
 
         tab("Dua")
         shoot("dua")
         if open("dua.quran") {
             shoot("dua-quraan")
+            if open("dua.q2_255") {
+                shoot("duco")
+                back()
+            }
             back()
         }
 
         tab("Magacyada Alle")
         shoot("magacyada-alle")
+        if open("names.playAll") {
+            shoot("dhagayso-dhammaan")
+            app.buttons["names.stop"].tap()
+        }
+        if open("names.start") {
+            app.buttons["name.meaning"].tap()
+            shoot("magac-kaarka")
+            back()
+        }
 
         XCUIDevice.shared.appearance = .dark
         tab("Hoyga")
@@ -104,7 +137,18 @@ final class ScreenshotTour: XCTestCase {
         }
         tab("Salaad")
         shoot("salaad-mugdi")
+        tab("Dua")
+        shoot("dua-mugdi")
         XCUIDevice.shared.appearance = .light
+
+        // The same app in the other languages; Arabic runs from right to left.
+        tab("Hoyga")
+        for (code, name) in [("en", "ingiriisi"), ("fr", "faransiis"), ("ar", "carabi")] {
+            guard open("drawer.open"), open("drawer.language") else { continue }
+            app.buttons["language.\(code)"].tap()
+            app.buttons["drawer.page.close"].tap()
+            shoot("hoyga-\(name)")
+        }
     }
 
     // MARK: - Helpers
@@ -114,6 +158,14 @@ final class ScreenshotTour: XCTestCase {
         guard open(id) else { return }
         shoot(name)
         back()
+    }
+
+    /// Opens a page of the side menu.
+    @MainActor
+    private func page(_ id: String, _ name: String) {
+        guard open("drawer.open"), open("drawer.\(id)") else { return }
+        shoot(name)
+        app.buttons["drawer.page.close"].tap()
     }
 
     /// Scrolls until the button can be tapped, then taps it.
