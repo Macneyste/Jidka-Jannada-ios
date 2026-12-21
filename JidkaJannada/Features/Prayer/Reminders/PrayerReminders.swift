@@ -94,12 +94,12 @@ final class PrayerReminders {
         guard let next = settings.upcoming(now: now), let minute = next.entry.minuteOfDay else { return nil }
         return UNNotificationRequest(
             identifier: Self.testID,
-            content: content(title: ReminderPlan.nowTitle(for: next.entry.prayer), minute: minute, settings: settings),
+            content: makeContent(title: ReminderPlan.nowTitle(for: next.entry.prayer), minute: minute, settings: settings),
             trigger: UNTimeIntervalNotificationTrigger(timeInterval: Self.testDelay, repeats: false)
         )
     }
 
-    private func content(title: String, minute: Int, settings: PrayerSettings) -> UNMutableNotificationContent {
+    private func makeContent(title: String, minute: Int, settings: PrayerSettings) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = "\(settings.city.nameSomali) · \(PrayerMath.format(minute))"
@@ -138,7 +138,7 @@ final class PrayerReminders {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = settings.zone
         for reminder in planned {
-            let content = content(
+            let content = makeContent(
                 title: ReminderPlan.title(for: reminder),
                 minute: minuteOfDay(reminder.prayerDate, calendar: calendar),
                 settings: settings
