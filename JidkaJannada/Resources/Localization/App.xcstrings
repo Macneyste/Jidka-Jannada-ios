@@ -3432,6 +3432,35 @@
         }
       }
     },
+    "Geli waqtiyada salaadda": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل أوقات الصلاة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter prayer times"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrez les heures de prière"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geli waqtiyada salaadda"
+          }
+        }
+      }
+    },
     "Goobta iyo waqtiyada": {
       "extractionState": "manual",
       "localizations": {
@@ -6080,6 +6109,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ogeysiisyada salaadda"
+          }
+        }
+      }
+    },
+    "Ogeysiisyada waa xiran yihiin · Fur": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإخطارات مغلقة · مفتوحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are closed · Open"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les notifications sont fermées · Ouvert"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogeysiisyada waa xiran yihiin · Fur"
           }
         }
       }
@@ -9036,6 +9094,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waxaan ku sugan nahay fitrada Islaamka, kelmadda ikhlaaska, diinta Nabi Muxammad iyo millada Ibraahim."
+          }
+        }
+      }
+    },
+    "Waxay dhamaanaysaa %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينتهي خلال %1$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends in %1$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se termine dans %1$@"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waxay dhamaanaysaa %@"
           }
         }
       }

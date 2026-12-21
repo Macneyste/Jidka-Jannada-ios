@@ -30,6 +30,24 @@ final class HomeUITests: XCTestCase {
     }
 
     @MainActor
+    func testReminderHintOpensPrayerTab() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        XCTAssertTrue(app.buttons["home.prayer"].waitForExistence(timeout: 10))
+        let hint = app.buttons["home.remindersOff"]
+        XCTAssertTrue(hint.exists)
+        var swipes = 0
+        while !hint.isHittable && swipes < 4 {
+            app.swipeUp()
+            swipes += 1
+        }
+        hint.tap()
+        XCTAssertTrue(app.tabBars.buttons["Salaad"].isSelected)
+    }
+
+    @MainActor
     func testDuaTileOpensDuaTab() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing"]
