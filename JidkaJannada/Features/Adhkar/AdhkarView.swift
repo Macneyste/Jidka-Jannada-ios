@@ -188,32 +188,39 @@ private struct AdhkarPage: View {
     let onTap: () -> Void
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 14) {
-                Text(tr(data: item.title)).font(.headline).foregroundStyle(Palette.green)
-                Text(arabic)
-                    .font(item.isQuran ? .quran(size: 28) : .arabic(size: 28))
-                    .foregroundStyle(Palette.brownInk)
-                    .lineSpacing(12)
-                    .environment(\.layoutDirection, .rightToLeft)
-                Text(tr(data: item.detail)).font(.subheadline).foregroundStyle(Palette.brownMid)
-                if item.disputed {
-                    Text(tr("Fiiro: culimadu saxnimada xadiiskan way isku khilaafeen."))
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Palette.green)
-                }
-                if !item.reference.isEmpty {
-                    Text(item.reference).font(.footnote).foregroundStyle(Palette.brownMid)
-                }
+        GeometryReader { proxy in
+            ScrollView {
+                content
+                    .frame(maxWidth: .infinity, minHeight: proxy.size.height, alignment: .top)
+                    // The whole page counts, also below a short text.
+                    .contentShape(Rectangle())
+                    .onTapGesture(perform: onTap)
+                    .accessibilityAction(named: tr("Tiri dikrigan"), onTap)
             }
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 18)
-            .padding(.vertical, 12)
-            .frame(maxWidth: 720)
-            .frame(maxWidth: .infinity)
         }
-        .contentShape(Rectangle())
-        .onTapGesture(perform: onTap)
-        .accessibilityAction(named: tr("Tiri dikrigan"), onTap)
+    }
+
+    private var content: some View {
+        VStack(spacing: 14) {
+            Text(tr(data: item.title)).font(.headline).foregroundStyle(Palette.green)
+            Text(arabic)
+                .font(item.isQuran ? .quran(size: 28) : .arabic(size: 28))
+                .foregroundStyle(Palette.brownInk)
+                .lineSpacing(12)
+                .environment(\.layoutDirection, .rightToLeft)
+            Text(tr(data: item.detail)).font(.subheadline).foregroundStyle(Palette.brownMid)
+            if item.disputed {
+                Text(tr("Fiiro: culimadu saxnimada xadiiskan way isku khilaafeen."))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Palette.green)
+            }
+            if !item.reference.isEmpty {
+                Text(item.reference).font(.footnote).foregroundStyle(Palette.brownMid)
+            }
+            }
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 12)
+        .frame(maxWidth: 720)
     }
 }
