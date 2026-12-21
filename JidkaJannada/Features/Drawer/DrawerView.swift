@@ -4,13 +4,14 @@ import SwiftUI
 
 /// The menu button on the root page of every tab (Android: ic_nav_menu in AppNav).
 struct DrawerButton: View {
+    var color: Color = Palette.green
     @Environment(DrawerState.self) private var drawer
 
     var body: some View {
         Button {
             withAnimation(.easeOut(duration: 0.25)) { drawer.open() }
         } label: {
-            Image(systemName: "line.3.horizontal").font(.title3.weight(.semibold))
+            Image(systemName: "line.3.horizontal").font(.title3.weight(.semibold)).foregroundStyle(color)
         }
         .accessibilityLabel("Menu")
         .accessibilityIdentifier("drawer.open")

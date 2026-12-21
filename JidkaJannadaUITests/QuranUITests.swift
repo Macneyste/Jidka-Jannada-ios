@@ -75,6 +75,22 @@ final class QuranUITests: XCTestCase {
     }
 
     @MainActor
+    func testJuzTabListsTheThirtyParts() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        app.tabBars.buttons["Quraan"].tap()
+        XCTAssertTrue(app.buttons["surah.1"].waitForExistence(timeout: 10))
+        app.buttons["quran.tab.juz"].tap()
+        let first = app.buttons["juz.1"]
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        XCTAssertTrue(first.label.contains("Juz 1"), first.label)
+        XCTAssertFalse(app.textFields["quran.search"].exists)
+        XCTAssertTrue(app.buttons["quran.tab.juz"].isSelected)
+    }
+
+    @MainActor
     func testSearchFindsSurahBySomaliName() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing"]
@@ -82,8 +98,7 @@ final class QuranUITests: XCTestCase {
 
         app.tabBars.buttons["Quraan"].tap()
         XCTAssertTrue(app.buttons["surah.1"].waitForExistence(timeout: 10))
-        let search = app.searchFields["Raadi suurad"]
-        if !search.exists { app.swipeDown() }
+        let search = app.textFields["quran.search"]
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         search.tap()
         search.typeText("kahf")

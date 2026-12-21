@@ -74,23 +74,13 @@ private struct PrayerHeroArt: View {
                 Canvas { context, size in
                     let center = CGPoint(x: size.width * 0.72, y: size.height * 0.62)
                     let radius = size.height * 0.27
-                    fillCircle(in: context, center: center, radius: radius * 2.1, colors: [Palette.sun.opacity(0.55), Palette.sun.opacity(0)])
-                    fillCircle(in: context, center: center, radius: radius, colors: [Color(rgb: 0xFFE9A8), Palette.sun])
+                    context.glow(center: center, radius: radius * 2.1, color: Palette.sun.opacity(0.55))
+                    context.disc(center: center, radius: radius, colors: [Color(rgb: 0xFFE9A8), Palette.sun])
                 }
                 MosqueSkyline(color: Palette.greenDeep)
                     .frame(width: proxy.size.width * 0.62, height: 120)
             }
         }
-        .environment(\.layoutDirection, .leftToRight)
-        .flipsForRightToLeftLayoutDirection(true)
-        .accessibilityHidden(true)
-    }
-
-    private func fillCircle(in context: GraphicsContext, center: CGPoint, radius: CGFloat, colors: [Color]) {
-        let rect = CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)
-        context.fill(
-            Path(ellipseIn: rect),
-            with: .radialGradient(Gradient(colors: colors), center: center, startRadius: 0, endRadius: radius)
-        )
+        .mirroredArtwork()
     }
 }

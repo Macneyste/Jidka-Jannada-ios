@@ -14,7 +14,9 @@ struct RootView: View {
                 NavigationStack {
                     rootContent(for: tab)
                         .toolbar {
-                            ToolbarItem(placement: .topBarLeading) { DrawerButton() }
+                            ToolbarItem(placement: .topBarLeading) {
+                                DrawerButton(color: tab == .quran ? QuranColors.arabic : Palette.green)
+                            }
                         }
                 }
                 .tabItem { Label(tab.title, systemImage: tab.systemImage) }
