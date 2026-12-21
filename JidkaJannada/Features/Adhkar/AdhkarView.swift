@@ -217,7 +217,7 @@ private struct AdhkarPage: View {
             if !item.reference.isEmpty {
                 Text(item.reference).font(.footnote).foregroundStyle(Palette.brownMid)
             }
-            }
+        }
         .multilineTextAlignment(.center)
         .padding(.horizontal, 18)
         .padding(.vertical, 12)
