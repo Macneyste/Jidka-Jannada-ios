@@ -10,6 +10,7 @@ struct DuaHomeView: View {
     @State private var failed = false
     @State private var query = ""
     @State private var tab: Tab = .categories
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     enum Tab: String, CaseIterable, Identifiable {
         case categories, favorites, recent
@@ -34,67 +35,92 @@ struct DuaHomeView: View {
                 ProgressView(tr("Waa la soo rarayaa…")).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .background(Palette.creamPanel)
+        .background {
+            // The mosque stands beside the large title and slides behind the bar when the page scrolls.
+            GeometryReader { proxy in
+                MosqueSkyline(color: Palette.skyline)
+                    .frame(width: proxy.size.width * 0.62, height: 84)
+                    .frame(width: proxy.size.width, alignment: .trailing)
+                    .offset(y: -84)
+            }
+            .mirroredArtwork()
+            .background(Palette.creamPanel.ignoresSafeArea())
+        }
         .navigationTitle(tr("Dua"))
         .tracksUsage(.dua)
         .task { await load() }
     }
 
     private func list(_ library: DuaLibrary) -> some View {
-        List {
-            if !query.isEmpty {
-                let results = DuaParser.filter(library.duas, query: query)
-                if results.isEmpty { Text(tr("Waxba lama helin.")).foregroundStyle(Palette.brownMid) }
-                ForEach(results) { DuaLink(dua: $0, list: results) }
-            } else {
-                Picker(tr("Dua"), selection: $tab) {
-                    ForEach(Tab.allCases) { Text($0.title).tag($0) }
-                }
-                .pickerStyle(.segmented)
-                .listRowBackground(Color.clear)
-
-                switch tab {
-                case .categories:
-                    NavigationLink {
-                        AdhkarView(repository: repository, period: .subax)
-                    } label: {
-                        CategoryRow(title: tr("Adkaarta Subax"), count: AdhkarCatalog.items(for: .subax).count, icon: "sunrise")
+        ScrollView {
+            LazyVStack(spacing: 8) {
+                SearchBox(prompt: tr("Raadi duco"), text: $query, identifier: "dua.search")
+                if query.isEmpty {
+                    Picker(tr("Dua"), selection: $tab) {
+                        ForEach(Tab.allCases) { Text($0.title).tag($0) }
                     }
-                    .accessibilityIdentifier("dua.adhkar.subax")
-                    NavigationLink {
-                        AdhkarView(repository: repository, period: .masaa)
-                    } label: {
-                        CategoryRow(title: tr("Adkaarta Masaa"), count: AdhkarCatalog.items(for: .masaa).count, icon: "sunset")
+                    .pickerStyle(.segmented)
+                    .padding(.vertical, 6)
+                    switch tab {
+                    case .categories:
+                        grid(library)
+                    case .favorites:
+                        rows(library.duas.filter { store.favorites.contains($0.id) }, empty: tr("Weli wax halkan kuma jiraan."))
+                    case .recent:
+                        rows(store.recent.compactMap { id in library.duas.first { $0.id == id } }, empty: tr("Weli wax halkan kuma jiraan."))
                     }
-                    .accessibilityIdentifier("dua.adhkar.masaa")
-                    NavigationLink {
-                        DuaListView(title: tr("Duca Quraanka"), duas: library.quranDuas)
-                    } label: {
-                        CategoryRow(title: tr("Duca Quraanka"), count: library.quranDuas.count, icon: "book.fill")
-                    }
-                    .accessibilityIdentifier("dua.quran")
-                    ForEach(library.categories) { category in
-                        let duas = library.duas(in: category.id)
-                        NavigationLink {
-                            DuaListView(title: category.name.text, duas: duas)
-                        } label: {
-                            CategoryRow(title: category.name.text, count: duas.count, icon: "hands.sparkles")
-                        }
-                        .accessibilityIdentifier("dua.category.\(category.id)")
-                    }
-                case .favorites:
-                    let favorites = library.duas.filter { store.favorites.contains($0.id) }
-                    if favorites.isEmpty { Text(tr("Weli wax halkan kuma jiraan.")).foregroundStyle(Palette.brownMid) }
-                    ForEach(favorites) { DuaLink(dua: $0, list: favorites) }
-                case .recent:
-                    let recent = store.recent.compactMap { id in library.duas.first { $0.id == id } }
-                    if recent.isEmpty { Text(tr("Weli wax halkan kuma jiraan.")).foregroundStyle(Palette.brownMid) }
-                    ForEach(recent) { DuaLink(dua: $0, list: recent) }
+                } else {
+                    rows(DuaParser.filter(library.duas, query: query), empty: tr("Waxba lama helin."))
                 }
             }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: 720)
+            .frame(maxWidth: .infinity)
         }
-        .scrollContentBackground(.hidden)
-        .searchable(text: $query, prompt: tr("Raadi duco"))
+        .scrollDismissesKeyboard(.immediately)
+    }
+
+    @ViewBuilder
+    private func rows(_ duas: [Dua], empty: String) -> some View {
+        if duas.isEmpty {
+            Text(empty).foregroundStyle(Palette.brownMid).multilineTextAlignment(.center).padding(24)
+        }
+        ForEach(duas) { DuaLink(dua: $0, list: duas) }
+    }
+
+    /// Morning, evening and Quranic duas first, then the fifteen topics (Android: CategoryGrid).
+    private func grid(_ library: DuaLibrary) -> some View {
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: typeSize.isAccessibilitySize ? 1 : 3)
+        return LazyVGrid(columns: columns, spacing: 8) {
+            NavigationLink {
+                AdhkarView(repository: repository, period: .subax)
+            } label: {
+                CategoryTile(title: tr("Adkaarta Subax"), icon: DuaIcons.subax)
+            }
+            .accessibilityIdentifier("dua.adhkar.subax")
+            NavigationLink {
+                AdhkarView(repository: repository, period: .masaa)
+            } label: {
+                CategoryTile(title: tr("Adkaarta Masaa"), icon: DuaIcons.masaa)
+            }
+            .accessibilityIdentifier("dua.adhkar.masaa")
+            NavigationLink {
+                DuaListView(title: tr("Duca Quraanka"), duas: library.quranDuas)
+            } label: {
+                CategoryTile(title: tr("Duca Quraanka"), icon: DuaIcons.quran)
+            }
+            .accessibilityIdentifier("dua.quran")
+            ForEach(library.categories) { category in
+                NavigationLink {
+                    DuaListView(title: category.name.text, duas: library.duas(in: category.id))
+                } label: {
+                    CategoryTile(title: category.name.text, icon: DuaIcons.symbol(for: category.id))
+                }
+                .accessibilityIdentifier("dua.category.\(category.id)")
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     private func load() async {
@@ -108,18 +134,46 @@ struct DuaHomeView: View {
     }
 }
 
-private struct CategoryRow: View {
+/// One symbol for each category (Android: categoryIcon).
+enum DuaIcons {
+    static let subax = "sunrise"
+    static let masaa = "moon.stars"
+    static let quran = "book"
+
+    static let categories = [
+        "safar": "airplane", "salaad": "building.columns", "caafimaad": "cross.case", "walwal": "heart",
+        "mahad": "face.smiling", "istaqfaar": "drop", "qoys": "person.3", "rizqi": "leaf", "aakhiro": "globe",
+        "nabiyo": "text.book.closed", "maalinle": "calendar", "cunto": "fork.knife", "cimilo": "cloud.rain",
+        "geeri": "hourglass", "xaj": "cube",
+    ]
+
+    static func symbol(for category: String) -> String { categories[category] ?? "hands.sparkles" }
+}
+
+private struct CategoryTile: View {
     let title: String
-    let count: Int
     let icon: String
+    @ScaledMetric(relativeTo: .subheadline) private var iconHeight: CGFloat = 34
 
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: icon).foregroundStyle(Palette.green).frame(width: 28).accessibilityHidden(true)
-            Text(title).foregroundStyle(Palette.brownInk)
-            Spacer()
-            Text("\(count)").font(.subheadline.monospacedDigit()).foregroundStyle(Palette.brownMid)
+        VStack(spacing: 8) {
+            Image(systemName: icon)
+                .font(.title)
+                .foregroundStyle(Palette.green)
+                .frame(height: iconHeight)
+                .accessibilityHidden(true)
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Palette.brownInk)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.75)
         }
+        .padding(8)
+        .frame(maxWidth: .infinity, minHeight: 100)
+        .background(RoundedRectangle(cornerRadius: 16).fill(Palette.cardCream).shadow(color: .black.opacity(0.12), radius: 2, y: 1))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Palette.line))
+        .contentShape(RoundedRectangle(cornerRadius: 16))
     }
 }
 
@@ -133,6 +187,7 @@ private struct DuaLink: View {
         } label: {
             DuaRow(dua: dua)
         }
+        .buttonStyle(.plain)
         .accessibilityIdentifier("dua.\(dua.id)")
     }
 }
@@ -141,17 +196,12 @@ private struct DuaRow: View {
     let dua: Dua
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(dua.arabic)
-                .font(.arabic(size: 20))
-                .foregroundStyle(Palette.green)
-                .lineLimit(2)
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                .multilineTextAlignment(.trailing)
-            Text(dua.meaning.text).font(.subheadline).foregroundStyle(Palette.brownInk).lineLimit(2)
-            Text(dua.sourceLine).font(.caption).foregroundStyle(Palette.brownMid)
+        // Meaning and source only, as on Android; the Arabic is on the page behind it.
+        CreamCard {
+            Text(dua.meaning.text).font(.body).foregroundStyle(Palette.brownInk).lineLimit(2).multilineTextAlignment(.leading)
+            Text(dua.sourceLine).font(.caption.weight(.medium)).foregroundStyle(Palette.brownMid)
         }
-        .padding(.vertical, 4)
+        .contentShape(Rectangle())
     }
 }
 
@@ -160,11 +210,17 @@ struct DuaListView: View {
     let duas: [Dua]
 
     var body: some View {
-        List(duas) { DuaLink(dua: $0, list: duas) }
-            .scrollContentBackground(.hidden)
-            .background(Palette.creamPanel)
-            .navigationTitle(title)
-            .tracksUsage(.dua)
+        ScrollView {
+            LazyVStack(spacing: 8) {
+                ForEach(duas) { DuaLink(dua: $0, list: duas) }
+            }
+            .padding(16)
+            .frame(maxWidth: 720)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Palette.creamPanel)
+        .navigationTitle(title)
+        .tracksUsage(.dua)
     }
 }
 
@@ -184,21 +240,22 @@ struct DuaDetailView: View {
         let done = count >= dua.repeatCount
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text(dua.arabic)
-                    .font(dua.isQuran ? .quran(size: 28) : .arabic(size: 26))
-                    .foregroundStyle(Palette.brownInk)
-                    .lineSpacing(10)
-                    .multilineTextAlignment(.trailing)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-                    .environment(\.layoutDirection, .rightToLeft)
-                    .textSelection(.enabled)
-
-                Text(dua.meaning.text).font(.body).foregroundStyle(Palette.brownInk)
-                if dua.needsReview {
-                    Text(tr("Macnuhu waa soo koobid aan weli culimo hubin."))
-                        .font(.caption).foregroundStyle(Palette.brownMid)
+                CreamCard {
+                    Text(dua.arabic)
+                        .font(dua.isQuran ? .quran(size: 28) : .arabic(size: 28))
+                        .foregroundStyle(Palette.brownInk)
+                        .lineSpacing(10)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                        .environment(\.layoutDirection, .rightToLeft)
+                        .textSelection(.enabled)
+                    Text(dua.meaning.text).font(.body).foregroundStyle(Palette.brownInk).padding(.top, 4)
+                    Text(dua.sourceLine).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.green).padding(.top, 4)
+                    if dua.needsReview {
+                        Text(tr("Macnuhu waa soo koobid aan weli culimo hubin."))
+                            .font(.caption).foregroundStyle(Palette.brownMid)
+                    }
                 }
-                Text(dua.sourceLine).font(.footnote.weight(.semibold)).foregroundStyle(Palette.green)
 
                 Button {
                     if done {

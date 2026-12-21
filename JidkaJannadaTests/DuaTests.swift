@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 @testable import JidkaJannada
 
@@ -34,6 +35,15 @@ final class DuaLibraryTests: XCTestCase {
         let waking = try XCTUnwrap(library.duas.first { $0.id == "h1" })
         XCTAssertFalse(waking.isQuran)
         XCTAssertEqual(waking.sourceLine, "Al-Bukhari · Muslim")
+    }
+
+    func testEveryCategoryHasItsOwnSymbol() async throws {
+        let (library, _) = try await library()
+        XCTAssertEqual(Set(library.categories.map(\.id)), Set(DuaIcons.categories.keys))
+        let symbols = Array(DuaIcons.categories.values) + [DuaIcons.subax, DuaIcons.masaa, DuaIcons.quran]
+        XCTAssertEqual(symbols.count, 18)
+        XCTAssertEqual(Set(symbols).count, 18, "Two tiles share a symbol")
+        for symbol in symbols { XCTAssertNotNil(UIImage(systemName: symbol), symbol) }
     }
 
     func testSearchByReferenceMeaningAndArabic() async throws {
