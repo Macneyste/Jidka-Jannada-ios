@@ -73,6 +73,7 @@ struct DrawerView: View {
                     row("location", icon: "mappin.circle.fill", title: prayer.city.nameSomali, highlighted: true) { show(.location) }
                     row("volume", icon: "speaker.wave.2", title: "Codka (Volume)") { show(.volume) }
                     row("settings", icon: "gearshape.fill", title: "Dejinta (Settings)") { show(.settings) }
+                    row("mosques", icon: "building.columns", title: "Masjidka ku dhow", subtitle: "(Mosque Near Me)") { show(.mosques) }
                     darkSwitch
 
                     DrawerDivider()

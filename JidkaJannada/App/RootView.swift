@@ -82,6 +82,8 @@ struct RootView: View {
                 container.drawer.destination = nil
                 selection = .prayer
             }
+        case .mosques:
+            MosqueView()
         case .calendar:
             CalendarView()
         case .about:

@@ -36,6 +36,7 @@ enum AboutContent {
         + "Waqtiyada salaadda iyo Qibla waxaa lagu xisaabiyaa qalabkaaga. "
         + "Goobtaada qiyaasta ah waxaa la isticmaalaa oo kaliya marka aad doorato \"Isticmaal goobtayda\"; si magaca magaalada loo garto, "
         + "goobta waxaa la weydiiyaa adeegga goobaha ee telefoonka (Apple). "
+        + "Marka aad furto \"Masjidka ku dhow\", goobta aad dooratay waxaa loo diraa Apple Maps si masaajidda loo raadiyo. "
         + "Ogeysiisyada salaadda waxaa jadwaleeya telefoonkaaga. "
         + "Akhriska, calaamadaha, tirinta, dejimaha iyo duada aad doorato qalabkaaga ayay ku kaydsan yihiin."
 

@@ -19,7 +19,7 @@ final class DrawerUITests: XCTestCase {
         app.buttons["drawer.open"].tap()
         XCTAssertTrue(app.buttons["drawer.location"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["drawer.version"].exists)
-        for row in ["share", "calendar", "email", "report", "suggest", "about", "rate", "invite", "privacy", "website", "androidApps"] {
+        for row in ["mosques", "share", "calendar", "email", "report", "suggest", "about", "rate", "invite", "privacy", "website", "androidApps"] {
             XCTAssertTrue(app.buttons["drawer.\(row)"].exists, "Missing menu row \(row)")
         }
         app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
@@ -40,6 +40,22 @@ final class DrawerUITests: XCTestCase {
         dark.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
         let on = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: dark)
         XCTAssertEqual(XCTWaiter().wait(for: [on], timeout: 5), .completed)
+    }
+
+    /// Search results depend on the network, so only the page and its place are checked.
+    @MainActor
+    func testMosquePageUsesTheChosenPlace() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+
+        app.buttons["drawer.open"].tap()
+        let mosques = app.buttons["drawer.mosques"]
+        XCTAssertTrue(mosques.waitForExistence(timeout: 5))
+        mosques.tap()
+        let place = app.buttons["mosque.place"]
+        XCTAssertTrue(place.waitForExistence(timeout: 5))
+        XCTAssertTrue(place.label.contains("Muqdisho"), place.label)
     }
 
     /// The add button is not tapped: that opens the calendar permission prompt.
