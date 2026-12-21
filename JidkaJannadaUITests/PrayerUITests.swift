@@ -27,11 +27,7 @@ final class PrayerUITests: XCTestCase {
 
         app.tabBars.buttons["Salaad"].tap()
         let toggle = app.switches["prayer.reminders"]
-        var swipes = 0
-        while !toggle.exists && swipes < 6 {
-            app.swipeUp()
-            swipes += 1
-        }
+        app.reveal(toggle)
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         XCTAssertEqual(toggle.value as? String, "0")
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
@@ -60,11 +56,7 @@ final class PrayerUITests: XCTestCase {
 
         app.tabBars.buttons["Salaad"].tap()
         let locate = app.buttons["prayer.locate"]
-        var swipes = 0
-        while !locate.exists && swipes < 6 {
-            app.swipeUp()
-            swipes += 1
-        }
+        app.reveal(locate)
         XCTAssertTrue(locate.waitForExistence(timeout: 5))
         XCTAssertTrue(locate.label.contains("Isticmaal goobtayda"), locate.label)
     }
@@ -77,22 +69,14 @@ final class PrayerUITests: XCTestCase {
 
         app.tabBars.buttons["Salaad"].tap()
         let auto = app.switches["prayer.auto"]
-        var swipes = 0
-        while !auto.exists && swipes < 6 {
-            app.swipeUp()
-            swipes += 1
-        }
+        app.reveal(auto)
         XCTAssertTrue(auto.waitForExistence(timeout: 5))
         XCTAssertEqual(auto.value as? String, "1")
         auto.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
         XCTAssertEqual(auto.value as? String, "0")
 
         let duhur = app.buttons["prayer.duhur"]
-        swipes = 0
-        while !(duhur.exists && duhur.isHittable) && swipes < 6 {
-            app.swipeDown()
-            swipes += 1
-        }
+        app.reveal(duhur)
         duhur.tap()
         let save = app.buttons["prayer.time.save"]
         XCTAssertTrue(save.waitForExistence(timeout: 5))

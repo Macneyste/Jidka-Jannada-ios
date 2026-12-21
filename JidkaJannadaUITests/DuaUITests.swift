@@ -17,8 +17,7 @@ final class DuaUITests: XCTestCase {
                       "nabiyo", "maalinle", "cunto", "cimilo", "geeri", "xaj"]
         for id in ["dua.adhkar.subax", "dua.adhkar.masaa", "dua.quran"] + topics.map({ "dua.category.\($0)" }) {
             let tile = app.buttons[id]
-            if !tile.exists { app.swipeUp() }
-            XCTAssertTrue(tile.waitForExistence(timeout: 3), "Missing \(id)")
+            XCTAssertTrue(app.reveal(tile), "Missing \(id)")
         }
     }
 

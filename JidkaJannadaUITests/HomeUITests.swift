@@ -38,11 +38,7 @@ final class HomeUITests: XCTestCase {
         XCTAssertTrue(app.buttons["home.prayer"].waitForExistence(timeout: 10))
         let hint = app.buttons["home.remindersOff"]
         XCTAssertTrue(hint.exists)
-        var swipes = 0
-        while !hint.isHittable && swipes < 4 {
-            app.swipeUp()
-            swipes += 1
-        }
+        app.reveal(hint)
         hint.tap()
         XCTAssertTrue(app.tabBars.buttons["Salaad"].isSelected)
     }
@@ -55,7 +51,7 @@ final class HomeUITests: XCTestCase {
 
         let dua = app.buttons["home.dua"]
         XCTAssertTrue(dua.waitForExistence(timeout: 10))
-        if !dua.isHittable { app.swipeUp() }
+        app.reveal(dua)
         dua.tap()
         XCTAssertTrue(app.buttons["dua.quran"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.tabBars.buttons["Dua"].isSelected)
@@ -69,14 +65,14 @@ final class HomeUITests: XCTestCase {
 
         let history = app.buttons["home.history"]
         XCTAssertTrue(history.waitForExistence(timeout: 10))
-        if !history.isHittable { app.swipeUp() }
+        app.reveal(history)
         history.tap()
         XCTAssertTrue(app.staticTexts["history.empty"].waitForExistence(timeout: 5))
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
         let tasbeeh = app.buttons["home.tasbeeh"]
         XCTAssertTrue(tasbeeh.waitForExistence(timeout: 5))
-        if !tasbeeh.isHittable { app.swipeUp() }
+        app.reveal(tasbeeh)
         tasbeeh.tap()
         let tap = app.buttons["tasbeeh.tap"]
         XCTAssertTrue(tap.waitForExistence(timeout: 5))
@@ -84,7 +80,7 @@ final class HomeUITests: XCTestCase {
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(history.waitForExistence(timeout: 5))
-        if !history.isHittable { app.swipeUp() }
+        app.reveal(history)
         history.tap()
         let today = app.descendants(matching: .any)["history.today"]
         XCTAssertTrue(today.waitForExistence(timeout: 5))
@@ -103,11 +99,7 @@ final class HomeUITests: XCTestCase {
         app.tabBars.buttons["Hoyga"].tap()
 
         let activity = app.buttons["home.activity"]
-        var swipes = 0
-        while !(activity.exists && activity.isHittable) && swipes < 4 {
-            app.swipeUp()
-            swipes += 1
-        }
+        app.reveal(activity)
         activity.tap()
         let today = app.descendants(matching: .any)["activity.today"]
         XCTAssertTrue(today.waitForExistence(timeout: 5))
@@ -123,11 +115,7 @@ final class HomeUITests: XCTestCase {
 
         let journey = app.buttons["home.journey"]
         XCTAssertTrue(journey.waitForExistence(timeout: 10))
-        var swipes = 0
-        while !journey.isHittable && swipes < 4 {
-            app.swipeUp()
-            swipes += 1
-        }
+        app.reveal(journey)
         journey.tap()
 
         let checkIn = app.buttons["journey.checkIn"]

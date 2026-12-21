@@ -55,22 +55,14 @@ final class QuranUITests: XCTestCase {
         app.tabBars.buttons["Hoyga"].tap()
         let journey = app.buttons["home.journey"]
         XCTAssertTrue(journey.waitForExistence(timeout: 10))
-        var swipes = 0
-        while !journey.isHittable && swipes < 4 {
-            app.swipeUp()
-            swipes += 1
-        }
+        app.reveal(journey)
         journey.tap()
 
         let memorized = app.descendants(matching: .any)["journey.task.memorize"]
         XCTAssertTrue(memorized.waitForExistence(timeout: 5))
         XCTAssertTrue(memorized.label.contains("1/3"), memorized.label)
         let theme = app.descendants(matching: .any)["journey.task.theme"]
-        swipes = 0
-        while !theme.isHittable && swipes < 4 {
-            app.swipeUp()
-            swipes += 1
-        }
+        app.reveal(theme)
         XCTAssertTrue(theme.label.contains("La dhammaystiray"), theme.label)
     }
 

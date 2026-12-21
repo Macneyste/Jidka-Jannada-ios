@@ -125,17 +125,8 @@ final class ScreenshotTour: XCTestCase {
             XCTFail("Missing \(id)")
             return false
         }
-        var swipes = 0
-        while !button.isHittable && swipes < 4 {
-            app.swipeUp()
-            swipes += 1
-        }
-        swipes = 0
-        while !button.isHittable && swipes < 6 {
-            app.swipeDown()
-            swipes += 1
-        }
-        guard button.isHittable else {
+        // Buttons inside the navigation bar need no scrolling.
+        guard app.navigationBars.buttons[id].exists || app.reveal(button) else {
             XCTFail("Cannot reach \(id)")
             return false
         }
