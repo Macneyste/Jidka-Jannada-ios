@@ -15,17 +15,24 @@ final class PrayerReminders {
     private enum Key {
         static let enabled = "notif_enabled"
         static let offset = "reminder_offset"
+        static let mode = "notif_mode"
         static func prayer(_ prayer: Prayer) -> String { "prayer_notify_\(prayer.rawValue)" }
     }
 
     /// Days of prayer times considered when planning.
     static let planningDays = 7
+    /// Not a prayer id, so rescheduling never removes a running test.
+    static let testID = "test.reminder"
+    static let testDelay: TimeInterval = 5
 
     private let defaults: UserDefaults
     private let center: UNUserNotificationCenter?
+    /// The notification center keeps only a weak reference to its delegate.
+    private let foreground = ForegroundNotifications()
 
     private(set) var isEnabled: Bool
     private(set) var earlyMinutes: Int
+    private(set) var mode: NotifyMode
     private(set) var enabledPrayers: Set<Prayer>
     private(set) var authorization: Authorization = .unknown
     private(set) var scheduledCount = 0
@@ -37,7 +44,10 @@ final class PrayerReminders {
         isEnabled = defaults.bool(forKey: Key.enabled)
         let offset = defaults.integer(forKey: Key.offset)
         earlyMinutes = ReminderPlan.earlyOptions.contains(offset) ? offset : 0
+        // Android starts with the adhan; iOS starts with the sound because no adhan recording is bundled yet.
+        mode = NotifyMode(rawValue: defaults.string(forKey: Key.mode) ?? "") ?? .sound
         enabledPrayers = Set(Prayer.allCases.filter { defaults.object(forKey: Key.prayer($0)) as? Bool ?? true })
+        center?.delegate = foreground
     }
 
     /// Sunrise has no switch and is always reminded, as on Android.
@@ -66,6 +76,35 @@ final class PrayerReminders {
         earlyMinutes = ReminderPlan.earlyOptions.contains(minutes) ? minutes : 0
         defaults.set(earlyMinutes, forKey: Key.offset)
         await reschedule(settings: settings)
+    }
+
+    func setMode(_ new: NotifyMode, settings: PrayerSettings) async {
+        mode = new
+        defaults.set(new.rawValue, forKey: Key.mode)
+        await reschedule(settings: settings)
+    }
+
+    /// "Tijaabi hadda": the next prayer's reminder in five seconds, with the chosen mode.
+    func sendTest(settings: PrayerSettings, now: Date = Date()) async {
+        guard let center, let request = testRequest(settings: settings, now: now) else { return }
+        try? await center.add(request)
+    }
+
+    func testRequest(settings: PrayerSettings, now: Date) -> UNNotificationRequest? {
+        guard let next = settings.upcoming(now: now), let minute = next.entry.minuteOfDay else { return nil }
+        return UNNotificationRequest(
+            identifier: Self.testID,
+            content: content(title: ReminderPlan.nowTitle(for: next.entry.prayer), minute: minute, settings: settings),
+            trigger: UNTimeIntervalNotificationTrigger(timeInterval: Self.testDelay, repeats: false)
+        )
+    }
+
+    private func content(title: String, minute: Int, settings: PrayerSettings) -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = "\(settings.city.nameSomali) · \(PrayerMath.format(minute))"
+        content.sound = mode.notificationSound
+        return content
     }
 
     func refreshAuthorization() async {
@@ -99,10 +138,11 @@ final class PrayerReminders {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = settings.zone
         for reminder in planned {
-            let content = UNMutableNotificationContent()
-            content.title = ReminderPlan.title(for: reminder)
-            content.body = "\(settings.city.nameSomali) · \(PrayerMath.format(minuteOfDay(reminder.prayerDate, calendar: calendar)))"
-            content.sound = .default
+            let content = content(
+                title: ReminderPlan.title(for: reminder),
+                minute: minuteOfDay(reminder.prayerDate, calendar: calendar),
+                settings: settings
+            )
             let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: reminder.fireDate)
             var components = DateComponents(calendar: calendar, timeZone: settings.zone)
             components.year = parts.year

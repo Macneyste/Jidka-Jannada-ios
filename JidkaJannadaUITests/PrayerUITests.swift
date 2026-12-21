@@ -18,9 +18,9 @@ final class PrayerUITests: XCTestCase {
         }
     }
 
-    /// The reminders switch starts off; turning it on is left to manual testing because it opens the permission prompt.
+    /// UI tests run without the notification center, so no permission prompt appears.
     @MainActor
-    func testRemindersSwitchStartsOff() {
+    func testRemindersOfferModesAndEarlyAlerts() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing"]
         app.launch()
@@ -34,6 +34,21 @@ final class PrayerUITests: XCTestCase {
         }
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         XCTAssertEqual(toggle.value as? String, "0")
+        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+
+        let vibrate = app.buttons["prayer.mode.vibrate"]
+        XCTAssertTrue(vibrate.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["prayer.mode.sound"].isSelected)
+        if !vibrate.isHittable { app.swipeUp() }
+        vibrate.tap()
+        XCTAssertTrue(vibrate.isSelected)
+        XCTAssertFalse(app.buttons["prayer.mode.sound"].isSelected)
+
+        let tenMinutes = app.buttons["prayer.early.10"]
+        if !tenMinutes.isHittable { app.swipeUp() }
+        tenMinutes.tap()
+        XCTAssertTrue(tenMinutes.isSelected)
+        XCTAssertTrue(app.buttons["prayer.test"].exists)
     }
 
     /// The location button is offered for automatic times. It is not tapped: that opens the permission prompt.

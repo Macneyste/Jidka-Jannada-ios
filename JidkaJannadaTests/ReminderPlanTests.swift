@@ -1,3 +1,4 @@
+import UserNotifications
 import XCTest
 @testable import JidkaJannada
 
@@ -79,5 +80,42 @@ final class PrayerRemindersTests: XCTestCase {
         XCTAssertFalse(plan.isEmpty)
         XCTAssertFalse(plan.contains { $0.prayer == .subax })
         XCTAssertLessThanOrEqual(plan.count, ReminderPlan.maximumPending)
+    }
+
+    func testModeStartsWithSoundPersistsAndIgnoresUnknownValues() async {
+        let suite = "PrayerRemindersTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let settings = PrayerSettings(defaults: defaults)
+
+        let reminders = PrayerReminders(defaults: defaults, center: nil)
+        XCTAssertEqual(reminders.mode, .sound)
+        await reminders.setMode(.vibrate, settings: settings)
+        XCTAssertEqual(defaults.string(forKey: "notif_mode"), "vibrate")
+        XCTAssertEqual(PrayerReminders(defaults: defaults, center: nil).mode, .vibrate)
+        defaults.set("drums", forKey: "notif_mode")
+        XCTAssertEqual(PrayerReminders(defaults: defaults, center: nil).mode, .sound)
+    }
+
+    func testOnlySilentModeHasNoSoundAndTheSilentFileIsBundled() {
+        XCTAssertNil(NotifyMode.silent.notificationSound)
+        for mode in [NotifyMode.sound, .adhan, .vibrate] {
+            XCTAssertNotNil(mode.notificationSound, mode.rawValue)
+        }
+        XCTAssertNotNil(Bundle.main.url(forResource: "silence", withExtension: "wav"))
+    }
+
+    func testTestReminderNamesTheNextPrayerAndFiresInFiveSeconds() throws {
+        let suite = "PrayerRemindersTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let settings = PrayerSettings(defaults: defaults)
+        let noon = try XCTUnwrap(CivilDate(year: 2026, month: 12, day: 21).date(atMinute: 13 * 60, in: settings.zone))
+
+        let request = try XCTUnwrap(PrayerReminders(defaults: defaults, center: nil).testRequest(settings: settings, now: noon))
+        XCTAssertEqual(request.content.title, "Waa waqtiga Casar")
+        XCTAssertTrue(request.content.body.hasPrefix("Muqdisho · "), request.content.body)
+        XCTAssertEqual((request.trigger as? UNTimeIntervalNotificationTrigger)?.timeInterval, 5)
+        XCTAssertFalse(request.identifier.hasPrefix(ReminderPlan.idPrefix))
     }
 }

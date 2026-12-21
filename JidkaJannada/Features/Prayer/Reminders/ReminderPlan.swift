@@ -53,7 +53,10 @@ enum ReminderPlan {
         if reminder.earlyMinutes > 0 {
             return "\(reminder.prayer.nameSomali): \(reminder.earlyMinutes) daqiiqo ayaa ka hadhay"
         }
-        if reminder.prayer == .sunrise { return "Qorraxdii way soo baxday" }
-        return "Waa waqtiga \(reminder.prayer.nameSomali)"
+        return nowTitle(for: reminder.prayer)
+    }
+
+    static func nowTitle(for prayer: Prayer) -> String {
+        prayer == .sunrise ? "Qorraxdii way soo baxday" : "Waa waqtiga \(prayer.nameSomali)"
     }
 }

@@ -5,6 +5,7 @@ struct PrayerView: View {
     @Environment(PrayerSettings.self) private var settings
     @Environment(PrayerReminders.self) private var reminders
     @State private var editing: Prayer?
+    @State private var testSent = 0
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -124,19 +125,50 @@ struct PrayerView: View {
             }
 
             if reminders.isEnabled {
+                VStack(alignment: .leading, spacing: 8) {
+                    ChoiceChips(
+                        options: NotifyMode.allCases,
+                        selection: reminders.mode,
+                        title: \.title,
+                        identifier: { "prayer.mode.\($0.rawValue)" },
+                        onSelect: { mode in Task { await reminders.setMode(mode, settings: settings) } }
+                    )
+                    if reminders.mode == .adhan {
+                        Text("Duubista aadaanka weli laguma darin app-ka iPhone-ka. Hadda waxaa dhawaaqaya codka caadiga ah.")
+                            .font(.footnote)
+                            .foregroundStyle(Palette.brownMid)
+                    }
+                    Text("Xasuusin ka hor").font(.subheadline.weight(.semibold)).foregroundStyle(Palette.brownInk)
+                        .padding(.top, 4)
+                    ChoiceChips(
+                        options: ReminderPlan.earlyOptions,
+                        selection: reminders.earlyMinutes,
+                        title: { $0 == 0 ? "Maya" : "\($0) daq" },
+                        identifier: { "prayer.early.\($0)" },
+                        onSelect: { minutes in Task { await reminders.setEarlyMinutes(minutes, settings: settings) } }
+                    )
+                    Button {
+                        testSent += 1
+                        Task { await reminders.sendTest(settings: settings) }
+                    } label: {
+                        Text("Tijaabi hadda").font(.headline).frame(maxWidth: .infinity, minHeight: 36)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Palette.green)
+                    .padding(.top, 4)
+                    .accessibilityIdentifier("prayer.test")
+                    if testSent > 0 {
+                        Text("Ogeysiis tijaabo ah ayaa iman doona 5 ilbiriqsi gudahood.")
+                            .font(.footnote)
+                            .foregroundStyle(Palette.brownMid)
+                    }
+                }
+                .padding(.vertical, 4)
                 ForEach(Prayer.allCases.filter(\.isSalah), id: \.self) { prayer in
                     Toggle(prayer.nameSomali, isOn: Binding(
                         get: { reminders.isOn(prayer) },
                         set: { on in Task { await reminders.setPrayer(prayer, on: on, settings: settings) } }
                     ))
-                }
-                Picker("Xasuusin ka hor", selection: Binding(
-                    get: { reminders.earlyMinutes },
-                    set: { minutes in Task { await reminders.setEarlyMinutes(minutes, settings: settings) } }
-                )) {
-                    ForEach(ReminderPlan.earlyOptions, id: \.self) { minutes in
-                        Text(minutes == 0 ? "Maya" : "\(minutes) daq").tag(minutes)
-                    }
                 }
             }
         } header: {
