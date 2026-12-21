@@ -19,6 +19,9 @@ final class DrawerUITests: XCTestCase {
         app.buttons["drawer.open"].tap()
         XCTAssertTrue(app.buttons["drawer.location"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["drawer.version"].exists)
+        for row in ["share", "email", "report", "suggest", "about", "rate", "invite", "privacy", "website", "androidApps"] {
+            XCTAssertTrue(app.buttons["drawer.\(row)"].exists, "Missing menu row \(row)")
+        }
         app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
         XCTAssertTrue(app.buttons["drawer.location"].waitForNonExistence(timeout: 5))
     }

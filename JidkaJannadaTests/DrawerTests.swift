@@ -44,6 +44,21 @@ final class DrawerTests: XCTestCase {
         XCTAssertNil(defaults.object(forKey: "dark_mode"))
     }
 
+    func testContactLinksFillInTheSubject() {
+        XCTAssertEqual(AppLinks.email(subject: "Jidka Jannada").absoluteString,
+                       "mailto:hello@macneyste.com?subject=Jidka%20Jannada")
+        let report = AppLinks.email(subject: "Jidka Jannada: Soo sheeg dhibaatada")
+        XCTAssertEqual(URLComponents(url: report, resolvingAgainstBaseURL: false)?.queryItems?.first?.value,
+                       "Jidka Jannada: Soo sheeg dhibaatada")
+    }
+
+    func testPublicLinksUseHTTPS() {
+        for url in [AppLinks.website, AppLinks.privacy, AppLinks.androidApps] {
+            XCTAssertEqual(url.scheme, "https")
+        }
+        XCTAssertTrue(AppLinks.shareText.contains(AppLinks.website.absoluteString))
+    }
+
     func testSkylineStaysInsideItsWidthAndTouchesTheGround() {
         let size = CGSize(width: 300, height: 120)
         let bounds = MosqueSkyline.path(in: size).boundingRect

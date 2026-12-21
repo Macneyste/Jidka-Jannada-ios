@@ -1,4 +1,5 @@
 import MediaPlayer
+import StoreKit
 import SwiftUI
 
 /// The menu button on the root page of every tab (Android: ic_nav_menu in AppNav).
@@ -60,6 +61,9 @@ struct DrawerView: View {
     @Environment(PrayerSettings.self) private var prayer
     @Environment(AppSettings.self) private var settings
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.openURL) private var openURL
+    @Environment(\.requestReview) private var requestReview
+    @State private var noApp = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -71,14 +75,37 @@ struct DrawerView: View {
                     row("settings", icon: "gearshape.fill", title: "Dejinta (Settings)") { show(.settings) }
                     darkSwitch
 
+                    DrawerDivider()
+                    shareRow("share", icon: "square.and.arrow.up", title: "La wadaag", subtitle: "(Social Network Sharing)")
+
+                    DrawerSectionTitle("NALA SOO XIRIIR")
+                    row("email", icon: "envelope.fill", title: "Noo soo dir iimayl", subtitle: "(Send us an email)") {
+                        open(AppLinks.email(subject: "Jidka Jannada"))
+                    }
+                    row("report", icon: "exclamationmark.triangle.fill", title: "Soo sheeg dhibaatada", subtitle: "(Report an issue)") {
+                        open(AppLinks.email(subject: "Jidka Jannada: Soo sheeg dhibaatada"))
+                    }
+                    row("suggest", icon: "lightbulb", title: "Soo jeedi muuqaal cusub", subtitle: "(Suggest a feature)") {
+                        open(AppLinks.email(subject: "Jidka Jannada: Soo jeedi muuqaal cusub"))
+                    }
+
+                    DrawerDivider()
                     DrawerSectionTitle("JIDKA JANNADA")
                     row("about", icon: "info.circle.fill", title: "Ku saabsan") { show(.about) }
+                    row("rate", icon: "star.fill", title: "Qiimee app-ka") { requestReview() }
+                    shareRow("invite", icon: "person.fill", title: "Saaxiibbadaa ku casuum")
+                    row("privacy", icon: "lock.fill", title: "Asturnaanta (Privacy)") { open(AppLinks.privacy) }
                     Text("Nooca hadda: \(AboutContent.versionLabel())")
                         .font(.subheadline)
                         .foregroundStyle(Palette.brownMid)
                         .padding(.horizontal, 26)
                         .padding(.vertical, 12)
                         .accessibilityIdentifier("drawer.version")
+
+                    DrawerDivider()
+                    DrawerSectionTitle("SOMAST")
+                    row("website", icon: "globe", title: "Website-keena") { open(AppLinks.website) }
+                    row("androidApps", icon: "play.fill", title: "App-yadeena Android") { open(AppLinks.androidApps) }
                 }
                 .padding(.vertical, 12)
             }
@@ -94,6 +121,9 @@ struct DrawerView: View {
         .background(alignment: .bottom) { Palette.creamPanel.ignoresSafeArea() }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("drawer.menu")
+        .alert("App qaban kara lama helin.", isPresented: $noApp) {
+            Button("Hagaag", role: .cancel) {}
+        }
     }
 
     private var darkSwitch: some View {
@@ -130,12 +160,33 @@ struct DrawerView: View {
             .accessibilityAddTraits(.isHeader)
     }
 
-    private func row(_ id: String, icon: String, title: String, highlighted: Bool = false, action: @escaping () -> Void) -> some View {
+    private func row(
+        _ id: String,
+        icon: String,
+        title: String,
+        subtitle: String? = nil,
+        highlighted: Bool = false,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
-            DrawerRowLabel(icon: icon, title: title, highlighted: highlighted)
+            DrawerRowLabel(icon: icon, title: title, subtitle: subtitle, highlighted: highlighted)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("drawer.\(id)")
+    }
+
+    private func shareRow(_ id: String, icon: String, title: String, subtitle: String? = nil) -> some View {
+        ShareLink(item: AppLinks.shareText) {
+            DrawerRowLabel(icon: icon, title: title, subtitle: subtitle)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("drawer.\(id)")
+    }
+
+    private func open(_ url: URL) {
+        openURL(url) { accepted in
+            if !accepted { noApp = true }
+        }
     }
 
     private func show(_ destination: DrawerDestination) {
@@ -173,26 +224,33 @@ struct DrawerRowLabel: View {
     }
 }
 
-/// Line and green heading above a group of menu rows.
+struct DrawerDivider: View {
+    var body: some View {
+        Rectangle()
+            .fill(Palette.line)
+            .frame(height: 2)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+    }
+}
+
+/// Green heading above a group of menu rows.
 struct DrawerSectionTitle: View {
     private let title: String
 
     init(_ title: String) { self.title = title }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Rectangle().fill(Palette.line).frame(height: 2)
-            Text(title)
-                .font(.subheadline.bold())
-                .foregroundStyle(Palette.green)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: 14).fill(Palette.sand))
-                .accessibilityAddTraits(.isHeader)
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        Text(title)
+            .font(.subheadline.bold())
+            .foregroundStyle(Palette.green)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 14).fill(Palette.sand))
+            .accessibilityAddTraits(.isHeader)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
     }
 }
 
