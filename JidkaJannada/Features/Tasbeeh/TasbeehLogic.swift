@@ -5,6 +5,9 @@ struct Dhikr: Identifiable, Equatable, Sendable {
     let nameSomali: String
     let arabic: String
     let meaningSomali: String
+    /// The English reading and meaning, which Android shows in every language.
+    let english: String
+    let meaningEnglish: String
     let goal: Int
     let colorRGB: UInt32
 
@@ -16,11 +19,14 @@ struct Dhikr: Identifiable, Equatable, Sendable {
 enum Dhikrs {
     static let all: [Dhikr] = [
         Dhikr(id: "subxaanallaah", nameSomali: "Subxaanallaah", arabic: "سُبْحَانَ ٱللَّهِ",
-              meaningSomali: "Alle ayaa ka hufan wax kasta oo nusqaan ah", goal: 33, colorRGB: 0x4CAF7A),
+              meaningSomali: "Alle ayaa ka hufan wax kasta oo nusqaan ah",
+              english: "SubhanAllah", meaningEnglish: "Glory be to Allah", goal: 33, colorRGB: 0x4CAF7A),
         Dhikr(id: "alxamdulillaah", nameSomali: "Alxamdulillaah", arabic: "ٱلْحَمْدُ لِلَّهِ",
-              meaningSomali: "Mahad oo dhan Alle ayaa iska leh", goal: 33, colorRGB: 0xD9546A),
+              meaningSomali: "Mahad oo dhan Alle ayaa iska leh",
+              english: "Alhamdulillah", meaningEnglish: "All praise is due to Allah", goal: 33, colorRGB: 0xD9546A),
         Dhikr(id: "allaahu_akbar", nameSomali: "Allaahu Akbar", arabic: "ٱللَّهُ أَكْبَرُ",
-              meaningSomali: "Alle ayaa ugu weyn", goal: 33, colorRGB: 0xE0A526),
+              meaningSomali: "Alle ayaa ugu weyn",
+              english: "Allahu Akbar", meaningEnglish: "Allah is the Greatest", goal: 33, colorRGB: 0xE0A526),
     ]
 }
 

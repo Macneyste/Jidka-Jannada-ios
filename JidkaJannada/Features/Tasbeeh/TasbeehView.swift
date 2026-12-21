@@ -1,45 +1,40 @@
 import SwiftUI
 
-/// Tasbeeh: one tap is one count, 33 per dhikr, three jars (Android: TasbeehScreen).
+/// Tasbeeh: one tap is one count, 33 per dhikr, with beads and three jars (Android: TasbeehScreen).
 struct TasbeehView: View {
     @Environment(TasbeehStore.self) private var store
     @Environment(AppSettings.self) private var settings
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var confirmReset = false
     @State private var tapTick = 0
     @State private var fillTick = 0
 
     var body: some View {
         let state = store.state
-        let dhikr = store.current
-        VStack(spacing: 16) {
-            Text(tr("DHIKRI \(state.index + 1) / \(Dhikrs.all.count) · \(state.counts[state.index])/\(dhikr.goal)"))
-                .font(.caption.weight(.bold))
-                .padding(.horizontal, 12).padding(.vertical, 6)
-                .background(Capsule().fill(Palette.jarGold))
-                .foregroundStyle(Palette.brownInk)
-
-            if state.isComplete {
-                completion(state)
-            } else {
-                counter(dhikr: dhikr, count: state.counts[state.index])
+        let color = Color(rgb: store.current.colorRGB)
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 10) {
+                    if state.isComplete {
+                        GrowingTree().frame(minHeight: 200, maxHeight: .infinity)
+                        completion(state)
+                    } else {
+                        counting(state, color: color)
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+                .frame(maxWidth: 520)
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
-
-            jars(state)
-
-            HStack(spacing: 12) {
-                Button(tr("Dib u bilow")) { confirmReset = true }
-                    .buttonStyle(.bordered)
-                    .disabled(state.total == 0)
-                Button(tr("Xiga ›")) { store.skipToNext() }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(state.isComplete)
-            }
-            .tint(Palette.green)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .padding(20)
-        .frame(maxWidth: 560)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Palette.creamPanel)
+        .background {
+            // The page takes a little of the colour of the dhikr; it changes slowly and never flashes.
+            Palette.creamPanel.overlay(color.opacity(0.10))
+                .animation(.easeInOut(duration: 0.8), value: state.index)
+                .ignoresSafeArea()
+        }
         .navigationTitle(tr("Tasbeeh"))
         .tracksUsage(.tasbeeh)
         .navigationBarTitleDisplayMode(.inline)
@@ -53,68 +48,101 @@ struct TasbeehView: View {
         }
     }
 
-    private func counter(dhikr: Dhikr, count: Int) -> some View {
+    @ViewBuilder
+    private func counting(_ state: TasbeehState, color: Color) -> some View {
+        let dhikr = store.current
+        Text(tr("DHIKRI \(state.index + 1) / \(Dhikrs.all.count) · \(state.counts[state.index])/\(dhikr.goal)"))
+            .font(.subheadline.weight(.semibold).monospacedDigit())
+            .foregroundStyle(Color(rgb: 0x2F2418))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 4)
+            .background(Capsule().fill(Palette.jarGold))
+        ZStack { DhikrHeader(dhikr: dhikr).id(dhikr.id).transition(.opacity) }
+            .animation(.easeInOut(duration: 0.8), value: dhikr.id)
+        BeadString(shift: Double(state.total), color: color)
+            .frame(minHeight: 84, maxHeight: .infinity)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.3), value: state.total)
+        jars(state).frame(minHeight: 132, maxHeight: .infinity)
+
+        let count = state.counts[state.index]
         Button {
             guard let outcome = store.tap() else { return }
             if outcome.jarFilled { fillTick += 1 } else { tapTick += 1 }
         } label: {
-            VStack(spacing: 10) {
-                Text(dhikr.arabic)
-                    .font(.arabic(size: 40))
-                    .foregroundStyle(Palette.green)
-                Text(dhikr.name).font(.title2.bold()).foregroundStyle(Palette.brownInk)
-                Text(dhikr.meaning).font(.subheadline).foregroundStyle(Palette.brownMid)
-                    .multilineTextAlignment(.center)
-                Text("\(count)")
-                    .font(.system(size: 64, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(Palette.green)
-                Text(tr("Taabo si aad u tirisid")).font(.footnote).foregroundStyle(Palette.brownMid)
-            }
-            .padding(24)
-            .frame(maxWidth: .infinity, minHeight: 300)
-            .background(RoundedRectangle(cornerRadius: 26).fill(Palette.cardCream))
-            .overlay(RoundedRectangle(cornerRadius: 26).stroke(Palette.line))
-            .contentShape(RoundedRectangle(cornerRadius: 26))
+            Text(tr("Taabo si aad u tirisid"))
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, minHeight: 64)
+                .background(RoundedRectangle(cornerRadius: 26).fill(Palette.green))
+                .contentShape(RoundedRectangle(cornerRadius: 26))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(tr("Tasbeeh. Taabo si aad u tirisid. \(dhikr.name), \(count) ka mid ah \(dhikr.goal)"))
         .accessibilityIdentifier("tasbeeh.tap")
-    }
 
-    private func completion(_ state: TasbeehState) -> some View {
-        VStack(spacing: 10) {
-            Text(tr("DHAMMAYSTIRAN · \(state.total) / \(state.totalGoal)")).font(.headline).foregroundStyle(Palette.green)
-            Text(tr("Taqabbal Allaahu minnaa wa minkum")).font(.title3.italic()).foregroundStyle(Palette.brownInk)
-            Text(tr("Allaah ha na aqbalo, idinkana ha aqbalo")).font(.subheadline).foregroundStyle(Palette.brownMid)
-            Button(tr("Dib u bilow")) { store.reset() }
-                .buttonStyle(.borderedProminent)
-                .tint(Palette.green)
+        HStack(spacing: 12) {
+            Button(tr("Dib u bilow")) { confirmReset = true }.disabled(state.total == 0)
+            Button(tr("Xiga ›")) { store.skipToNext() }
         }
-        .multilineTextAlignment(.center)
-        .padding(24)
-        .frame(maxWidth: .infinity, minHeight: 300)
-        .background(RoundedRectangle(cornerRadius: 26).fill(Palette.cardCream))
-        .accessibilityIdentifier("tasbeeh.complete")
+        .buttonStyle(OutlinedButtonStyle())
     }
 
     private func jars(_ state: TasbeehState) -> some View {
         HStack(spacing: 12) {
             ForEach(Array(Dhikrs.all.enumerated()), id: \.element.id) { index, dhikr in
-                let fraction = Double(state.counts[index]) / Double(dhikr.goal)
-                VStack(spacing: 4) {
-                    ZStack(alignment: .bottom) {
-                        RoundedRectangle(cornerRadius: 12).stroke(Palette.line, lineWidth: 2)
-                        RoundedRectangle(cornerRadius: 12)
-                            .fill(Color(rgb: dhikr.colorRGB))
-                            .frame(height: 70 * fraction)
-                    }
-                    .frame(width: 52, height: 70)
-                    Text("\(state.counts[index])/\(dhikr.goal)").font(.caption.monospacedDigit())
-                        .foregroundStyle(index == state.index ? Palette.green : Palette.brownMid)
+                let count = state.counts[index], full = state.isFull(index)
+                let color = Color(rgb: dhikr.colorRGB)
+                VStack(spacing: 2) {
+                    JarArt(count: count, goal: dhikr.goal, color: color, drop: Double(count))
+                        .animation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.6), value: count)
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(color).opacity(full ? 1 : 0)
+                    Text(full ? tr("Dhammaad") : dhikr.name).font(.caption).lineLimit(1).minimumScaleFactor(0.7)
+                    Text("\(count) / \(dhikr.goal)").font(.subheadline.weight(.semibold).monospacedDigit())
                 }
+                .foregroundStyle(Palette.brownInk)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(tr("\(dhikr.name): \(state.counts[index]) ka mid ah \(dhikr.goal)"))
+                .accessibilityLabel(tr("\(dhikr.name): \(count) ka mid ah \(dhikr.goal)"))
             }
         }
+    }
+
+    private func completion(_ state: TasbeehState) -> some View {
+        VStack(spacing: 6) {
+            Text(tr("DHAMMAYSTIRAN · \(state.total) / \(state.totalGoal)")).font(.headline).foregroundStyle(Palette.sun)
+            Text(verbatim: "تَقَبَّلَ ٱللَّهُ مِنَّا وَمِنْكُمْ").font(.arabic(size: 30))
+            Text(tr("Taqabbal Allaahu minnaa wa minkum")).font(.subheadline.weight(.semibold))
+            Text(tr("Allaah ha na aqbalo, idinkana ha aqbalo")).font(.subheadline)
+            Text(tr("Wareegyada la dhammeeyay: \(state.totalCompleted)")).font(.footnote)
+            Button(tr("Dib u bilow")) { store.reset() }
+                .buttonStyle(FilledButtonStyle())
+                .fixedSize()
+        }
+        .foregroundStyle(.white)
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 14)
+        .frame(maxWidth: .infinity)
+        .background(RoundedRectangle(cornerRadius: 26).fill(Palette.greenDeep))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("tasbeeh.complete")
+    }
+}
+
+/// Arabic, English and local names with the meaning (Android: DhikrHeader).
+private struct DhikrHeader: View {
+    let dhikr: Dhikr
+
+    var body: some View {
+        VStack(spacing: 2) {
+            Text(dhikr.arabic).font(.arabic(size: 32))
+            Text(dhikr.english).font(.title2.bold())
+            if dhikr.name.lowercased() != dhikr.english.lowercased() { Text(dhikr.name).font(.callout) }
+            Text(dhikr.meaning == dhikr.meaningEnglish ? dhikr.meaning : "\(dhikr.meaningEnglish) · \(dhikr.meaning)")
+                .font(.footnote)
+                .foregroundStyle(Palette.brownMid)
+        }
+        .foregroundStyle(Palette.brownInk)
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
     }
 }

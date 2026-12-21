@@ -2652,6 +2652,35 @@
         }
       }
     },
+    "Dhammaad": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منتهي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fait"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dhammaad"
+          }
+        }
+      }
+    },
     "Dhammaan caqabadaha waad gaartay. Alxamdulillaah!": {
       "extractionState": "manual",
       "localizations": {
@@ -3428,6 +3457,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gariirka marka la tirinayo"
+          }
+        }
+      }
+    },
+    "Geed koraya, calaamad dhammaystirka tasbeexda": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شجرة نامية تظهر تقدم الذكر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A growing tree showing dhikr progress"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un arbre en croissance montrant la progression du dhikr"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geed koraya, calaamad dhammaystirka tasbeexda"
           }
         }
       }
@@ -9036,6 +9094,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waqtiyadu waa xisaab offline ah (%@), ma aha waqtiyada rasmiga ah ee masaajidka."
+          }
+        }
+      }
+    },
+    "Wareegyada la dhammeeyay: %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجولات المكتملة: %1$lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rounds completed: %1$lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tours terminés : %1$lld"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wareegyada la dhammeeyay: %lld"
           }
         }
       }
