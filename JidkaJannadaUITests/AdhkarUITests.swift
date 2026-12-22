@@ -53,10 +53,10 @@ final class AdhkarUITests: XCTestCase {
         XCTAssertTrue(progress.waitForExistence(timeout: 10))
         XCTAssertTrue(progress.label.contains("dhammaysay 0 /"), progress.label)
 
-        let counter = app.buttons["adhkar.tap"]
-        let before = counter.label
+        // The first two sleep adhkar are said once each: a counted tap finishes the first one and the
+        // next page opens by itself with the same counter label, so the day's progress shows the tap.
         app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)).tap()
-        let changed = expectation(for: NSPredicate(format: "label != %@", before), evaluatedWith: counter)
-        wait(for: [changed], timeout: 5)
+        let counted = expectation(for: NSPredicate(format: "label CONTAINS %@", "dhammaysay 1 /"), evaluatedWith: progress)
+        wait(for: [counted], timeout: 5)
     }
 }
