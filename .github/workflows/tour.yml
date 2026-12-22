@@ -9,7 +9,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/tour.yml"
-      - "JidkaJannadaUITests/ScreenshotTour.swift"
+      - "JidkaJannadaUITests/Tour/ScreenshotTour.swift"
 
 permissions:
   contents: read
