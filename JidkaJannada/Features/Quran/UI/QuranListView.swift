@@ -5,6 +5,7 @@ struct QuranListView: View {
     let repository: QuranRepository
 
     @Environment(ReadingStore.self) private var reading
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var surahs: [Surah] = []
     @State private var phase: LoadPhase = .loading
     @State private var query = ""
@@ -74,8 +75,13 @@ struct QuranListView: View {
     // MARK: - Header
 
     private var header: some View {
-        VStack(spacing: 14) {
-            HStack(alignment: .lastTextBaseline, spacing: 12) {
+        // The button keeps its whole label and the title shrinks next to it; with very large text the
+        // button goes under the title.
+        let titleRow = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .lastTextBaseline, spacing: 12))
+        return VStack(spacing: 14) {
+            titleRow {
                 Text(tr("Quraan"))
                     .font(.system(size: titleSize, weight: .bold))
                     .lineLimit(1)
@@ -83,6 +89,7 @@ struct QuranListView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityAddTraits(.isHeader)
                 ListenPill { showsListen = true }
+                    .layoutPriority(1)
             }
             HStack(spacing: 8) {
                 goldLine(from: .leading)
