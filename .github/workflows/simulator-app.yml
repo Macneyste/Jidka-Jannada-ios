@@ -1,0 +1,69 @@
+name: Simulator app (for a browser simulator)
+
+# Builds the app for the iOS simulator and keeps it as a downloadable zip, so it can be
+# opened in a browser through a simulator service such as Appetize. The build is unsigned
+# and cannot run on an iPhone. This workflow never commits, uploads to Apple or publishes
+# anything.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/simulator-app.yml"
+      - "JidkaJannada/**"
+      - "JidkaJannada.xcodeproj/**"
+      - "Config/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: simulator-app
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build for the simulator (no signing)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project JidkaJannada.xcodeproj \
+            -scheme JidkaJannada \
+            -configuration Release \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath DerivedData \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee build.log
+
+      - name: Zip the app
+        run: |
+          APP=DerivedData/Build/Products/Release-iphonesimulator/JidkaJannada.app
+          test -d "$APP"
+          lipo -info "$APP/JidkaJannada"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" JidkaJannada-simulator.zip
+          ls -l JidkaJannada-simulator.zip
+
+      - name: Upload the zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: jidka-jannada-simulator
+          path: JidkaJannada-simulator.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload the build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-app-build-log
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7
